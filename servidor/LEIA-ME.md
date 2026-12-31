@@ -8,6 +8,7 @@ Roda no Cloudflare e liga quatro coisas: Claude ou ChatGPT (pelo MCP), painel, H
 | `src/mcp.js` | Ferramentas que o Claude e o ChatGPT enxergam |
 | `src/login.js` | Página que autoriza a conexão |
 | `src/videos.js` | Etapas de um vídeo, da narração à aprovação |
+| `src/ritmos.js` | Opções e textos dos vídeos de ritmo (TnTT Beats) |
 | `src/heygen.js` | Geração das falas |
 | `src/github.js` | Grava os vídeos no repositório e inicia a montagem |
 | `src/comum.js` | Senha, banco e arquivos temporários |
@@ -46,6 +47,12 @@ Roda no Cloudflare e liga quatro coisas: Claude ou ChatGPT (pelo MCP), painel, H
 - O repositório é público: nenhum segredo, áudio ou música entra nele.
 - Trocar a `PAINEL_SENHA` encerra todas as sessões do painel. As conexões das IAs continuam até você desconectar ou apagar as chaves `grant:` e `token:` do KV.
 - Quem tem a senha pode gastar o saldo do HeyGen e gravar no repositório.
+
+## Vídeos de ritmo
+
+O painel abre a página [beats-studio](https://github.com/EdTonatto/beats-studio) dentro dele e preenche os campos com as opções enviadas pela skill `video-ritmo`. O vídeo é gerado no navegador, e a música não sai do aparelho. A ligação entre as opções e os campos está em `docs/ritmo.js`: se um campo da página mudar de `id`, mude lá também.
+
+As duas páginas ficam no mesmo endereço, então um tema carregado no beats-studio consegue acessar a sessão do painel. Carregue só temas seus.
 
 ## Testar no computador
 

@@ -5,12 +5,14 @@ import { env } from 'cloudflare:workers';
 import { z } from 'zod';
 import { Erro, preparaBanco } from './comum.js';
 import * as github from './github.js';
+import * as ritmos from './ritmos.js';
 import * as videos from './videos.js';
 
 const INSTRUCOES = `Estúdio dos canais Explicador de Música (tipo "musica") e Explicando Coisas (tipo "coisas").
 Envie com enviar_video o motor do vídeo (roteiro.json, cenas.js, trilha.py, video.json) e os textos de publicação. Não envie vídeo pronto: ele é montado depois, com a narração.
 Se não conhece o formato, leia antes com ler_repositorio: motor/LEIA-ME.md, videos/_modelo/ e videos/musica/instant-crush/.
 Depois do envio, o usuário gera e aprova a narração, envia a música e revisa no painel. Só ele faz essas etapas.
+Vídeos de ritmo (canal TnTT Beats) usam só enviar_ritmo: publique antes o tema no repositório beats-studio e mande as opções e os textos. O usuário escolhe a música e gera o vídeo no painel; nunca envie a música.
 Nunca peça nem envie chave, senha ou token.`;
 
 const publicacao = z
@@ -70,10 +72,25 @@ function cria() {
   );
 
   s.registerTool(
+    'enviar_ritmo',
+    {
+      title: 'Enviar vídeo de ritmo ao painel',
+      description:
+        'Envia ao painel as opções e os textos de um vídeo de ritmo do TnTT Beats (skill video-ritmo). O tema precisa já estar publicado no beats-studio. O painel abre o gerador com tudo preenchido. Reenviar o mesmo nome atualiza.',
+      inputSchema: z.object({ nome: z.string().describe('Minúsculas, números e hífens, com o modo no fim. Ex.: reptilia-faixas'), ...ritmos.envio }),
+      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    },
+    responde(async (d) => {
+      const r = await ritmos.recebe(env, d);
+      return `"${r.titulo}" no painel, pronto para gerar: ${env.PAINEL}/${env.REPOSITORIO.split('/')[1]}/#ritmo/${r.nome}`;
+    }),
+  );
+
+  s.registerTool(
     'atualizar_textos',
     {
       title: 'Atualizar textos de publicação',
-      description: 'Troca só os textos informados: título, legendas e comentário fixado.',
+      description: 'Troca só os textos informados de um vídeo de música ou coisas: título, legendas e comentário fixado. Para ritmo, reenvie com enviar_ritmo.',
       inputSchema: z.object({ nome, publicacao: publicacao.partial() }),
       annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     },
@@ -86,13 +103,13 @@ function cria() {
   s.registerTool(
     'listar_videos',
     { title: 'Listar vídeos', description: 'Lista os vídeos do painel e a etapa de cada um.', inputSchema: z.object({}), annotations: { readOnlyHint: true } },
-    responde(() => videos.lista(env)),
+    responde(async () => [...(await videos.lista(env)), ...(await ritmos.lista(env))]),
   );
 
   s.registerTool(
     'ver_video',
-    { title: 'Ver vídeo', description: 'Mostra etapa, falas, textos, fontes e erro de montagem de um vídeo.', inputSchema: z.object({ nome }), annotations: { readOnlyHint: true } },
-    responde((d) => videos.detalhe(env, d.nome)),
+    { title: 'Ver vídeo', description: 'Mostra etapa, falas, textos, fontes e erro de montagem de um vídeo, ou as opções de um vídeo de ritmo.', inputSchema: z.object({ nome, ritmo: z.boolean().optional().describe('true para um vídeo de ritmo') }), annotations: { readOnlyHint: true } },
+    responde((d) => (d.ritmo ? ritmos : videos).detalhe(env, d.nome)),
   );
 
   s.registerTool(

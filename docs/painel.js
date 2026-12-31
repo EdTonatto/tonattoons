@@ -1,8 +1,9 @@
 {
   const SERVIDOR = 'https://estudio.edtonatto.workers.dev';
   const tela = document.getElementById('tela'), aviso = document.getElementById('aviso');
-  const NOMES = { narracao: 'Narração', musica: 'Falta a música', montar: 'Pronto para montar', montando: 'Montando', erro: 'Deu erro', revisao: 'Revisar', pronto: 'Pronto' };
-  const CANAL = { musica: 'Explicador de Música', coisas: 'Explicando Coisas' };
+  const NOMES = { gerar: 'Gerar vídeo', narracao: 'Narração', musica: 'Falta a música', montar: 'Pronto para montar', montando: 'Montando', erro: 'Deu erro', revisao: 'Revisar', pronto: 'Pronto' };
+  const CANAL = { musica: 'Explicador de Música', coisas: 'Explicando Coisas', ritmo: 'TnTT Beats' };
+  const MODOS = { botoes: 'botões', faixas: '4 faixas', aneis: 'anéis', setas: 'setas de dança' };
   const JEITOS = { contido: 'Contido, sem marcas', marcas: 'Seguir as emoções do roteiro', solto: 'Solto', entusiasmo: 'Entusiasmado', sorriso: 'Sorrindo' };
   let relogio, soltos = [], visita = 0;
 
@@ -104,7 +105,7 @@
     tela.replaceChildren(
       el('h1', {}, 'Vídeos'),
       l.length
-        ? el('ul.lista', {}, l.map((v) => el('li', {}, el('a.video', { href: '#' + v.nome }, el('div', {}, el('h2', {}, v.titulo), el('span.fraco', {}, CANAL[v.tipo])), selo(v.etapa)))))
+        ? el('ul.lista', {}, l.map((v) => el('li', {}, el('a.video', { href: (v.tipo === 'ritmo' ? '#ritmo/' : '#') + v.nome }, el('div', {}, el('h2', {}, v.titulo), el('span.fraco', {}, CANAL[v.tipo] + (v.modo ? ', ' + MODOS[v.modo] : ''))), selo(v.etapa)))))
         : el('p', {}, 'Nenhum vídeo ainda. Peça um ao Claude ou ao ChatGPT: quando ele terminar o roteiro e as cenas, o vídeo aparece aqui.'),
     );
     if (l.some((v) => v.etapa === 'montando')) relogio = setTimeout(abre, 30000);
@@ -301,6 +302,46 @@
     );
   }
 
+  // ---------- ritmo (TnTT Beats) ----------
+  /** O gerador é a página beats-studio, no mesmo endereço. Aqui ela só recebe as opções; a música fica no aparelho. */
+  function gerador(opcoes) {
+    const q = el('iframe.gerador', { title: 'Gerador TnTT Beats', src: '../beats-studio/', allow: 'autoplay; fullscreen' });
+    q.addEventListener('load', () => Ritmo.prepara(q, opcoes).catch((e) => diz(e.message)));
+    return q;
+  }
+
+  async function ritmo(nome, minha) {
+    if (!nome) return tela.replaceChildren(el('section', {}, el('h1', {}, 'Vídeo de ritmo'), el('p', {}, 'Escolha a música e as opções. O arquivo não sai do seu aparelho.')), gerador());
+    const rota = 'ritmos/' + encodeURIComponent(nome);
+    const r = await dados('GET', rota);
+    if (minha !== visita) return;
+    const q = gerador(r.opcoes);
+    const campos = {};
+    const texto = (k, t, tag) => {
+      const c = (campos[k] = el(tag, { id: k, value: r.publicacao[k] || '' }));
+      return [el('label', {}, t, c), el('div', {}, botao('Copiar', async () => {
+        await navigator.clipboard.writeText(c.value).catch(() => { c.select(); throw new Error('O navegador não deixou copiar. O texto está selecionado.'); });
+        diz('Copiado.');
+      }))];
+    };
+    const pronto = r.etapa === 'pronto';
+    tela.replaceChildren(
+      el('section', {}, el('span.fraco', {}, `${CANAL.ritmo}, ${MODOS[r.opcoes.modo]}`), el('h1', {}, r.titulo), el('div', {}, selo(r.etapa)), r.motivo && el('p', {}, r.motivo)),
+      el('section', {}, el('h2', {}, 'Gerar o vídeo'), el('p', {}, 'As opções já estão preenchidas. Escolha a música, monte a prévia e gere o MP4 e a capa. A música não sai do seu aparelho.'), q,
+        el('div.linha', {},
+          botao(pronto ? 'Voltar para gerar' : 'Marcar como pronto', async () => { await dados('PATCH', rota, { pronto: !pronto }); abre(); }, pronto ? '' : '.forte'),
+          botao('Salvar opções', async () => { await dados('PATCH', rota, { opcoes: Ritmo.le(q, r.opcoes) }); diz('Opções salvas.'); }),
+          botao('Voltar às opções da skill', async () => { await Ritmo.preenche(q, r.opcoes); diz('Opções preenchidas de novo.'); }))),
+      el('section', {}, el('h2', {}, 'Textos para publicar'), texto('titulo_youtube', 'Título do YouTube Shorts', 'input'), texto('descricao', 'Descrição do post', 'textarea'),
+        el('div', {}, botao('Salvar textos', async () => { await dados('PATCH', rota, { publicacao: { titulo_youtube: campos.titulo_youtube.value, descricao: campos.descricao.value } }); diz('Textos salvos.'); }))),
+      ...(r.comando ? [el('details', {}, el('summary', {}, 'Gerar no computador'), el('section', {}, el('pre', {}, r.comando), el('div', {}, botao('Copiar comando', async () => { await navigator.clipboard.writeText(r.comando); diz('Copiado.'); }))))] : []),
+      el('div', {}, botao('Tirar do painel', async () => {
+        if (!confirm(`Tirar "${r.titulo}" do painel? O tema continua no beats-studio.`)) return;
+        await dados('DELETE', rota); location.hash = '';
+      }, '.leve')),
+    );
+  }
+
   // ---------- navegação ----------
   let ultima;
   async function abre() {
@@ -310,9 +351,10 @@
     if (!guardado.get()) return entrada();
     if (onde !== ultima) { tela.replaceChildren(el('p', {}, 'Carregando...')); scrollTo(0, 0); }
     ultima = onde;
+    tela.classList.toggle('largo', /^ritmo(\/|$)/.test(onde));
     const velhos = soltos; soltos = [];
     try {
-      await (onde === 'vozes' ? vozes(minha) : onde ? video(onde, minha) : inicio(minha));
+      await (onde === 'vozes' ? vozes(minha) : /^ritmo(\/|$)/.test(onde) ? ritmo(onde.slice(6), minha) : onde ? video(onde, minha) : inicio(minha));
       velhos.forEach((u) => URL.revokeObjectURL(u));
     } catch (e) {
       if (guardado.get() && minha === visita) tela.replaceChildren(el('section', {}, el('h1', {}, 'Não abriu'), el('p.erro', {}, e.message), el('div', {}, botao('Tentar de novo', abre))));

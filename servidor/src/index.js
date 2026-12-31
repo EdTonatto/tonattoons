@@ -5,6 +5,7 @@ import { Erro, conferaSenha, corpoDoEnvio, entrega, exigeMontagem, exigeSessao, 
 import * as heygen from './heygen.js';
 import { autoriza } from './login.js';
 import { mcp } from './mcp.js';
+import * as ritmos from './ritmos.js';
 import * as videos from './videos.js';
 
 const corpo = async (request) => {
@@ -32,7 +33,7 @@ async function rotasDoPainel(env, request, url) {
 
   switch (rota) {
     case 'GET videos':
-      return json(await videos.lista(env));
+      return json([...(await videos.lista(env)), ...(await ritmos.lista(env))].sort((a, b) => b.atualizado - a.atualizado));
     case 'GET videos/:nome':
       return json(await videos.detalhe(env, nome));
     case 'PATCH videos/:nome':
@@ -67,6 +68,14 @@ async function rotasDoPainel(env, request, url) {
       return depois(videos.aprova(env, nome));
     case 'GET videos/:nome/arquivos/:item/:sub':
       return entrega(env, await videos.chaveDoArquivo(env, nome, item, Number(sub)));
+    case 'GET ritmos/:nome':
+      return json(await ritmos.detalhe(env, nome));
+    case 'PATCH ritmos/:nome':
+      await ritmos.ajusta(env, nome, await corpo(request));
+      return json(await ritmos.detalhe(env, nome));
+    case 'DELETE ritmos/:nome':
+      await ritmos.remove(env, nome);
+      return ok();
     case 'GET vozes': {
       const [salvas, ajustes] = await env.DB.batch([env.DB.prepare('SELECT * FROM vozes ORDER BY nome'), env.DB.prepare('SELECT * FROM ajustes')]);
       const a = Object.fromEntries(ajustes.results.map((x) => [x.chave, x.valor]));

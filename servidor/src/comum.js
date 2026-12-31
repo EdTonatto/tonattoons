@@ -85,6 +85,9 @@ const TABELAS = [
   `CREATE TABLE IF NOT EXISTS falas (
     video TEXT NOT NULL, n TEXT NOT NULL, texto TEXT NOT NULL, voz TEXT NOT NULL,
     chave TEXT, tipo TEXT, ate INTEGER, marca TEXT, tomada INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (video, n))`,
+  `CREATE TABLE IF NOT EXISTS ritmos (
+    nome TEXT PRIMARY KEY, opcoes TEXT NOT NULL, publicacao TEXT NOT NULL, motivo TEXT, comando TEXT,
+    pronto_em INTEGER, criado INTEGER NOT NULL, atualizado INTEGER NOT NULL)`,
   'CREATE TABLE IF NOT EXISTS vozes (id TEXT PRIMARY KEY, nome TEXT NOT NULL, origem TEXT NOT NULL)',
   'CREATE TABLE IF NOT EXISTS ajustes (chave TEXT PRIMARY KEY, valor TEXT)',
   'CREATE TABLE IF NOT EXISTS tentativas (ip TEXT, janela INTEGER, erros INTEGER, PRIMARY KEY (ip, janela))',
