@@ -17,7 +17,7 @@ O `.env` está no `.gitignore`, então o git não envia a chave. **Se for subir 
 
 ## Usar
 
-No Windows, se `python` não funcionar, use `py`. No Mac e no Linux, use `python3`.
+No Mac, use `python3` (ou `python` com o `.venv` ativo). No Windows, use `py`. Rode sempre da raiz do repositório.
 
 **1. Confira sem gastar.** Mostra as falas e o custo estimado:
 

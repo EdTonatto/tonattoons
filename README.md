@@ -4,28 +4,93 @@ Narração e montagem dos vídeos do **Explicador de Música** e do **Explicando
 
 O repositório guarda o motor de cada vídeo: roteiro, cenas, trilha e narração. O MP4 é gerado no seu computador, com a legenda seguindo a voz e a música de fundo.
 
-## 🚀 Começar
+## 🚀 Instalar
 
-**1. Instale uma vez em cada computador** o Python 3.10 ou mais novo, o Node.js e o ffmpeg:
+Faça uma vez em cada computador. O `instalar.py` cria sozinho o ambiente virtual do Python (`.venv`), instala as bibliotecas nele e baixa o navegador que filma as cenas.
 
-| Mac | Windows |
-| --- | --- |
-| `brew install python node ffmpeg` | `winget install Python.Python.3.13 OpenJS.NodeJS.LTS Gyan.FFmpeg` |
+### 🍎 Mac
 
-**2. Abra um terminal novo na pasta do repositório** e prepare o resto:
+1. Instale o [Homebrew](https://brew.sh), se ainda não tiver, e os programas:
+
+   ```bash
+   brew install python node ffmpeg git gh
+   ```
+
+2. Abra um terminal novo, entre na sua conta do GitHub e baixe o repositório:
+
+   ```bash
+   gh auth login
+   gh repo clone EdTonatto/narrador
+   cd narrador
+   ```
+
+3. Prepare o resto e confira:
+
+   ```bash
+   python3 instalar.py
+   python3 montar_video.py
+   ```
+
+O último comando deve listar os vídeos. Se o `instalar.py` pedir um Python mais novo, o terminal está usando o que vem no Mac: feche, abra de novo e veja se `python3 --version` mostra 3.10 ou mais.
+
+### 🪟 Windows
+
+1. No PowerShell, instale os programas:
+
+   ```powershell
+   winget install Python.Python.3.13
+   winget install OpenJS.NodeJS.LTS
+   winget install Gyan.FFmpeg
+   winget install Git.Git
+   winget install GitHub.cli
+   ```
+
+2. Feche e abra o PowerShell, entre na sua conta do GitHub e baixe o repositório:
+
+   ```powershell
+   gh auth login
+   gh repo clone EdTonatto/narrador
+   cd narrador
+   ```
+
+3. Prepare o resto e confira:
+
+   ```powershell
+   py instalar.py
+   py montar_video.py
+   ```
+
+### 🐍 Ambiente virtual (.venv)
+
+**Você não precisa criar nem ativar nada.** O `montar_video.py` acha o `.venv` e usa o Python dele. O `gerar_voz.py` não precisa de bibliotecas, então roda com qualquer Python.
+
+Se preferir criar e ativar você mesmo no Mac:
 
 ```bash
+python3 -m venv .venv
+source .venv/bin/activate
 python instalar.py
+python montar_video.py
 ```
 
-No Mac, use `python3` em todos os comandos. No Windows, se `python` não funcionar, use `py`.
+Com o ambiente ativo, aparece `(.venv)` no começo da linha e o comando é `python`. Para sair, use `deactivate`. Em um terminal novo, ative de novo com `source .venv/bin/activate` ou use `python3` sem ativar: os dois funcionam.
 
-**3. Monte um vídeo:**
+O `.venv` não vai para o Git nem serve em outro computador. Se der problema, apague a pasta e rode o `instalar.py` de novo.
+
+## ▶️ Usar
 
 ```bash
 python montar_video.py                  # lista os vídeos e o que falta em cada um
 python montar_video.py instant-crush    # monta o vídeo e a capa em saida/instant-crush/
 ```
+
+Os comandos deste README usam `python`. Troque conforme o computador:
+
+| Onde | Comando |
+| --- | --- |
+| Mac | `python3` |
+| Mac com o `.venv` ativo | `python` |
+| Windows | `py` |
 
 ## 📁 Estrutura
 
