@@ -39,7 +39,7 @@ const responde = (f) => async (dados) => {
 };
 
 function cria() {
-  const s = new McpServer({ name: 'tonattoons-estudio', version: '1.0.0' }, { instructions: INSTRUCOES });
+  const s = new McpServer({ name: 'tonattoons-estudio', version: '1.1.0' }, { instructions: INSTRUCOES });
 
   s.registerTool(
     'enviar_video',
