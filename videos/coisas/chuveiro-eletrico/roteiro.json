@@ -1,0 +1,498 @@
+{
+  "titulo": "Como o chuveiro elétrico sabe que você abriu a água?",
+  "fps": 30,
+  "cor_destaque": "#ffc45e",
+  "abertura": {
+    "linhas": [
+      "QUEM LIGA",
+      "O CHUVEIRO?"
+    ],
+    "subtitulo": "O segredo está na pressão."
+  },
+  "ingles": {},
+  "cenas": [
+    {
+      "n": "01",
+      "cenario": "gancho",
+      "dur": 4.8,
+      "fala": "Você gira o registro, mas quem liga a eletricidade é a própria *água*!",
+      "acao": "Banheiro de maquete: registro gira; jato azul vira morno. Chuveiro em destaque.",
+      "cam": [
+        [
+          0.8,
+          2.5,
+          12
+        ],
+        [
+          0.2,
+          2.7,
+          10.5
+        ]
+      ],
+      "olha": [
+        0,
+        2.3,
+        0
+      ],
+      "voz": {
+        "texto": "[playful] Você gira o registro, mas quem liga a eletricidade é a própria água!",
+        "velocidade": 1.07
+      }
+    },
+    {
+      "n": "02",
+      "cenario": "duvida",
+      "dur": 4.6,
+      "fala": "Será que existe um *sensor* eletrônico escondido dentro de todo chuveiro elétrico?",
+      "acao": "Chuveiro inteiro; carcaça revela sua metade posterior, mostrando o interior.",
+      "cam": [
+        [
+          0.4,
+          3.15,
+          12.3
+        ],
+        [
+          -1.1,
+          3.05,
+          11.2
+        ]
+      ],
+      "olha": [
+        0.12,
+        2.15,
+        0
+      ],
+      "voz": {
+        "texto": "[curious] Será que existe um sensor eletrônico escondido dentro de todo chuveiro elétrico?",
+        "velocidade": 1.06
+      }
+    },
+    {
+      "n": "03",
+      "cenario": "aberto",
+      "dur": 5.2,
+      "fala": "Nos modelos convencionais, o segredo é bem mais simples: um interruptor acionado *mecanicamente*.",
+      "acao": "Vista em corte, com contatos separados e membrana plana.",
+      "cam": [
+        [
+          -0.8,
+          3.2,
+          12
+        ],
+        [
+          0.25,
+          3.2,
+          11.3
+        ]
+      ],
+      "olha": [
+        0.1,
+        2.1,
+        0
+      ],
+      "voz": {
+        "texto": "[curious] Nos modelos convencionais, o segredo é bem mais simples: um interruptor acionado mecanicamente.",
+        "velocidade": 1.05
+      }
+    },
+    {
+      "n": "04",
+      "cenario": "entrada",
+      "dur": 5.5,
+      "fala": "Quando você abre o registro, a água chega pelo *cano* e entra numa câmara.",
+      "acao": "Fluxo azul percorre a entrada lateral até a câmara inferior.",
+      "cam": [
+        [
+          2.8,
+          3.0,
+          12
+        ],
+        [
+          1.5,
+          3.25,
+          11.2
+        ]
+      ],
+      "olha": [
+        0.3,
+        2.05,
+        0
+      ],
+      "voz": {
+        "texto": "[engaged] Quando você abre o registro, a água chega pelo cano e entra numa câmara.",
+        "velocidade": 1.06
+      },
+      "nota": "ENTRADA"
+    },
+    {
+      "n": "05",
+      "cenario": "pressao",
+      "dur": 5.1,
+      "fala": "Mas os furinhos de saída oferecem resistência ao fluxo, criando *pressão* nessa câmara.",
+      "acao": "Água atravessa a placa de saída; pressão sobe, membrana começa a abaular.",
+      "cam": [
+        [
+          0.7,
+          2.95,
+          12
+        ],
+        [
+          0.1,
+          3.4,
+          11
+        ]
+      ],
+      "olha": [
+        0.05,
+        2.1,
+        0
+      ],
+      "voz": {
+        "texto": "[curious] Mas os furinhos de saída oferecem resistência ao fluxo, criando pressão nessa câmara.",
+        "velocidade": 1.05
+      },
+      "nota": "PRESSÃO"
+    },
+    {
+      "n": "06",
+      "cenario": "membrana",
+      "dur": 5.2,
+      "fala": "Essa pressão empurra uma pequena membrana flexível, parecida com um disco de *borracha*.",
+      "acao": "Macro da peça amarela: o centro se eleva, a borda permanece fixa.",
+      "cam": [
+        [
+          -0.9,
+          3.65,
+          11.1
+        ],
+        [
+          0.35,
+          3.8,
+          10.3
+        ]
+      ],
+      "olha": [
+        0,
+        2.08,
+        0
+      ],
+      "voz": {
+        "texto": "[engaged] Essa pressão empurra uma pequena membrana flexível, parecida com um disco de borracha.",
+        "velocidade": 1.05
+      }
+    },
+    {
+      "n": "07",
+      "cenario": "diafragma",
+      "dur": 4.7,
+      "fala": "Essa peça se chama *diafragma*, e seu movimento aciona uma chave elétrica.",
+      "acao": "Revela haste isolante entre membrana e contato móvel; a haste sobe.",
+      "cam": [
+        [
+          -0.6,
+          3.0,
+          11
+        ],
+        [
+          0.5,
+          3.2,
+          10.6
+        ]
+      ],
+      "olha": [
+        0,
+        2.1,
+        0
+      ],
+      "voz": {
+        "texto": "[curious] Essa peça se chama diafragma, e seu movimento aciona uma chave elétrica.",
+        "velocidade": 1.04
+      },
+      "nota": "DIAFRAGMA"
+    },
+    {
+      "n": "08",
+      "cenario": "contato",
+      "dur": 4.7,
+      "fala": "Olha o que acontece: dois contatos que estavam separados finalmente se *encostam*.",
+      "acao": "Macro do contato móvel subindo até fechar o vão; sem arco ou faísca.",
+      "cam": [
+        [
+          0.3,
+          3.35,
+          10.5
+        ],
+        [
+          -0.5,
+          3.2,
+          10.2
+        ]
+      ],
+      "olha": [
+        0,
+        2.1,
+        0
+      ],
+      "voz": {
+        "texto": "[excited] Olha o que acontece: dois contatos que estavam separados finalmente se encostam.",
+        "velocidade": 1.04
+      },
+      "nota": "CONTATOS"
+    },
+    {
+      "n": "09",
+      "cenario": "virada",
+      "dur": 5.4,
+      "fala": "É como se a água apertasse um *interruptor*, sem precisar de um cérebro eletrônico.",
+      "acao": "Afastamento mostra a conexão causal água, membrana, haste e chave.",
+      "cam": [
+        [
+          -0.8,
+          3.2,
+          11.5
+        ],
+        [
+          0.75,
+          3.4,
+          12.2
+        ]
+      ],
+      "olha": [
+        0.1,
+        2.1,
+        0
+      ],
+      "voz": {
+        "texto": "[playful] É como se a água apertasse um interruptor, sem precisar de um cérebro eletrônico.",
+        "velocidade": 1.04
+      }
+    },
+    {
+      "n": "10",
+      "cenario": "resistencia",
+      "dur": 5.2,
+      "fala": "Com o circuito fechado, a corrente elétrica passa pela peça metálica chamada *resistência*.",
+      "acao": "A resistência em espiral recebe indicação âmbar de energia, sem incandescência realista.",
+      "cam": [
+        [
+          1.1,
+          3.5,
+          11.6
+        ],
+        [
+          0.15,
+          3.6,
+          11
+        ]
+      ],
+      "olha": [
+        0.1,
+        2.08,
+        0
+      ],
+      "voz": {
+        "texto": "[engaged] Com o circuito fechado, a corrente elétrica passa pela peça metálica chamada resistência.",
+        "velocidade": 1.05
+      },
+      "nota": "RESISTÊNCIA"
+    },
+    {
+      "n": "11",
+      "cenario": "joule",
+      "dur": 5,
+      "fala": "A energia elétrica se transforma em *calor* quando a corrente percorre esse material.",
+      "acao": "Macro da espiral cercada pela água, animação simbólica de energia térmica.",
+      "cam": [
+        [
+          -0.7,
+          3.9,
+          11.6
+        ],
+        [
+          0.3,
+          3.8,
+          10.8
+        ]
+      ],
+      "olha": [
+        0,
+        2.02,
+        0
+      ],
+      "voz": {
+        "texto": "[engaged] A energia elétrica se transforma em calor quando a corrente percorre esse material.",
+        "velocidade": 1.05
+      },
+      "nota": "CALOR"
+    },
+    {
+      "n": "12",
+      "cenario": "quente",
+      "dur": 5.1,
+      "fala": "A água fria absorve esse calor enquanto passa pela câmara e sai *aquecida*.",
+      "acao": "Acompanha partículas azuis que passam pela resistência e saem alaranjadas.",
+      "cam": [
+        [
+          0.9,
+          3.2,
+          12
+        ],
+        [
+          0.1,
+          2.5,
+          12
+        ]
+      ],
+      "olha": [
+        0.15,
+        1.93,
+        0
+      ],
+      "voz": {
+        "texto": "[warm] A água fria absorve esse calor enquanto passa pela câmara e sai aquecida.",
+        "velocidade": 1.06
+      }
+    },
+    {
+      "n": "13",
+      "cenario": "vazao",
+      "dur": 5,
+      "fala": "Com a mesma potência, menos água por segundo tende a sair mais *quente*.",
+      "acao": "Jato com vazão menor e cor mais quente, enquanto a indicação da potência permanece constante.",
+      "cam": [
+        [
+          -0.9,
+          3.15,
+          12
+        ],
+        [
+          0.6,
+          3.25,
+          12
+        ]
+      ],
+      "olha": [
+        0.15,
+        2.0,
+        0
+      ],
+      "voz": {
+        "texto": "[curious] Com a mesma potência, menos água por segundo tende a sair mais quente.",
+        "velocidade": 1.05
+      },
+      "nota": "MESMA POTÊNCIA"
+    },
+    {
+      "n": "14",
+      "cenario": "fechar",
+      "dur": 5.4,
+      "fala": "Mas quando você fecha o registro, a pressão na câmara cai e a água *escorre*.",
+      "acao": "Entrada deixa de fluir; jatos diminuem; diafragma inicia retorno.",
+      "cam": [
+        [
+          0.5,
+          3.3,
+          12.2
+        ],
+        [
+          0.9,
+          3.2,
+          11.7
+        ]
+      ],
+      "olha": [
+        0.1,
+        2.1,
+        0
+      ],
+      "voz": {
+        "texto": "[engaged] Mas quando você fecha o registro, a pressão na câmara cai e a água escorre.",
+        "velocidade": 1.06
+      }
+    },
+    {
+      "n": "15",
+      "cenario": "desliga",
+      "dur": 5.1,
+      "fala": "O diafragma volta à posição inicial, os contatos se afastam e o aquecimento *desliga*.",
+      "acao": "Membrana retorna, contato abre antes de sumir o gotejamento e espiral esfria simbolicamente.",
+      "cam": [
+        [
+          -0.7,
+          3.4,
+          11.7
+        ],
+        [
+          0.3,
+          3.3,
+          11.1
+        ]
+      ],
+      "olha": [
+        0.12,
+        2.12,
+        0
+      ],
+      "voz": {
+        "texto": "[warm] O diafragma volta à posição inicial, os contatos se afastam e o aquecimento desliga.",
+        "velocidade": 1.04
+      }
+    },
+    {
+      "n": "16",
+      "cenario": "resposta",
+      "dur": 5.4,
+      "fala": "Por isso, num chuveiro convencional, a própria *pressão* da água liga e desliga a resistência.",
+      "acao": "Demonstração única completa: fluxo, membrana, chave e resistência ligados, depois desligados.",
+      "cam": [
+        [
+          0.7,
+          3.4,
+          12.5
+        ],
+        [
+          0.1,
+          3.2,
+          11.8
+        ]
+      ],
+      "olha": [
+        0.12,
+        2.15,
+        0
+      ],
+      "voz": {
+        "texto": "[warm] Por isso, num chuveiro convencional, a própria pressão da água liga e desliga a resistência.",
+        "velocidade": 1.03
+      }
+    },
+    {
+      "n": "17",
+      "cenario": "loop",
+      "dur": 4.5,
+      "fala": "E tudo começa com aquele simples movimento que você faz no *registro*.",
+      "acao": "Volta ao banheiro, enquadramento do gancho, registro fechado pronto para girar.",
+      "cam": [
+        [
+          0.6,
+          2.4,
+          11
+        ],
+        [
+          0.8,
+          2.5,
+          12
+        ]
+      ],
+      "olha": [
+        0,
+        2.25,
+        0
+      ],
+      "voz": {
+        "texto": "[playful] E tudo começa com aquele simples movimento que você faz no registro.",
+        "velocidade": 1.04
+      }
+    }
+  ]
+}
