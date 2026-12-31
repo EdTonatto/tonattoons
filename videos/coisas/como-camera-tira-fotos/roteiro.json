@@ -1,0 +1,520 @@
+{
+  "titulo": "Como uma câmera tira fotos?",
+  "fps": 30,
+  "cor_destaque": "#ffc34d",
+  "abertura": {
+    "linhas": [
+      "COMO A CÂMERA",
+      "TIRA FOTOS?"
+    ],
+    "subtitulo": "O segredo está na luz"
+  },
+  "ingles": {},
+  "cenas": [
+    {
+      "n": "01",
+      "cenario": "gancho",
+      "dur": 3.7,
+      "fala": "Dentro de uma câmera, a imagem chega de *cabeça para baixo*!",
+      "acao": "Câmera aberta, flor amarela e raios cruzando; imagem invertida no sensor. Luz quente; fundo azul-petróleo, peças neutras e guia amarelo. Som: pulso leve e efeito sincronizado com o movimento. Transição: corte por aproximação da peça seguinte.",
+      "cam": [
+        [
+          -2.5,
+          2.95,
+          12.6
+        ],
+        [
+          -1.9,
+          2.65,
+          11.7
+        ]
+      ],
+      "olha": [
+        0,
+        2.35,
+        0
+      ],
+      "voz": {
+        "texto": "[curious] Dentro de uma câmera, a imagem chega de cabeça para baixo!",
+        "velocidade": 1.05,
+        "semente": 7201
+      },
+      "nota": "Imagem invertida"
+    },
+    {
+      "n": "02",
+      "cenario": "foto",
+      "dur": 5.2,
+      "fala": "Mas como essa imagem vira uma *fotografia* que você consegue guardar no celular?",
+      "acao": "Boneco aproxima câmera de uma flor; cartão de foto sobe. Luz quente; fundo azul-petróleo, peças neutras e guia amarelo. Som: pulso leve e efeito sincronizado com o movimento. Transição: corte por aproximação da peça seguinte.",
+      "cam": [
+        [
+          0,
+          2.35,
+          11.2
+        ],
+        [
+          0.25,
+          2.45,
+          10.2
+        ]
+      ],
+      "olha": [
+        0,
+        2.35,
+        0
+      ],
+      "voz": {
+        "texto": "[curious] Mas como essa imagem vira uma fotografia que você consegue guardar no celular?",
+        "velocidade": 1.06,
+        "semente": 7202
+      }
+    },
+    {
+      "n": "03",
+      "cenario": "reflexao",
+      "dur": 5.6,
+      "fala": "Tudo começa com a *luz* que bate nos objetos e chega até a câmera.",
+      "acao": "Feixes dourados saem da flor iluminada rumo à lente. Luz quente; fundo azul-petróleo, peças neutras e guia amarelo. Som: pulso leve e efeito sincronizado com o movimento. Transição: corte por aproximação da peça seguinte.",
+      "cam": [
+        [
+          -2.5,
+          2.95,
+          12.6
+        ],
+        [
+          -1.9,
+          2.65,
+          11.7
+        ]
+      ],
+      "olha": [
+        0,
+        2.35,
+        0
+      ],
+      "voz": {
+        "texto": "[warm] Tudo começa com a luz que bate nos objetos e chega até a câmera.",
+        "velocidade": 1.05,
+        "semente": 7203
+      }
+    },
+    {
+      "n": "04",
+      "cenario": "lente",
+      "dur": 5.2,
+      "fala": "A lente desvia esses raios de luz, como uma *lupa*, concentrando cada ponto.",
+      "acao": "Lente azul isolada; raios vindos de pontos distintos convergem. Luz quente; fundo azul-petróleo, peças neutras e guia amarelo. Som: pulso leve e efeito sincronizado com o movimento. Transição: corte por aproximação da peça seguinte.",
+      "cam": [
+        [
+          -2.5,
+          2.95,
+          12.6
+        ],
+        [
+          -1.9,
+          2.65,
+          11.7
+        ]
+      ],
+      "olha": [
+        0,
+        2.35,
+        0
+      ],
+      "voz": {
+        "texto": "[curious] A lente desvia esses raios de luz, como uma lupa, concentrando cada ponto.",
+        "velocidade": 1.06,
+        "semente": 7204
+      },
+      "nota": "Lente"
+    },
+    {
+      "n": "05",
+      "cenario": "inversao",
+      "dur": 5.6,
+      "fala": "Os raios vindos de cima chegam embaixo, e os de baixo chegam *em cima*.",
+      "acao": "Raios cruzados destacados; flor invertida projetada no sensor. Luz quente; fundo azul-petróleo, peças neutras e guia amarelo. Som: pulso leve e efeito sincronizado com o movimento. Transição: corte por aproximação da peça seguinte.",
+      "cam": [
+        [
+          -2.5,
+          2.95,
+          12.6
+        ],
+        [
+          -1.9,
+          2.65,
+          11.7
+        ]
+      ],
+      "olha": [
+        0,
+        2.35,
+        0
+      ],
+      "voz": {
+        "texto": "[surprised] Os raios vindos de cima chegam embaixo, e os de baixo chegam em cima.",
+        "velocidade": 1.04,
+        "semente": 7205
+      }
+    },
+    {
+      "n": "06",
+      "cenario": "foco",
+      "dur": 4.9,
+      "fala": "Mas se a luz convergir no lugar errado, a imagem fica *borrada*.",
+      "acao": "Mancha desfocada no sensor; ponto de convergência fora dele. Luz quente; fundo azul-petróleo, peças neutras e guia amarelo. Som: pulso leve e efeito sincronizado com o movimento. Transição: corte por aproximação da peça seguinte.",
+      "cam": [
+        [
+          -2.5,
+          2.95,
+          12.6
+        ],
+        [
+          -1.9,
+          2.65,
+          11.7
+        ]
+      ],
+      "olha": [
+        0,
+        2.35,
+        0
+      ],
+      "voz": {
+        "texto": "[curious] Mas se a luz convergir no lugar errado, a imagem fica borrada.",
+        "velocidade": 1.04,
+        "semente": 7206
+      }
+    },
+    {
+      "n": "07",
+      "cenario": "ajuste",
+      "dur": 5.6,
+      "fala": "Por isso, a câmera ajusta suas lentes até formar uma imagem *nítida* no sensor.",
+      "acao": "Lente desliza; os feixes passam a convergir no plano do sensor. Luz quente; fundo azul-petróleo, peças neutras e guia amarelo. Som: pulso leve e efeito sincronizado com o movimento. Transição: corte por aproximação da peça seguinte.",
+      "cam": [
+        [
+          -2.5,
+          2.95,
+          12.6
+        ],
+        [
+          -1.9,
+          2.65,
+          11.7
+        ]
+      ],
+      "olha": [
+        0,
+        2.35,
+        0
+      ],
+      "voz": {
+        "texto": "[warm] Por isso, a câmera ajusta suas lentes até formar uma imagem nítida no sensor.",
+        "velocidade": 1.05,
+        "semente": 7207
+      },
+      "nota": "Foco"
+    },
+    {
+      "n": "08",
+      "cenario": "abertura",
+      "dur": 6.0,
+      "fala": "Antes disso, em muitas câmeras, uma pequena abertura dentro da lente controla quanta *luz* entra.",
+      "acao": "Diafragma em macro; lâminas abrem e fecham. Luz quente; fundo azul-petróleo, peças neutras e guia amarelo. Som: pulso leve e efeito sincronizado com o movimento. Transição: corte por aproximação da peça seguinte.",
+      "cam": [
+        [
+          0.5,
+          2.85,
+          8.4
+        ],
+        [
+          0.05,
+          2.55,
+          7.6
+        ]
+      ],
+      "olha": [
+        0,
+        2.5,
+        0
+      ],
+      "voz": {
+        "texto": "[curious] Antes disso, em muitas câmeras, uma pequena abertura dentro da lente controla quanta luz entra.",
+        "velocidade": 1.06,
+        "semente": 7208
+      },
+      "nota": "Diafragma"
+    },
+    {
+      "n": "09",
+      "cenario": "tempo",
+      "dur": 5.6,
+      "fala": "E o *obturador* controla por quanto tempo o sensor recebe ou registra essa luz.",
+      "acao": "Cortinas deslizam em frente ao sensor; partículas fluem durante a abertura. Luz quente; fundo azul-petróleo, peças neutras e guia amarelo. Som: pulso leve e efeito sincronizado com o movimento. Transição: corte por aproximação da peça seguinte.",
+      "cam": [
+        [
+          0.5,
+          2.85,
+          8.4
+        ],
+        [
+          0.05,
+          2.55,
+          7.6
+        ]
+      ],
+      "olha": [
+        0,
+        2.5,
+        0
+      ],
+      "voz": {
+        "texto": "[curious] E o obturador controla por quanto tempo o sensor recebe ou registra essa luz.",
+        "velocidade": 1.05,
+        "semente": 7209
+      },
+      "nota": "Obturador"
+    },
+    {
+      "n": "10",
+      "cenario": "sensor",
+      "dur": 4.9,
+      "fala": "Agora vem a parte surpreendente: o sensor não enxerga uma *foto* pronta.",
+      "acao": "Zoom no sensor, que se transforma em matriz luminosa. Luz quente; fundo azul-petróleo, peças neutras e guia amarelo. Som: pulso leve e efeito sincronizado com o movimento. Transição: corte por aproximação da peça seguinte.",
+      "cam": [
+        [
+          0.5,
+          2.85,
+          8.4
+        ],
+        [
+          0.05,
+          2.55,
+          7.6
+        ]
+      ],
+      "olha": [
+        0,
+        2.5,
+        0
+      ],
+      "voz": {
+        "texto": "[surprised] Agora vem a parte surpreendente: o sensor não enxerga uma foto pronta.",
+        "velocidade": 1.03,
+        "semente": 7210
+      }
+    },
+    {
+      "n": "11",
+      "cenario": "pixel",
+      "dur": 4.5,
+      "fala": "Ele contém milhões de pequenos pontos sensíveis à luz, chamados *fotossítios*.",
+      "acao": "Grade de fotossítios ampliados, sinais surgem à medida que a luz chega. Luz quente; fundo azul-petróleo, peças neutras e guia amarelo. Som: pulso leve e efeito sincronizado com o movimento. Transição: corte por aproximação da peça seguinte.",
+      "cam": [
+        [
+          0.5,
+          2.85,
+          8.4
+        ],
+        [
+          0.05,
+          2.55,
+          7.6
+        ]
+      ],
+      "olha": [
+        0,
+        2.5,
+        0
+      ],
+      "voz": {
+        "texto": "[warm] Ele contém milhões de pequenos pontos sensíveis à luz, chamados fotossítios.",
+        "velocidade": 1.05,
+        "semente": 7211
+      },
+      "nota": "Fotossítios"
+    },
+    {
+      "n": "12",
+      "cenario": "carga",
+      "dur": 6.0,
+      "fala": "Quanto mais luz chega a cada ponto, maior é o sinal *elétrico* que ele produz.",
+      "acao": "Três poços acumulam quantidades diferentes de pequenas cargas. Luz quente; fundo azul-petróleo, peças neutras e guia amarelo. Som: pulso leve e efeito sincronizado com o movimento. Transição: corte por aproximação da peça seguinte.",
+      "cam": [
+        [
+          0.5,
+          2.85,
+          8.4
+        ],
+        [
+          0.05,
+          2.55,
+          7.6
+        ]
+      ],
+      "olha": [
+        0,
+        2.5,
+        0
+      ],
+      "voz": {
+        "texto": "[curious] Quanto mais luz chega a cada ponto, maior é o sinal elétrico que ele produz.",
+        "velocidade": 1.06,
+        "semente": 7212
+      }
+    },
+    {
+      "n": "13",
+      "cenario": "cores",
+      "dur": 4.9,
+      "fala": "Mas como a câmera sabe qual é a *cor* de cada detalhe?",
+      "acao": "Grade neutra torna-se mosaico de filtros coloridos. Luz quente; fundo azul-petróleo, peças neutras e guia amarelo. Som: pulso leve e efeito sincronizado com o movimento. Transição: corte por aproximação da peça seguinte.",
+      "cam": [
+        [
+          0.5,
+          2.85,
+          8.4
+        ],
+        [
+          0.05,
+          2.55,
+          7.6
+        ]
+      ],
+      "olha": [
+        0,
+        2.5,
+        0
+      ],
+      "voz": {
+        "texto": "[curious] Mas como a câmera sabe qual é a cor de cada detalhe?",
+        "velocidade": 1.04,
+        "semente": 7213
+      }
+    },
+    {
+      "n": "14",
+      "cenario": "filtros",
+      "dur": 5.6,
+      "fala": "Na maioria dos sensores, filtros vermelhos, verdes e azuis separam a luz em *cores*.",
+      "acao": "Mosaico Bayer ampliado: dois verdes, vermelho e azul em cada bloco. Luz quente; fundo azul-petróleo, peças neutras e guia amarelo. Som: pulso leve e efeito sincronizado com o movimento. Transição: corte por aproximação da peça seguinte.",
+      "cam": [
+        [
+          0.5,
+          2.85,
+          8.4
+        ],
+        [
+          0.05,
+          2.55,
+          7.6
+        ]
+      ],
+      "olha": [
+        0,
+        2.5,
+        0
+      ],
+      "voz": {
+        "texto": "[warm] Na maioria dos sensores, filtros vermelhos, verdes e azuis separam a luz em cores.",
+        "velocidade": 1.05,
+        "semente": 7214
+      },
+      "nota": "Filtros de cor"
+    },
+    {
+      "n": "15",
+      "cenario": "processador",
+      "dur": 5.6,
+      "fala": "O *processador* combina esses sinais e estima as cores que faltam em cada ponto.",
+      "acao": "Mosaico de amostras se transforma em imagem colorida da flor. Luz quente; fundo azul-petróleo, peças neutras e guia amarelo. Som: pulso leve e efeito sincronizado com o movimento. Transição: corte por aproximação da peça seguinte.",
+      "cam": [
+        [
+          0.5,
+          2.85,
+          8.4
+        ],
+        [
+          0.05,
+          2.55,
+          7.6
+        ]
+      ],
+      "olha": [
+        0,
+        2.5,
+        0
+      ],
+      "voz": {
+        "texto": "[warm] O processador combina esses sinais e estima as cores que faltam em cada ponto.",
+        "velocidade": 1.06,
+        "semente": 7215
+      },
+      "nota": "Processador"
+    },
+    {
+      "n": "16",
+      "cenario": "arquivo",
+      "dur": 5.6,
+      "fala": "Então a imagem é orientada corretamente e pode ser salva como um arquivo *digital*.",
+      "acao": "Cartão da foto gira até ficar na orientação correta; ícone de arquivo surge. Luz quente; fundo azul-petróleo, peças neutras e guia amarelo. Som: pulso leve e efeito sincronizado com o movimento. Transição: corte por aproximação da peça seguinte.",
+      "cam": [
+        [
+          0.5,
+          2.85,
+          8.4
+        ],
+        [
+          0.05,
+          2.55,
+          7.6
+        ]
+      ],
+      "olha": [
+        0,
+        2.5,
+        0
+      ],
+      "voz": {
+        "texto": "[warm] Então a imagem é orientada corretamente e pode ser salva como um arquivo digital.",
+        "velocidade": 1.04,
+        "semente": 7216
+      }
+    },
+    {
+      "n": "17",
+      "cenario": "final",
+      "dur": 5.2,
+      "fala": "Ou seja, uma foto é a *luz* de um instante, transformada em informação.",
+      "acao": "Flor, lente e sensor voltam a aparecer juntos; foto final ao lado. Luz quente; fundo azul-petróleo, peças neutras e guia amarelo. Som: pulso leve e efeito sincronizado com o movimento. Transição: corte por aproximação da peça seguinte.",
+      "cam": [
+        [
+          -2.5,
+          2.95,
+          12.6
+        ],
+        [
+          -1.9,
+          2.65,
+          11.7
+        ]
+      ],
+      "olha": [
+        0,
+        2.35,
+        0
+      ],
+      "voz": {
+        "texto": "[warm] Ou seja, uma foto é a luz de um instante, transformada em informação.",
+        "velocidade": 1.03,
+        "semente": 7217
+      },
+      "final": [
+        "Uma foto é luz",
+        "transformada em informação."
+      ]
+    }
+  ]
+}
