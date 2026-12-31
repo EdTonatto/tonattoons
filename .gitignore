@@ -1,0 +1,4 @@
+.env
+audios/
+__pycache__/
+*.parte
