@@ -8,9 +8,12 @@ Código comum a todos os vídeos. Uma melhoria aqui vale para todos na próxima 
 | `alinhar.py` | Acha o tempo de cada palavra e avisa se um áudio parece trocado |
 | `render.py` | Filma as cenas quadro a quadro |
 | `montagem.py` | Junta cenas, voz e música |
+| `marca.py` | Nos vídeos de `videos/coisas/`: marca @tonattoons o vídeo todo e aviso de curtir e seguir dos 30 aos 35 s |
 | `js/base.js` | Formas, materiais, câmera e funções de tempo |
 | `js/pecas.js` | Personagem, objetos e ambientes prontos |
 | `js/tela.js` | Legenda, título, frases finais e capa |
+
+Para marcar um MP4 já montado: `python -m motor.marca video.mp4` (com o Python do `.venv`).
 
 ## Pasta de um vídeo
 

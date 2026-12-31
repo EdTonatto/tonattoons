@@ -234,7 +234,13 @@ def finaliza(origem, r, config, pasta, so_versao):
         else:
             musica = som = som or trilha(r, pasta)
         arquivo = destino / f"{origem.name}_{nome}.mp4"
-        total = montar(r["cenas"], pasta, arquivo, v, musica)
+        if origem.parent.name == "coisas":  # Explicando Coisas leva a marca do canal
+            sem_marca = pasta / "sem_marca.mp4"
+            total = montar(r["cenas"], pasta, sem_marca, v, musica)
+            print("Marca do canal e aviso de curtir e seguir")
+            aplica(sem_marca, arquivo)
+        else:
+            total = montar(r["cenas"], pasta, arquivo, v, musica)
         prontos += 1
         print(f"Pronto: {arquivo.relative_to(AQUI)} ({int(total // 60)}min{int(total % 60):02d})")
     if not prontos:
@@ -322,6 +328,7 @@ if __name__ == "__main__":
     try:
         from motor.alinhar import alinhar
         from motor.comum import AUDIOS, MUSICAS, SAIDA, TRABALHO, VIDEOS, Erro, duracao_da_cena, grava_json, le_json
+        from motor.marca import aplica
         from motor.montagem import linha_do_tempo, montar
         from motor.preparar import fontes, preparar
     except ModuleNotFoundError as e:
