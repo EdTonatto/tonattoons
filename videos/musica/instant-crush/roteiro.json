@@ -1,0 +1,257 @@
+{
+  "titulo": "Instant Crush",
+  "artista": "Daft Punk e Julian Casablancas",
+  "fps": 30,
+  "abertura": {
+    "linhas": ["INSTANT", "CRUSH"],
+    "subtitulo": "o que ela realmente quer dizer"
+  },
+  "ingles": {
+    "Instant Crush": ["Ínstant Crâsh", "/ˈɪnstənt ˈkrʌʃ/"],
+    "Daft Punk": ["Déft Pânk", "/ˈdæft ˈpʌŋk/"],
+    "Julian": ["Djúlian", "/ˈdʒuːliən/"],
+    "Strokes": ["Strôucs", "/ˈstroʊks/"]
+  },
+  "cenas": [
+    {
+      "n": "01",
+      "cenario": "tituloEstacao",
+      "dur": 6.4,
+      "fala": "Você conhece “Instant Crush”, do Daft Punk. Mas sabe o que ela *realmente* quer dizer?",
+      "acao": "Noite. Téo, adulto, sozinho na estação, segura um pote com uma luzinha dentro.",
+      "cam": [
+        [0.6, 2.6, 13],
+        [0.2, 2.2, 10.5]
+      ],
+      "olha": [0, 2.6, 0],
+      "voz": {
+        "texto": "[playful] Você conhece “Instant Crush”, do Daft Punk. Mas sabe o que ela realmente quer dizer?",
+        "velocidade": 1.06,
+        "semente": 7
+      }
+    },
+    {
+      "n": "02",
+      "cenario": "poteClose",
+      "dur": 5.2,
+      "fala": "Ela fala daquela pessoa que você viu *uma vez* na vida, e nunca mais esqueceu!",
+      "acao": "Perto do rosto dele. A luz do pote pulsa e ele sorri de leve.",
+      "cam": [
+        [1.6, 2.1, 6.2],
+        [0.5, 1.9, 5]
+      ],
+      "olha": [0, 1.45, 0],
+      "voz": {
+        "texto": "[speaking through a smile] Ela fala daquela pessoa que você viu uma vez na vida, e nunca mais esqueceu!",
+        "velocidade": 1.05,
+        "semente": 7
+      }
+    },
+    {
+      "n": "03",
+      "cenario": "praia",
+      "dur": 6.6,
+      "fala": "A dupla pensou numa *lembrança de infância*: conhecer uma garota no verão.",
+      "acao": "Praia ao pôr do sol. Téo e Lia, crianças, se olham. Nasce uma faísca entre os dois.",
+      "cam": [
+        [-1.5, 2.4, 13.5],
+        [0, 1.9, 9.6]
+      ],
+      "olha": [0, 1.7, 0],
+      "voz": {
+        "texto": "[warm] A dupla pensou numa lembrança de infância: conhecer uma garota no verão.",
+        "velocidade": 1.05,
+        "semente": 7
+      }
+    },
+    {
+      "n": "04",
+      "cenario": "trem",
+      "dur": 4.8,
+      "fala": "Só que aí você *perde a chance* de ficar com ela!",
+      "acao": "O trem parte levando Lia. Téo corre, acena e fica para trás.",
+      "cam": [
+        [0, 2.3, 11.5],
+        [0.8, 2.2, 12.5]
+      ],
+      "olha": [0, 1.9, 0],
+      "voz": {
+        "texto": "[playful] Só que aí você perde a chance de ficar com ela!",
+        "velocidade": 1.05,
+        "semente": 7
+      }
+    },
+    {
+      "n": "05",
+      "cenario": "guardaLuz",
+      "dur": 5.0,
+      "fala": "O momento passa voando. Mas o *sentimento*? Esse fica!",
+      "acao": "A faísca flutua até ele. Téo guarda a luz num pote.",
+      "cam": [
+        [1.5, 1.8, 8.5],
+        [0.4, 1.5, 6.2]
+      ],
+      "olha": [0, 1.35, 0],
+      "voz": {
+        "texto": "[speaking through a smile] O momento passa voando. Mas o sentimento? Esse fica!",
+        "velocidade": 1.05,
+        "semente": 7
+      }
+    },
+    {
+      "n": "06",
+      "cenario": "fitas",
+      "dur": 6.4,
+      "fala": "E olha que curioso: o Julian Casablancas, dos Strokes, ouviu *duas músicas* diferentes da dupla.",
+      "acao": "Estúdio. Duas fitas cassete, A e B, dançam uma de cada lado do cantor.",
+      "cam": [
+        [0, 2.6, 13],
+        [0, 2.4, 11.4]
+      ],
+      "olha": [0, 2.2, 0],
+      "nota": "2010",
+      "voz": {
+        "texto": "[enthusiastic] E olha que curioso: o Julian Casablancas, dos Strokes, ouviu duas músicas diferentes da dupla.",
+        "velocidade": 1.08,
+        "semente": 7
+      }
+    },
+    {
+      "n": "07",
+      "cenario": "fitasJuntas",
+      "dur": 6.2,
+      "fala": "Aí ele perguntou: e se a gente *juntar as duas*? Uma virou o verso, e a outra, o refrão!",
+      "acao": "O cantor empurra as fitas uma contra a outra. Elas se encaixam com um clarão.",
+      "cam": [
+        [0, 2.4, 11.5],
+        [0, 2.4, 10.6]
+      ],
+      "olha": [0, 2.4, 0],
+      "voz": {
+        "texto": "[enthusiastic] Aí ele perguntou: e se a gente juntar as duas? Uma virou o verso, e a outra, o refrão!",
+        "velocidade": 1.08,
+        "semente": 7
+      }
+    },
+    {
+      "n": "08",
+      "cenario": "papel",
+      "dur": 6.6,
+      "fala": "Ele até escreveu uma letra contando a história todinha. Achou sem graça e *jogou fora*!",
+      "acao": "Na mesa, ele amassa o papel e arremessa no cesto, já cheio de bolinhas.",
+      "cam": [
+        [0.9, 2.8, 12],
+        [0.35, 2.6, 10.8]
+      ],
+      "olha": [0.3, 1.7, 0],
+      "voz": {
+        "texto": "[amused] Ele até escreveu uma letra contando a história todinha. Achou sem graça e jogou fora!",
+        "velocidade": 1.08,
+        "semente": 7
+      }
+    },
+    {
+      "n": "09",
+      "cenario": "improviso",
+      "dur": 5.8,
+      "fala": "Aí foi no *improviso*! Talvez por isso pareça uma lembrança: solta, meio embaralhada.",
+      "acao": "No microfone, olhos fechados. Fotos e luzinhas giram em volta dele.",
+      "cam": [
+        [-1.5, 2.2, 10.5],
+        [1.2, 2.3, 9]
+      ],
+      "olha": [0, 2.0, 0],
+      "voz": {
+        "texto": "[enthusiastic] Aí foi no improviso! Talvez por isso pareça uma lembrança: solta, meio embaralhada.",
+        "velocidade": 1.06,
+        "semente": 7
+      }
+    },
+    {
+      "n": "10",
+      "cenario": "robo",
+      "dur": 7.2,
+      "fala": "E aquela voz de robô? Foi ele que pediu! O Julian queria soar como um *ciborgue*.",
+      "acao": "O cantor gira um botão enorme e, num estalo, vira um robozinho de lata.",
+      "cam": [
+        [0.6, 2.4, 11.8],
+        [0.4, 2.2, 10.2]
+      ],
+      "olha": [0.45, 1.9, 0],
+      "voz": {
+        "texto": "[playful] E aquela voz de robô? Foi ele que pediu! O Julian queria soar como um ciborgue.",
+        "velocidade": 1.08,
+        "semente": 7
+      }
+    },
+    {
+      "n": "11",
+      "cenario": "coracao",
+      "dur": 5.4,
+      "fala": "Só que, por trás da máquina, o que ela sente é muito *humano*.",
+      "acao": "A portinha no peito do robô se abre: lá dentro está a mesma luz do pote.",
+      "cam": [
+        [1.4, 1.9, 6.8],
+        [0, 1.6, 4.6]
+      ],
+      "olha": [0, 1.45, 0],
+      "voz": {
+        "texto": "[warm] Só que, por trás da máquina, o que ela sente é muito humano.",
+        "velocidade": 1.04,
+        "semente": 7
+      }
+    },
+    {
+      "n": "12",
+      "cenario": "livro",
+      "dur": 7.6,
+      "fala": "Até o clipe entra nessa: ele se inspira em “O Soldadinho de Chumbo”, outro *amor impossível*.",
+      "acao": "Um livro pop-up se abre: um barquinho de papel navega perto de uma lua de papel, sem alcançá-la.",
+      "cam": [
+        [0, 7, 12.5],
+        [0, 4.8, 11]
+      ],
+      "olha": [0, 1.6, 0],
+      "voz": {
+        "texto": "[enthusiastic] Até o clipe entra nessa: ele se inspira em “O Soldadinho de Chumbo”, outro amor impossível.",
+        "velocidade": 1.06,
+        "semente": 7
+      }
+    },
+    {
+      "n": "13",
+      "cenario": "tremPassa",
+      "dur": 5.4,
+      "fala": "Porque tem gente que passa pela sua vida *num instante*...",
+      "acao": "De volta à estação. Um trem cruza na frente do Téo.",
+      "cam": [
+        [1.2, 2.6, -7.8],
+        [0.4, 2.4, -7]
+      ],
+      "olha": [-0.35, 1.9, 3],
+      "voz": {
+        "texto": "[warm] Porque tem gente que passa pela sua vida num instante...",
+        "velocidade": 1.03,
+        "semente": 7
+      }
+    },
+    {
+      "n": "14",
+      "cenario": "reencontro",
+      "dur": 8.4,
+      "fala": "...e acende uma luz que *nunca mais* se apaga!",
+      "acao": "O trem some. Do outro lado, Lia, adulta, segura um pote igual. As duas luzes sobem e se encontram.",
+      "cam": [
+        [0.9, 2.4, -6.6],
+        [0, 3.4, -11]
+      ],
+      "olha": [0, 2.6, 3],
+      "final": ["Durou um instante.", "Ficou pra sempre."],
+      "voz": {
+        "texto": "[speaking through a smile] ...e acende uma luz que nunca mais se apaga!",
+        "velocidade": 1.02,
+        "semente": 7
+      }
+    }
+  ]
+}

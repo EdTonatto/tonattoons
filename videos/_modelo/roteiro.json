@@ -1,0 +1,36 @@
+{
+  "titulo": "Título do vídeo",
+  "fps": 30,
+  "cor_destaque": "#ffb347",
+  "abertura": { "linhas": ["TÍTULO", "GRANDE"], "subtitulo": "a pergunta do vídeo" },
+  "ingles": {},
+  "cenas": [
+    {
+      "n": "01",
+      "cenario": "gancho",
+      "dur": 5,
+      "fala": "Esta é a primeira fala, com uma palavra em *destaque*.",
+      "acao": "O personagem acena com uma luz do lado.",
+      "cam": [
+        [0.6, 2.4, 12],
+        [0.2, 2.2, 10]
+      ],
+      "olha": [0, 2.2, 0],
+      "voz": { "texto": "[playful] Esta é a primeira fala, com uma palavra em destaque.", "velocidade": 1.05 }
+    },
+    {
+      "n": "02",
+      "cenario": "resposta",
+      "dur": 7,
+      "fala": "E esta é a última, que volta para a *imagem* do começo!",
+      "acao": "A luz sobe e o personagem comemora.",
+      "cam": [
+        [0, 2.2, 10],
+        [0, 2.6, 12]
+      ],
+      "olha": [0, 2.2, 0],
+      "final": ["Primeira frase.", "Segunda frase."],
+      "voz": { "texto": "[warm] E esta é a última, que volta para a imagem do começo!", "velocidade": 1.03 }
+    }
+  ]
+}

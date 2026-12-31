@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.wav binary
+*.mp3 binary
+*.m4a binary
+*.png binary
+*.ttf binary
+*.woff2 binary

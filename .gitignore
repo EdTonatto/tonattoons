@@ -1,4 +1,24 @@
+# segredos
 .env
-audios/
+
+# instalado pelo instalar.py
+.venv/
+node_modules/
+
+# gerado na montagem
+trabalho/
+saida/
+
+# músicas de artistas: só no seu computador
+musicas/*
+!musicas/LEIA-ME.md
+
+# narração: vão só as falas escolhidas
+narracao/audios/frases/
+narracao/audios/**/tomadas/
+narracao/audios/*.zip
+/audios/
+
 __pycache__/
 *.parte
+.DS_Store

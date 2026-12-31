@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Gera a narração do canal Explicando Coisas na API do HeyGen (HeyGen Voice 1).
+"""Gera a narração dos vídeos na API do HeyGen (HeyGen Voice 1).
 
 Só usa a biblioteca padrão do Python 3.8+: não precisa instalar nada.
 
-  python gerar_voz.py roteiro roteiros/video.md --simular      confere tudo, sem gastar
-  python gerar_voz.py roteiro roteiros/video.md                gera um WAV por fala
-  python gerar_voz.py roteiro roteiros/video.md --cenas 2 9 --tomadas 3
-  python gerar_voz.py frase "[warm] Oi, tudo bem?" --nome oi   gera uma frase solta
-  python gerar_voz.py vozes                                    lista as suas vozes
-  python gerar_voz.py clonar amostra.mp3 --nome "Minha voz"    cria um clone de voz
+  python narracao/gerar_voz.py roteiro narracao/roteiros/video.md --simular      confere tudo, sem gastar
+  python narracao/gerar_voz.py roteiro narracao/roteiros/video.md                gera um WAV por fala
+  python narracao/gerar_voz.py roteiro narracao/roteiros/video.md --cenas 2 9 --tomadas 3
+  python narracao/gerar_voz.py frase "[warm] Oi, tudo bem?" --nome oi   gera uma frase solta
+  python narracao/gerar_voz.py vozes                                    lista as suas vozes
+  python narracao/gerar_voz.py clonar amostra.mp3 --nome "Minha voz"    cria um clone de voz
 
 A chave vem de HEYGEN_API_KEY (ambiente, arquivo .env ou Secrets do Colab).
 Se não achar, o programa pede na hora. Nunca escreva a chave neste arquivo.
@@ -27,6 +27,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+AQUI = os.path.dirname(os.path.abspath(__file__))
 API = "https://api.heygen.com"
 AGENTE = "narrador/1.0"
 VOZ_DO_CANAL = "bcff9bded44342f3a0f05cadebe284fd"
@@ -57,8 +58,8 @@ ESTILOS = {
 # ---------- configuração ----------
 
 def carregar_env():
-    """Lê um .env simples (NOME=valor) da pasta atual ou da pasta do programa."""
-    pastas = [os.getcwd(), os.path.dirname(os.path.abspath(__file__))]
+    """Lê um .env simples (NOME=valor) da pasta atual, da raiz do repositório ou da pasta do programa."""
+    pastas = [os.getcwd(), os.path.dirname(AQUI), AQUI]
     for pasta in pastas:
         caminho = os.path.join(pasta, ".env")
         if not os.path.exists(caminho):
@@ -203,6 +204,12 @@ def ler_roteiro(caminho):
     return cenas
 
 
+def nome_do_video(caminho):
+    """roteiros/kiribati.md -> kiribati; videos/musica/instant-crush/roteiro.json -> instant-crush"""
+    nome = os.path.splitext(os.path.basename(caminho))[0]
+    return os.path.basename(os.path.dirname(os.path.abspath(caminho))) if nome == "roteiro" else nome
+
+
 def monta_pedido(voz, a):
     """Transforma a direção de uma fala no corpo que a API espera."""
     extra = set(voz) - set(FAIXAS) - {"texto"}
@@ -240,7 +247,7 @@ def cmd_roteiro(a):
     # Monta todos os pedidos antes de enviar: um erro na última fala aparece sem gastar nada.
     fila = [(c["n"], monta_pedido(c["voz"], a)) for c in cenas if not quer or c["n"] in quer]
 
-    pasta = a.saida or os.path.join("audios", os.path.splitext(os.path.basename(a.arquivo))[0])
+    pasta = a.saida or os.path.join(AQUI, "audios", nome_do_video(a.arquivo))
     registro = os.path.join(pasta, "geracao.json")
     feito = {}
     if os.path.exists(registro):
@@ -292,7 +299,7 @@ def cmd_frase(a):
     if a.simular:
         print(json.dumps(b, ensure_ascii=False, indent=1))
         return
-    pasta = a.saida or os.path.join("audios", "frases")
+    pasta = a.saida or os.path.join(AQUI, "audios", "frases")
     os.makedirs(pasta, exist_ok=True)
     gera(b, os.path.join(pasta, a.nome + ".wav"), chave())
 
@@ -349,7 +356,7 @@ def main():
 
     comum = argparse.ArgumentParser(add_help=False)
     comum.add_argument("--voz", default=os.environ.get("HEYGEN_VOICE_ID") or VOZ_DO_CANAL, help="ID da voz (padrão: a do canal)")
-    comum.add_argument("--saida", help="pasta de saída (padrão: audios/NOME_DO_ROTEIRO)")
+    comum.add_argument("--saida", help="pasta de saída (padrão: narracao/audios/NOME_DO_VIDEO)")
     comum.add_argument("--idioma", default="pt")
     comum.add_argument("--modelo", default="heygen-voice-1", choices=list(PRECO))
     comum.add_argument("--estilo", default="marcas", choices=list(ESTILOS), help="padrão: usa as marcas do roteiro")

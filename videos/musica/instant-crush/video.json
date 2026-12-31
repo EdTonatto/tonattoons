@@ -1,0 +1,10 @@
+{
+  "versoes": {
+    "com_musica": { "musica": "instant-crush.mp3", "ancora": "07:91", "volume": 12.5 },
+    "segura": {}
+  },
+  "capa": {
+    "linhas": ["INSTANT", "CRUSH"],
+    "frase": "o que ela realmente quer dizer"
+  }
+}
