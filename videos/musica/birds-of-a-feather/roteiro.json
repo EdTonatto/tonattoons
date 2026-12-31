@@ -1,0 +1,426 @@
+{
+  "titulo": "Birds of a Feather",
+  "artista": "Billie Eilish",
+  "fps": 30,
+  "cor_destaque": "#ffd166",
+  "abertura": {
+    "linhas": [
+      "BIRDS OF",
+      "A FEATHER"
+    ],
+    "subtitulo": "o que ela realmente quer dizer"
+  },
+  "ingles": {},
+  "cenas": [
+    {
+      "n": "01",
+      "cenario": "gancho",
+      "dur": 7,
+      "fala": "Parece uma música de amor feliz. Mas por que Billie Eilish canta sobre o *fim da vida*?",
+      "acao": "Nina e Ravi seguram dois pássaros de papel iguais, diante de um céu de fim de tarde.",
+      "cam": [
+        [
+          0,
+          2.5,
+          13
+        ],
+        [
+          0,
+          2.5,
+          11.8
+        ]
+      ],
+      "olha": [
+        0,
+        2.65,
+        0
+      ],
+      "voz": {
+        "texto": "Parece uma música de amor feliz. Mas por que Billie Eilish canta sobre o fim da vida?",
+        "velocidade": 1.05,
+        "semente": 7
+      }
+    },
+    {
+      "n": "02",
+      "cenario": "encontro",
+      "dur": 6,
+      "fala": "O título vem de um ditado inglês: pessoas parecidas costumam *andar juntas*.",
+      "acao": "Nina e Ravi chegam pelo caminho e aproximam os pássaros de papel.",
+      "cam": [
+        [
+          0,
+          2.2,
+          13
+        ],
+        [
+          0,
+          2.1,
+          11
+        ]
+      ],
+      "olha": [
+        0,
+        1.75,
+        0
+      ],
+      "voz": {
+        "texto": "O título vem de um ditado inglês: pessoas parecidas costumam andar juntas.",
+        "velocidade": 1.05,
+        "semente": 7
+      }
+    },
+    {
+      "n": "03",
+      "cenario": "vinculo",
+      "dur": 6,
+      "fala": "Na música, esse vínculo é tão forte que a ideia de perder alguém parece *insuportável*.",
+      "acao": "Uma rajada ergue um dos pássaros; Ravi estende a mão, preocupado.",
+      "cam": [
+        [
+          0.2,
+          2.4,
+          11.7
+        ],
+        [
+          0.1,
+          2.4,
+          10.8
+        ]
+      ],
+      "olha": [
+        0,
+        2.2,
+        0
+      ],
+      "voz": {
+        "texto": "Na música, esse vínculo é tão forte que a ideia de perder alguém parece insuportável.",
+        "velocidade": 1.05,
+        "semente": 7
+      }
+    },
+    {
+      "n": "04",
+      "cenario": "tempestade",
+      "dur": 6,
+      "fala": "É uma declaração apaixonada, mas com um lado sombrio: o *medo da separação*.",
+      "acao": "Uma tempestade se aproxima e os dois abrigam os pássaros ao lado de uma árvore.",
+      "cam": [
+        [
+          0.5,
+          2.3,
+          13
+        ],
+        [
+          0,
+          2.2,
+          11.4
+        ]
+      ],
+      "olha": [
+        0,
+        1.9,
+        0
+      ],
+      "voz": {
+        "texto": "É uma declaração apaixonada, mas com um lado sombrio: o medo da separação.",
+        "velocidade": 1.05,
+        "semente": 7
+      }
+    },
+    {
+      "n": "05",
+      "cenario": "escrita",
+      "dur": 6.4,
+      "fala": "E olha a ironia: Billie e Finneas começaram querendo escrever uma canção de amor *sem reviravoltas*.",
+      "acao": "Em um estúdio, dois compositores genéricos experimentam ideias em um caderno aberto.",
+      "cam": [
+        [
+          0.5,
+          3.1,
+          12.5
+        ],
+        [
+          0,
+          2.8,
+          11.6
+        ]
+      ],
+      "olha": [
+        0,
+        1.85,
+        0
+      ],
+      "voz": {
+        "texto": "E olha a ironia: Billie e Finneas começaram querendo escrever uma canção de amor sem reviravoltas.",
+        "velocidade": 1.05,
+        "semente": 7
+      }
+    },
+    {
+      "n": "06",
+      "cenario": "inversao",
+      "dur": 6.1,
+      "fala": "Mas Finneas sugeriu inverter a promessa tradicional de amor. A música ganhou um toque *mórbido*.",
+      "acao": "Sobre a mesa, duas fitas contrastantes giram e trocam de lugar.",
+      "cam": [
+        [
+          0,
+          3.1,
+          11.6
+        ],
+        [
+          0,
+          2.7,
+          10
+        ]
+      ],
+      "olha": [
+        0,
+        1.85,
+        0
+      ],
+      "voz": {
+        "texto": "Mas Finneas sugeriu inverter a promessa tradicional de amor. A música ganhou um toque mórbido.",
+        "velocidade": 1.05,
+        "semente": 7
+      }
+    },
+    {
+      "n": "07",
+      "cenario": "refrão",
+      "dur": 6.3,
+      "fala": "Eles ficaram tão inseguros com a composição que chegaram a *reescrever o refrão* inteiro.",
+      "acao": "Um compositor troca páginas de um caderno, enquanto a parceira escuta e aprova.",
+      "cam": [
+        [
+          0.2,
+          2.7,
+          12.1
+        ],
+        [
+          0,
+          2.4,
+          11
+        ]
+      ],
+      "olha": [
+        0,
+        1.9,
+        0
+      ],
+      "voz": {
+        "texto": "Eles ficaram tão inseguros com a composição que chegaram a reescrever o refrão inteiro.",
+        "velocidade": 1.05,
+        "semente": 7
+      }
+    },
+    {
+      "n": "08",
+      "cenario": "contraste",
+      "dur": 6,
+      "fala": "E o contraste era intencional: uma sonoridade luminosa com palavras sobre *perda e morte*.",
+      "acao": "Uma balança de brinquedo sustenta um pequeno sol brilhante e uma nuvem escura.",
+      "cam": [
+        [
+          0,
+          2.9,
+          11.8
+        ],
+        [
+          0,
+          2.5,
+          10.5
+        ]
+      ],
+      "olha": [
+        0,
+        2,
+        0
+      ],
+      "voz": {
+        "texto": "E o contraste era intencional: uma sonoridade luminosa com palavras sobre perda e morte.",
+        "velocidade": 1.05,
+        "semente": 7
+      }
+    },
+    {
+      "n": "09",
+      "cenario": "voz",
+      "dur": 6.5,
+      "fala": "Billie contou que foi uma das faixas mais *difíceis de cantar* de todo o álbum.",
+      "acao": "Cantora genérica tenta gravar diante do microfone; fita e luzes do estúdio acompanham.",
+      "cam": [
+        [
+          0.6,
+          2.3,
+          11.2
+        ],
+        [
+          0,
+          2.3,
+          10.3
+        ]
+      ],
+      "olha": [
+        0,
+        2,
+        0
+      ],
+      "voz": {
+        "texto": "Billie contou que foi uma das faixas mais difíceis de cantar de todo o álbum.",
+        "velocidade": 1.05,
+        "semente": 7
+      }
+    },
+    {
+      "n": "10",
+      "cenario": "crescendo",
+      "dur": 6.2,
+      "fala": "A voz vai ganhando intensidade, como se aquele sentimento já não *coubesse dentro dela*.",
+      "acao": "Anéis dourados se expandem em torno do microfone conforme a cantora se abre.",
+      "cam": [
+        [
+          0.3,
+          2.3,
+          11
+        ],
+        [
+          0,
+          2.7,
+          12
+        ]
+      ],
+      "olha": [
+        0,
+        2.3,
+        0
+      ],
+      "voz": {
+        "texto": "A voz vai ganhando intensidade, como se aquele sentimento já não coubesse dentro dela.",
+        "velocidade": 1.05,
+        "semente": 7
+      }
+    },
+    {
+      "n": "11",
+      "cenario": "clipe",
+      "dur": 6.4,
+      "fala": "No clipe, o diretor Aidan Zamiri transformou esse amor numa espécie de *força invisível*.",
+      "acao": "Maquete de dois pássaros de papel sobre um lago; uma corrente invisível os aproxima, sem reproduzir o clipe.",
+      "cam": [
+        [
+          0,
+          4.8,
+          11
+        ],
+        [
+          0,
+          4.1,
+          9.8
+        ]
+      ],
+      "olha": [
+        0,
+        1.1,
+        0
+      ],
+      "voz": {
+        "texto": "No clipe, o diretor Aidan Zamiri transformou esse amor numa espécie de força invisível.",
+        "velocidade": 1.05,
+        "semente": 7
+      }
+    },
+    {
+      "n": "12",
+      "cenario": "juntos",
+      "dur": 6.2,
+      "fala": "Talvez a música faça tanto sentido porque amar também é admitir que não *controlamos o futuro*.",
+      "acao": "A chuva cessa; Nina e Ravi voltam ao caminho, recuperando os pássaros amassados.",
+      "cam": [
+        [
+          0.5,
+          2.5,
+          12.7
+        ],
+        [
+          0,
+          2.1,
+          10.8
+        ]
+      ],
+      "olha": [
+        0,
+        1.9,
+        0
+      ],
+      "voz": {
+        "texto": "Talvez a música faça tanto sentido porque amar também é admitir que não controlamos o futuro.",
+        "velocidade": 1.03,
+        "semente": 7
+      }
+    },
+    {
+      "n": "13",
+      "cenario": "soltar",
+      "dur": 6,
+      "fala": "E não precisamos prometer a eternidade para reconhecer o quanto uma presença *importa hoje*.",
+      "acao": "Os dois levantam os pássaros juntos, preparando o voo.",
+      "cam": [
+        [
+          0.3,
+          2.5,
+          11.9
+        ],
+        [
+          0,
+          2.3,
+          10.8
+        ]
+      ],
+      "olha": [
+        0,
+        2.05,
+        0
+      ],
+      "voz": {
+        "texto": "E não precisamos prometer a eternidade para reconhecer o quanto uma presença importa hoje.",
+        "velocidade": 1.03,
+        "semente": 7
+      }
+    },
+    {
+      "n": "14",
+      "cenario": "final",
+      "dur": 8,
+      "fala": "Talvez amar seja isso: escolher voar lado a lado, mesmo sem saber *para onde o vento vai*.",
+      "acao": "Os pássaros dourados sobem juntos ao céu aberto; os dois observam com carinho.",
+      "cam": [
+        [
+          0,
+          2.4,
+          12
+        ],
+        [
+          0,
+          3.5,
+          14
+        ]
+      ],
+      "olha": [
+        0,
+        2.6,
+        0
+      ],
+      "voz": {
+        "texto": "Talvez amar seja isso: escolher voar lado a lado, mesmo sem saber para onde o vento vai.",
+        "velocidade": 1.03,
+        "semente": 7
+      },
+      "final": [
+        "O futuro é incerto.",
+        "O amor acontece agora."
+      ]
+    }
+  ]
+}

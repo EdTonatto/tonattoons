@@ -1,0 +1,18 @@
+{
+  "versoes": {
+    "com_musica": {
+      "musica": "birds-of-a-feather.mp3",
+      "inicio": 0,
+      "volume": 28,
+      "volume_fala": 20
+    },
+    "segura": {}
+  },
+  "capa": {
+    "linhas": [
+      "BIRDS OF",
+      "A FEATHER"
+    ],
+    "frase": "amar também é temer perder"
+  }
+}
