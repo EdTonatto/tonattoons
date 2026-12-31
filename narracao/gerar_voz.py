@@ -8,6 +8,7 @@ Só usa a biblioteca padrão do Python 3.8+: não precisa instalar nada.
   python narracao/gerar_voz.py roteiro narracao/roteiros/video.md --cenas 2 9 --tomadas 3
   python narracao/gerar_voz.py frase "[warm] Oi, tudo bem?" --nome oi   gera uma frase solta
   python narracao/gerar_voz.py vozes                                    lista as suas vozes
+  python narracao/gerar_voz.py vozes --publicas                         lista as vozes prontas do HeyGen
   python narracao/gerar_voz.py clonar amostra.mp3 --nome "Minha voz"    cria um clone de voz
 
 A chave vem de HEYGEN_API_KEY (ambiente, arquivo .env ou Secrets do Colab).
@@ -30,7 +31,6 @@ import urllib.request
 AQUI = os.path.dirname(os.path.abspath(__file__))
 API = "https://api.heygen.com"
 AGENTE = "narrador/1.0"
-VOZ_DO_CANAL = "bcff9bded44342f3a0f05cadebe284fd"
 SEMENTE = 7
 
 # US$ por milhão de caracteres, clone instantâneo (dez/2026). Serve só para a estimativa.
@@ -212,6 +212,8 @@ def nome_do_video(caminho):
 
 def monta_pedido(voz, a):
     """Transforma a direção de uma fala no corpo que a API espera."""
+    if not a.voz and not a.simular:
+        sys.exit("Falta a voz. Preencha HEYGEN_VOICE_ID no .env ou use --voz ID. Para ver os IDs, rode: vozes")
     extra = set(voz) - set(FAIXAS) - {"texto"}
     if extra:
         sys.exit('Campo desconhecido em "voz": ' + ", ".join(sorted(extra)))
@@ -307,7 +309,7 @@ def cmd_frase(a):
 def cmd_vozes(a):
     k, pagina, total = chave(), None, 0
     while True:
-        q = {"type": "private", "limit": 100}
+        q = {"type": "public" if a.publicas else "private", "limit": 100}
         if pagina:
             q["token"] = pagina
         r, _ = chama("GET", "/v3/models/audio/voices?" + urllib.parse.urlencode(q), k)
@@ -317,6 +319,9 @@ def cmd_vozes(a):
         pagina = r.get("next_token")
         if not r.get("has_more") or not pagina:
             break
+    if a.publicas:
+        print(f"{total} vozes do HeyGen.")
+        return
     print('Use uma voz "instant" e ACTIVE: só ela interpreta as marcas de emoção.' if total
           else 'Nenhuma voz do HeyGen Voice 1 nesta conta. Crie uma com "clonar".')
 
@@ -355,7 +360,7 @@ def main():
     s = p.add_subparsers(dest="cmd", required=True)
 
     comum = argparse.ArgumentParser(add_help=False)
-    comum.add_argument("--voz", default=os.environ.get("HEYGEN_VOICE_ID") or VOZ_DO_CANAL, help="ID da voz (padrão: a do canal)")
+    comum.add_argument("--voz", default=os.environ.get("HEYGEN_VOICE_ID"), help="ID da voz, sua ou do HeyGen (padrão: HEYGEN_VOICE_ID do .env)")
     comum.add_argument("--saida", help="pasta de saída (padrão: narracao/audios/NOME_DO_VIDEO)")
     comum.add_argument("--idioma", default="pt")
     comum.add_argument("--modelo", default="heygen-voice-1", choices=list(PRECO))
@@ -376,7 +381,9 @@ def main():
     c.add_argument("--velocidade", type=float)
     c.set_defaults(f=cmd_frase)
 
-    s.add_parser("vozes", help="lista as suas vozes").set_defaults(f=cmd_vozes)
+    c = s.add_parser("vozes", help="lista as suas vozes")
+    c.add_argument("--publicas", action="store_true", help="lista as vozes prontas do HeyGen")
+    c.set_defaults(f=cmd_vozes)
 
     c = s.add_parser("clonar", help="cria um clone de voz a partir de um áudio")
     c.add_argument("arquivo")

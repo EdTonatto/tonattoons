@@ -1,0 +1,83 @@
+name: Montar vídeo
+run-name: Montar ${{ inputs.nome }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      nome:
+        description: Nome da pasta do vídeo
+        required: true
+      tarefa:
+        description: Preenchido pelo painel
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: montar-${{ inputs.nome }}
+  cancel-in-progress: true
+
+env:
+  NOME: ${{ inputs.nome }}
+  TAREFA: ${{ inputs.tarefa }}
+  SERVIDOR: https://estudio.edtonatto.workers.dev
+  PYTHONUTF8: "1"
+
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Baixar narração e música
+        env:
+          MONTAGEM_SEGREDO: ${{ secrets.MONTAGEM_SEGREDO }}
+          URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 -m motor.painel baixar
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Instalar
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -r requirements.txt
+          python -m playwright install --with-deps chromium
+          npm ci --silent
+
+      # Cenas sem mudança não são filmadas de novo. Só as cenas: voz e música nunca entram no cache.
+      - uses: actions/cache/restore@v4
+        with:
+          path: trabalho/${{ inputs.nome }}/cenas
+          key: cenas-${{ inputs.nome }}-${{ github.run_id }}
+          restore-keys: cenas-${{ inputs.nome }}-
+
+      - name: Montar
+        run: |
+          set -o pipefail
+          python montar_video.py "$NOME" --processos 4 2>&1 | tee montagem.txt
+
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: trabalho/${{ inputs.nome }}/cenas
+          key: cenas-${{ inputs.nome }}-${{ github.run_id }}
+
+      - name: Enviar ao painel
+        env:
+          MONTAGEM_SEGREDO: ${{ secrets.MONTAGEM_SEGREDO }}
+        run: python -m motor.painel enviar
+
+      - name: Avisar que falhou
+        if: failure()
+        env:
+          MONTAGEM_SEGREDO: ${{ secrets.MONTAGEM_SEGREDO }}
+        run: python3 -m motor.painel falhou

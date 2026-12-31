@@ -1,8 +1,14 @@
-# 🎬 narrador
+# 🎬 tonattoons
 
 Narração e montagem dos vídeos do **Explicador de Música** e do **Explicando Coisas**, no Mac ou no Windows.
 
 O repositório guarda o motor de cada vídeo: roteiro, cenas, trilha e narração. O MP4 é gerado no seu computador, com a legenda seguindo a voz e a música de fundo.
+
+## 🖥️ Painel
+
+O jeito mais fácil é pelo [painel](https://edtonatto.github.io/tonattoons/): o Claude ou o ChatGPT envia o roteiro e as cenas, você aprova a narração, envia a música e recebe o vídeo montado. A montagem roda no GitHub Actions. Para configurar, veja [servidor/LEIA-ME.md](servidor/LEIA-ME.md).
+
+O resto deste arquivo explica como montar no seu computador.
 
 ## 🚀 Instalar
 
@@ -20,8 +26,8 @@ Faça uma vez em cada computador. O `instalar.py` cria sozinho o ambiente virtua
 
    ```bash
    gh auth login
-   gh repo clone EdTonatto/narrador
-   cd narrador
+   gh repo clone EdTonatto/tonattoons
+   cd tonattoons
    ```
 
 3. Prepare o resto e confira:
@@ -49,8 +55,8 @@ O último comando deve listar os vídeos. Se o `instalar.py` pedir um Python mai
 
    ```powershell
    gh auth login
-   gh repo clone EdTonatto/narrador
-   cd narrador
+   gh repo clone EdTonatto/tonattoons
+   cd tonattoons
    ```
 
 3. Prepare o resto e confira:
@@ -95,7 +101,7 @@ Os comandos deste README usam `python`. Troque conforme o computador:
 ## 📁 Estrutura
 
 ```
-narrador/
+tonattoons/
 ├── montar_video.py        monta o vídeo com um comando
 ├── instalar.py            prepara o Mac ou o Windows
 │
@@ -110,6 +116,8 @@ narrador/
 │   └── _modelo/           ponto de partida de um vídeo novo
 │
 ├── motor/                 código comum a todos: render, legenda, som e capa
+├── docs/                  painel, publicado no GitHub Pages
+├── servidor/              MCP e API do painel, no Cloudflare
 ├── musicas/               músicas dos artistas (não vão para o Git)
 └── saida/                 vídeos prontos (não vão para o Git)
 ```
@@ -133,7 +141,7 @@ O `video.json` de cada vídeo diz quais versões montar:
 ```json
 {
   "versoes": {
-    "com_musica": { "musica": "instant-crush.mp3", "ancora": "07:91", "volume": 12.5 },
+    "com_musica": { "musica": "instant-crush.mp3", "ancora": "07:91", "volume": 28, "volume_fala": 20 },
     "segura": {}
   },
   "capa": { "linhas": ["INSTANT", "CRUSH"], "frase": "o que ela realmente quer dizer" }
@@ -145,7 +153,8 @@ O `video.json` de cada vídeo diz quais versões montar:
 | `musica` | Arquivo da pasta `musicas/`. Sem ele, usa a trilha original (`trilha.py`) |
 | `ancora` | `07:91` faz o segundo 91 da música cair no começo da cena 07 |
 | `inicio` | Segundo da música em que o vídeo começa, se não houver âncora |
-| `volume` | Volume da música nas pausas, em % do original. Ela abaixa mais durante a fala |
+| `volume` | Volume da música nas pausas, em % do original |
+| `volume_fala` | Volume aproximado da música durante a fala, em % do original. Sem ele, ela cai para cerca de um quarto do `volume` |
 | `distancia` | Em vez de `volume`: quantos dB abaixo da voz. O padrão é 18 |
 
 Para monetizar, publique a versão com a trilha original: a música do artista pode gerar reivindicação de direitos autorais mesmo baixinha.
@@ -162,4 +171,4 @@ Para monetizar, publique a versão com a trilha original: a música do artista p
 
 ## 🔄 Dois computadores
 
-Antes de trabalhar, `git pull`. Depois, `git add -A`, `git commit -m "o que mudou"` e `git push`. Em cada computador ficam só o seu `.env` (a chave do HeyGen) e a pasta `musicas/`.
+Antes de trabalhar, `git pull`. Depois, `git add -A`, `git commit -m "o que mudou"` e `git push`. Em cada computador ficam só o seu `.env` (chave e voz do HeyGen), a narração e a pasta `musicas/`.

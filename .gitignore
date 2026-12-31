@@ -13,12 +13,16 @@ saida/
 musicas/*
 !musicas/LEIA-ME.md
 
-# narração: vão só as falas escolhidas
-narracao/audios/frases/
-narracao/audios/**/tomadas/
-narracao/audios/*.zip
+# narração: a voz não vai para o repositório público
+narracao/audios/*
+!narracao/audios/.gitkeep
 /audios/
+
+# painel
+.wrangler/
+.dev.vars
 
 __pycache__/
 *.parte
 .DS_Store
+montagem.txt

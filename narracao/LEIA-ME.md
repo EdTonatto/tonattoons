@@ -11,6 +11,7 @@ Precisa só do Python 3.8 ou mais novo. Não há nada para instalar com `pip`.
 
    ```
    HEYGEN_API_KEY=sua_chave
+   HEYGEN_VOICE_ID=id_da_voz
    ```
 
 O `.env` está no `.gitignore`, então o git não envia a chave. **Se for subir os arquivos pelo site do GitHub, não envie o `.env`**: por ali o `.gitignore` não protege. Sem o `.env`, o programa pede a chave na hora.
@@ -55,6 +56,7 @@ Rodar de novo não cobra o que já está pronto: só as falas novas ou alteradas
 | --- | --- |
 | `python narracao/gerar_voz.py frase "[warm] Oi, tudo bem?" --nome oi` | Gera uma frase solta |
 | `python narracao/gerar_voz.py vozes` | Lista as suas vozes e os IDs |
+| `python narracao/gerar_voz.py vozes --publicas` | Lista as vozes prontas do HeyGen |
 | `python narracao/gerar_voz.py clonar amostra.mp3 --nome "Minha voz"` | Cria um clone (1 a 3 minutos de fala limpa) |
 
 Clone só a sua voz ou a de quem autorizou.
@@ -68,7 +70,7 @@ Clone só a sua voz ou a de quem autorizou.
 | `--tomadas 3` | Gera três versões de cada fala (cobra pelas três) |
 | `--refazer` | Gera de novo mesmo sem mudança (cobra de novo) |
 | `--zip` | Junta as falas em um `.zip` |
-| `--voz ID` | Usa outra voz. O padrão é a voz do canal |
+| `--voz ID` | Usa outra voz, sua ou do HeyGen. O padrão é o `HEYGEN_VOICE_ID` do `.env` |
 | `--saida pasta` | Muda a pasta dos áudios |
 | `--estilo` | `marcas` (padrão) segue as emoções do roteiro. `solto`, `contido`, `entusiasmo` e `sorriso` usam um jeito só no vídeo todo |
 | `--modelo heygen-voice-1-turbo` | Modelo mais barato |
@@ -100,7 +102,7 @@ Crie `narracao/audios/NOME-DO-VIDEO/` e coloque um áudio por fala (`01.wav`, `0
 
 ## O que vai para o Git
 
-As falas `01.wav`, `02.wav`... e o `geracao.json` vão, para o outro computador montar o vídeo sem gerar (e pagar) de novo. As pastas `tomadas/` e `frases/` e os `.zip` ficam só no seu computador.
+Nenhum áudio. O repositório é público, e a sua voz poderia ser copiada. Para montar em outro computador, leve a pasta `narracao/audios/NOME-DO-VIDEO/` por fora.
 
 ## Problemas comuns
 

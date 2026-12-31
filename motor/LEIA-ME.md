@@ -9,6 +9,7 @@ Código comum a todos os vídeos. Uma melhoria aqui vale para todos na próxima 
 | `render.py` | Filma as cenas quadro a quadro |
 | `montagem.py` | Junta cenas, voz e música |
 | `marca.py` | Nos vídeos de `videos/coisas/`: marca @tonattoons o vídeo todo e aviso de curtir e seguir dos 30 aos 35 s |
+| `painel.py` | No GitHub Actions: baixa narração e música do painel e devolve o vídeo |
 | `js/base.js` | Formas, materiais, câmera e funções de tempo |
 | `js/pecas.js` | Personagem, objetos e ambientes prontos |
 | `js/tela.js` | Legenda, título, frases finais e capa |

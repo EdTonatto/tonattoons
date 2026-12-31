@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "estudio",
+  "main": "src/index.js",
+  "compatibility_date": "2026-06-11",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "d1_databases": [
+    { "binding": "DB", "database_name": "estudio", "database_id": "1897aa9a-e3d6-4fea-8a0a-8ba1bbb9feb6" }
+  ],
+  // O mesmo KV guarda os arquivos temporários e as conexões do Claude e do ChatGPT.
+  "kv_namespaces": [
+    { "binding": "ARQUIVOS", "id": "c7955278ee6c4a7d9062fd460ac82d6e" },
+    { "binding": "OAUTH_KV", "id": "c7955278ee6c4a7d9062fd460ac82d6e" }
+  ],
+  "vars": {
+    "ENDERECO": "https://estudio.edtonatto.workers.dev",
+    "PAINEL": "https://edtonatto.github.io",
+    "REPOSITORIO": "EdTonatto/tonattoons",
+    "BRANCH": "main",
+    "HEYGEN_API": "https://api.heygen.com",
+    "GITHUB_API": "https://api.github.com"
+  }
+  // Segredos, colados no painel do Cloudflare e nunca aqui:
+  // PAINEL_SENHA, HEYGEN_API_KEY, GITHUB_TOKEN, MONTAGEM_SEGREDO
+}

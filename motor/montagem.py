@@ -4,6 +4,7 @@ import subprocess
 from .comum import Erro, duracao
 
 ATRASO_DA_VOZ = 0.15  # a fala começa um instante depois do corte
+QUEDA_NA_FALA = 0.25  # com o compressor inteiro, a música cai para cerca de 1/4 durante a fala
 
 
 def linha_do_tempo(cenas, pasta):
@@ -29,6 +30,16 @@ def _trecho(versao, inicio, musica):
     return s, espera
 
 
+def _mistura(versao):
+    """Quanto do compressor usar para a música chegar perto de "volume_fala" durante a fala."""
+    if versao.get("volume_fala") is None:
+        return 1.0
+    if not versao.get("volume"):
+        raise Erro('"volume_fala" precisa do "volume" junto, no video.json.')
+    parte = float(versao["volume_fala"]) / float(versao["volume"])
+    return min(1.0, max(0.0, (1 - parte) / (1 - QUEDA_NA_FALA)))
+
+
 def montar(cenas, pasta, saida, versao, musica):
     inicio, total = linha_do_tempo(cenas, pasta)
     (pasta / "lista.txt").write_text("\n".join(f"file 'cenas/{c['n']}.mp4'" for c in cenas), encoding="utf-8")
@@ -52,7 +63,8 @@ def montar(cenas, pasta, saida, versao, musica):
         f"apad,atrim=0:{total:.3f},{nivel},aresample=48000,equalizer=f=2200:t=q:w=1:g=-4,"
         f"afade=t=in:st={espera:.2f}:d=1.2,afade=t=out:st={max(0, total - 2.5):.3f}:d=2.5[mu];"
         # a música abaixa sozinha enquanto há fala
-        "[voz]asplit[v1][v2];[mu][v2]sidechaincompress=threshold=0.03:ratio=3:attack=60:release=700[md];"
+        "[voz]asplit[v1][v2];[mu][v2]sidechaincompress=threshold=0.03:ratio=3:attack=60:release=700"
+        f":mix={_mistura(versao):.3f}[md];"
         "[v1][md]amix=2:normalize=0,alimiter=limit=0.89:level=0[fim]"
     )
     cmd += ["-filter_complex", filtro, "-map", "0:v", "-map", "[fim]", "-c:v", "copy"]
