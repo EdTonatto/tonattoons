@@ -1,0 +1,1238 @@
+{
+ "titulo": "Dez Palavras por Dia",
+ "fps": 30,
+ "idioma": "pt",
+ "cor_destaque": "#ffc45e",
+ "abertura": {
+  "linhas": [
+   "DEZ",
+   "PALAVRAS"
+  ],
+  "subtitulo": ""
+ },
+ "ingles": {},
+ "cenas": [
+  {
+   "n": "01",
+   "cenario": "gancho",
+   "dur": 3.6,
+   "fala": "Nesta cidade, cada pessoa só tem *dez palavras* por dia.",
+   "acao": "Close on Mia speaking; her ten golden lights go out one per word while the paper boat trembles in her hands.",
+   "cam": [
+    [
+     0,
+     1.9,
+     6.4
+    ],
+    [
+     0,
+     1.75,
+     5.2
+    ]
+   ],
+   "olha": [
+    0,
+    1.65,
+    0
+   ],
+   "voz": {
+    "texto": "[curious] Nesta cidade, cada pessoa só tem dez palavras por dia.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "02",
+   "cenario": "regra",
+   "dur": 3.4,
+   "fala": "Falou a décima? A voz só *volta* amanhã.",
+   "acao": "Mia's last light dies; her mouth keeps moving with no sound, she touches her throat; outside the window night falls.",
+   "cam": [
+    [
+     -1.2,
+     2.2,
+     8
+    ],
+    [
+     -0.4,
+     2,
+     6.8
+    ]
+   ],
+   "olha": [
+    0,
+    1.7,
+    0
+   ],
+   "voz": {
+    "texto": "[curious] Falou a décima? A voz só volta amanhã.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "03",
+   "cenario": "padaria",
+   "dur": 2.8,
+   "fala": "Por isso o padeiro só *aponta*.",
+   "acao": "Customer reaches for the wrong loaf; the baker points firmly at another; the customer nods and takes it.",
+   "cam": [
+    [
+     1.8,
+     2.4,
+     9
+    ],
+    [
+     0.6,
+     2.2,
+     7.8
+    ]
+   ],
+   "olha": [
+    0,
+    1.6,
+    0
+   ],
+   "voz": {
+    "texto": "[happy] Por isso o padeiro só aponta.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "04",
+   "cenario": "pombo",
+   "dur": 3.2,
+   "fala": "Seu Juca gastou tudo xingando um *pombo*.",
+   "acao": "Juca shakes his fist at a pigeon on his fence; his lights burn out in a fast chain.",
+   "cam": [
+    [
+     -1.4,
+     2,
+     9
+    ],
+    [
+     -0.3,
+     1.9,
+     8
+    ]
+   ],
+   "olha": [
+    0,
+    1.4,
+    0
+   ],
+   "voz": {
+    "texto": "[amused] Seu Juca gastou tudo xingando um pombo.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "05",
+   "cenario": "pomboNada",
+   "dur": 3.0,
+   "fala": "Antes do café. E o pombo nem *ligou*.",
+   "acao": "Juca mouths silently, red faced; the pigeon turns its back, hops and pecks a crumb.",
+   "cam": [
+    [
+     0.6,
+     1.7,
+     8.6
+    ],
+    [
+     0.4,
+     1.55,
+     7
+    ]
+   ],
+   "olha": [
+    0,
+    1.45,
+    0.1
+   ],
+   "voz": {
+    "texto": "[amused] Antes do café. E o pombo nem ligou.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "06",
+   "cenario": "giz",
+   "dur": 3.8,
+   "fala": "Escrever também conta. O giz da professora *trava*.",
+   "acao": "Teacher writes words on the board; after the tenth the chalk leaves no mark and snaps.",
+   "cam": [
+    [
+     -0.6,
+     2.3,
+     8.6
+    ],
+    [
+     0.2,
+     2.2,
+     7.4
+    ]
+   ],
+   "olha": [
+    0,
+    2,
+    0
+   ],
+   "voz": {
+    "texto": "[curious] Escrever também conta. O giz da professora trava.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "07",
+   "cenario": "leoUm",
+   "dur": 3.0,
+   "fala": "E o Léo guarda a última pro *futebol*.",
+   "acao": "Léo runs to the ball with exactly one light still lit, hand over his mouth.",
+   "cam": [
+    [
+     1,
+     1.8,
+     7
+    ],
+    [
+     0.4,
+     1.6,
+     5.4
+    ]
+   ],
+   "olha": [
+    0,
+    1.35,
+    0
+   ],
+   "voz": {
+    "texto": "[curious] E o Léo guarda a última pro futebol.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "08",
+   "cenario": "gol",
+   "dur": 3.0,
+   "fala": "*Gol!* Ele e o Davi, todo recreio.",
+   "acao": "The ball enters the net; Léo and Davi jump and shout together; Léo's single light stays lit.",
+   "cam": [
+    [
+     -1,
+     2,
+     9
+    ],
+    [
+     0,
+     1.8,
+     8
+    ]
+   ],
+   "olha": [
+    0,
+    1.5,
+    0
+   ],
+   "voz": {
+    "texto": "[excited] Gol! Ele e o Davi, todo recreio.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "09",
+   "cenario": "guiche",
+   "dur": 3.8,
+   "fala": "Minha mãe vende passagem. Ela *fala* o dia inteiro.",
+   "acao": "Mom behind the ticket window hands tickets to a moving line; her lights go out one by one.",
+   "cam": [
+    [
+     1.5,
+     2.4,
+     10
+    ],
+    [
+     0.4,
+     2.2,
+     8.4
+    ]
+   ],
+   "olha": [
+    0,
+    1.8,
+    0
+   ],
+   "voz": {
+    "texto": "[warm] Minha mãe vende passagem. Ela fala o dia inteiro.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "10",
+   "cenario": "plataforma",
+   "dur": 3.8,
+   "fala": "“Plataforma dois.” “Boa viagem.” Até *acabar*.",
+   "acao": "Close on Mom behind glass smiling and speaking; the last light fades and her smile falls.",
+   "cam": [
+    [
+     0.5,
+     2,
+     7.4
+    ],
+    [
+     0.1,
+     2,
+     5.6
+    ]
+   ],
+   "olha": [
+    0,
+    1.9,
+    0
+   ],
+   "voz": {
+    "texto": "[sad] “Plataforma dois.” “Boa viagem.” Até acabar.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "11",
+   "cenario": "chegada",
+   "dur": 3.4,
+   "fala": "Quando chega em casa, não sobrou *nenhuma*.",
+   "acao": "Mom comes through the door with grey lights; Mia runs to her; Mom opens her mouth, nothing, and strokes Mia's hair.",
+   "cam": [
+    [
+     -1,
+     2.2,
+     9
+    ],
+    [
+     -0.2,
+     2,
+     7.6
+    ]
+   ],
+   "olha": [
+    0,
+    1.6,
+    0
+   ],
+   "voz": {
+    "texto": "[sad] Quando chega em casa, não sobrou nenhuma.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "12",
+   "cenario": "antes",
+   "dur": 3.4,
+   "fala": "Antes, ela lia pra mim *O Barquinho*.",
+   "acao": "Warm memory: Mom beside Mia in bed, reading, the red book open, both smiling.",
+   "cam": [
+    [
+     1.4,
+     2.5,
+     8
+    ],
+    [
+     0.5,
+     2.2,
+     6.6
+    ]
+   ],
+   "olha": [
+    0,
+    1.45,
+    0
+   ],
+   "voz": {
+    "texto": "[warm] Antes, ela lia pra mim O Barquinho.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "13",
+   "cenario": "toques",
+   "dur": 3.8,
+   "fala": "Primeiro, batia na página. *Um, dois, três.*",
+   "acao": "Detail: Mom's hand taps the page three times, a soft ring of light at each tap.",
+   "cam": [
+    [
+     0,
+     2.9,
+     5
+    ],
+    [
+     0,
+     2.6,
+     3.9
+    ]
+   ],
+   "olha": [
+    0,
+    1.2,
+    0.4
+   ],
+   "voz": {
+    "texto": "[warm] Primeiro, batia na página. Um, dois, três.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "14",
+   "cenario": "marcador",
+   "dur": 3.4,
+   "fala": "Agora o barquinho de papel parou na *três*.",
+   "acao": "The closed book on the bedside table, the paper boat sticking out; the lamp dims.",
+   "cam": [
+    [
+     1,
+     2.4,
+     5.4
+    ],
+    [
+     0.2,
+     1.9,
+     3.6
+    ]
+   ],
+   "olha": [
+    0,
+    1.05,
+    0.3
+   ],
+   "voz": {
+    "texto": "[sad] Agora o barquinho de papel parou na três.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "15",
+   "cenario": "noites",
+   "dur": 3.4,
+   "fala": "Faz *quarenta e uma* noites. Eu contei.",
+   "acao": "Mia draws the forty-first chalk tally on the wall by her bed, then looks at the book.",
+   "cam": [
+    [
+     -0.8,
+     2,
+     7.6
+    ],
+    [
+     -0.2,
+     1.9,
+     6
+    ]
+   ],
+   "olha": [
+    0,
+    1.6,
+    0
+   ],
+   "voz": {
+    "texto": "[sad] Faz quarenta e uma noites. Eu contei.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "16",
+   "cenario": "plano1",
+   "dur": 3.4,
+   "fala": "Aí tive um plano: dar as *minhas* pra ela.",
+   "acao": "Mia sits up, looks at her own ten lit lights, cups them, determined.",
+   "cam": [
+    [
+     0.6,
+     1.7,
+     6.6
+    ],
+    [
+     0,
+     1.7,
+     5
+    ]
+   ],
+   "olha": [
+    0,
+    1.55,
+    0
+   ],
+   "voz": {
+    "texto": "[hopeful] Aí tive um plano: dar as minhas pra ela.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "17",
+   "cenario": "topada",
+   "dur": 3.8,
+   "fala": "Não falei *nada*. Nem quando chutei a cadeira.",
+   "acao": "Mia walks, stubs her toe on a chair, hops holding her mouth shut, lights all stay lit.",
+   "cam": [
+    [
+     -1.2,
+     2,
+     9
+    ],
+    [
+     -0.3,
+     1.8,
+     7.6
+    ]
+   ],
+   "olha": [
+    0,
+    1.3,
+    0
+   ],
+   "voz": {
+    "texto": "[amused] Não falei nada. Nem quando chutei a cadeira.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "18",
+   "cenario": "entrega",
+   "dur": 3.8,
+   "fala": "De noite, tentei colocar minhas palavras *nela*.",
+   "acao": "Mia lifts a light from her chest and carries it toward Mom's collar; Mom leans down.",
+   "cam": [
+    [
+     0.4,
+     2.2,
+     8.4
+    ],
+    [
+     0.1,
+     2,
+     6.8
+    ]
+   ],
+   "olha": [
+    0,
+    1.7,
+    0
+   ],
+   "voz": {
+    "texto": "[hopeful] De noite, tentei colocar minhas palavras nela.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "19",
+   "cenario": "voltam",
+   "dur": 3.6,
+   "fala": "Elas voltaram. Palavra não muda de *dono*.",
+   "acao": "The light touches Mom, turns, arcs back into Mia's collar; Mia's shoulders drop.",
+   "cam": [
+    [
+     0,
+     1.9,
+     6.4
+    ],
+    [
+     -0.2,
+     1.8,
+     5.4
+    ]
+   ],
+   "olha": [
+    0,
+    1.6,
+    0
+   ],
+   "voz": {
+    "texto": "[sad] Elas voltaram. Palavra não muda de dono.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "20",
+   "cenario": "carta",
+   "dur": 2.8,
+   "fala": "Então eu ia escrever uma *carta*.",
+   "acao": "Mia at the kitchen table licks her lips and starts writing on lined paper.",
+   "cam": [
+    [
+     1,
+     3.4,
+     5.6
+    ],
+    [
+     0.3,
+     3,
+     4.6
+    ]
+   ],
+   "olha": [
+    0,
+    1.2,
+    0.2
+   ],
+   "voz": {
+    "texto": "[hopeful] Então eu ia escrever uma carta.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "21",
+   "cenario": "cartaTexto",
+   "dur": 4.6,
+   "fala": "“Mãe, sinto falta da sua voz. Lê pra mim o…”",
+   "acao": "Insert: the words appear one by one as the pencil moves; one light goes out per word.",
+   "cam": [
+    [
+     0,
+     3.9,
+     3.4
+    ],
+    [
+     0,
+     3.5,
+     2.6
+    ]
+   ],
+   "olha": [
+    0,
+    1.1,
+    0.35
+   ],
+   "voz": {
+    "texto": "[soft] “Mãe, sinto falta da sua voz. Lê pra mim o…”",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "22",
+   "cenario": "lapis",
+   "dur": 3.4,
+   "fala": "O lápis parou bem ali. Ler *o quê*?",
+   "acao": "Mia scribbles hard, no mark comes out; the pencil tip snaps and she stares.",
+   "cam": [
+    [
+     -1,
+     2.4,
+     6.4
+    ],
+    [
+     -0.3,
+     2.2,
+     5
+    ]
+   ],
+   "olha": [
+    0,
+    1.45,
+    0
+   ],
+   "voz": {
+    "texto": "[frustrated] O lápis parou bem ali. Ler o quê?",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "23",
+   "cenario": "beijo",
+   "dur": 3.8,
+   "fala": "Ela beijou a carta. Mas não pôde *responder*.",
+   "acao": "Mom reads, presses the letter to her lips, then hugs it to her chest; Mia waits for a voice that never comes.",
+   "cam": [
+    [
+     1,
+     2.2,
+     8
+    ],
+    [
+     0.4,
+     2,
+     6.6
+    ]
+   ],
+   "olha": [
+    0,
+    1.65,
+    0
+   ],
+   "voz": {
+    "texto": "[sad] Ela beijou a carta. Mas não pôde responder.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "24",
+   "cenario": "plano3",
+   "dur": 4.0,
+   "fala": "Último plano: eu vendo, e ela *guarda* as dela.",
+   "acao": "Mia drags a crate to the ticket window, climbs on it and takes the ticket roll; Mom points to her own lights.",
+   "cam": [
+    [
+     -1.4,
+     2.4,
+     9.4
+    ],
+    [
+     -0.4,
+     2.2,
+     8
+    ]
+   ],
+   "olha": [
+    0,
+    1.7,
+    0
+   ],
+   "voz": {
+    "texto": "[hopeful] Último plano: eu vendo, e ela guarda as dela.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "25",
+   "cenario": "vendas",
+   "dur": 3.6,
+   "fala": "“Plataforma dois!” “Boa viagem!” “É o *outro*!”",
+   "acao": "Mia points left and right as customers rush; her lights vanish fast.",
+   "cam": [
+    [
+     1,
+     2.3,
+     8
+    ],
+    [
+     0.5,
+     2.1,
+     6.8
+    ]
+   ],
+   "olha": [
+    0,
+    1.8,
+    0
+   ],
+   "voz": {
+    "texto": "[excited] “Plataforma dois!” “Boa viagem!” “É o outro!”",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "26",
+   "cenario": "fila",
+   "dur": 3.8,
+   "fala": "Acabei ao meio-dia. A fila ainda estava *enorme*.",
+   "acao": "Clock hands at twelve; Mia silent; the long queue shuffles and grows restless.",
+   "cam": [
+    [
+     3.4,
+     3.4,
+     10
+    ],
+    [
+     2,
+     2.8,
+     8.4
+    ]
+   ],
+   "olha": [
+    0,
+    1.5,
+    -0.5
+   ],
+   "voz": {
+    "texto": "[worried] Acabei ao meio-dia. A fila ainda estava enorme.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "27",
+   "cenario": "grito",
+   "dur": 3.8,
+   "fala": "Um homem gritou comigo. Aí minha mãe *levantou*.",
+   "acao": "A man slams the counter, Mia shrinks back; Mom rises and steps between them.",
+   "cam": [
+    [
+     -1,
+     2,
+     8
+    ],
+    [
+     -0.2,
+     2,
+     6.8
+    ]
+   ],
+   "olha": [
+    0,
+    1.8,
+    0
+   ],
+   "voz": {
+    "texto": "[worried] Um homem gritou comigo. Aí minha mãe levantou.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "28",
+   "cenario": "defesa",
+   "dur": 4.2,
+   "fala": "Gastou as últimas nele: “Ela é só uma *criança*.”",
+   "acao": "Mom speaks with her arm around Mia; her last four lights go out; the man lowers his eyes.",
+   "cam": [
+    [
+     0.6,
+     2.2,
+     7
+    ],
+    [
+     0.1,
+     2.1,
+     5.6
+    ]
+   ],
+   "olha": [
+    0,
+    1.85,
+    0
+   ],
+   "voz": {
+    "texto": "[soft] Gastou as últimas nele: “Ela é só uma criança.”",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "29",
+   "cenario": "nada",
+   "dur": 4.0,
+   "fala": "Agora ninguém tinha nada. Nem uma pra *hoje* à noite.",
+   "acao": "Mother and daughter side by side on a bench at dusk, all lights grey, not looking at each other, then Mia leans in.",
+   "cam": [
+    [
+     0,
+     2.6,
+     9.6
+    ],
+    [
+     0,
+     2.2,
+     7.8
+    ]
+   ],
+   "olha": [
+    0,
+    1.5,
+    0
+   ],
+   "voz": {
+    "texto": "[sad] Agora ninguém tinha nada. Nem uma pra hoje à noite.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "30",
+   "cenario": "janela",
+   "dur": 3.4,
+   "fala": "No ônibus, vi o Léo e o Davi. *Gol!*",
+   "acao": "Mia looks out the moving bus window; Léo and Davi on the sidewalk kick and shout together.",
+   "cam": [
+    [
+     -1,
+     2,
+     7.6
+    ],
+    [
+     -0.3,
+     1.9,
+     6.2
+    ]
+   ],
+   "olha": [
+    0,
+    1.65,
+    -0.3
+   ],
+   "voz": {
+    "texto": "[curious] No ônibus, vi o Léo e o Davi. Gol!",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "31",
+   "cenario": "percebe",
+   "dur": 4.2,
+   "fala": "Peraí. O Léo só tinha uma. E *continuava* acesa.",
+   "acao": "Mia presses both hands to the glass; reflected memory of Léo's one lit light; her eyes widen.",
+   "cam": [
+    [
+     0.3,
+     2,
+     7.4
+    ],
+    [
+     0.1,
+     1.9,
+     6
+    ]
+   ],
+   "olha": [
+    0,
+    2.05,
+    0
+   ],
+   "voz": {
+    "texto": "[surprised] Peraí. O Léo só tinha uma. E continuava acesa.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "32",
+   "cenario": "duasVozes",
+   "dur": 3.8,
+   "fala": "Duas vozes, uma palavra… e *ninguém* paga.",
+   "acao": "Léo and Davi face to face; one shared golden word rings between them while Léo's light never flickers.",
+   "cam": [
+    [
+     0,
+     2.2,
+     8.4
+    ],
+    [
+     0,
+     2,
+     6.8
+    ]
+   ],
+   "olha": [
+    0,
+    1.7,
+    0
+   ],
+   "voz": {
+    "texto": "[whispers] Duas vozes, uma palavra… e ninguém paga.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "33",
+   "cenario": "abre",
+   "dur": 3.8,
+   "fala": "De noite, abri o livro. Ela balançou a *cabeça*.",
+   "acao": "Mia offers the open book; Mom touches her grey lights and shakes her head sadly.",
+   "cam": [
+    [
+     1.2,
+     2.5,
+     8
+    ],
+    [
+     0.5,
+     2.2,
+     6.8
+    ]
+   ],
+   "olha": [
+    0,
+    1.45,
+    0
+   ],
+   "voz": {
+    "texto": "[soft] De noite, abri o livro. Ela balançou a cabeça.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "34",
+   "cenario": "tres",
+   "dur": 3.8,
+   "fala": "Bati na página. *Um. Dois. Três.*",
+   "acao": "Detail: Mia's small hand taps three times; Mom's eyes follow, then she inhales.",
+   "cam": [
+    [
+     0,
+     2.9,
+     5.2
+    ],
+    [
+     0,
+     2.6,
+     4.2
+    ]
+   ],
+   "olha": [
+    0,
+    1.2,
+    0.4
+   ],
+   "voz": {
+    "texto": "[soft] Bati na página. Um. Dois. Três.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "35",
+   "cenario": "once",
+   "dur": 4.0,
+   "fala": "“Era”, eu disse. E ela disse *junto*.",
+   "acao": "Both mouths open together; a warm glow blooms between them; Mom's hand flies to her heart.",
+   "cam": [
+    [
+     0,
+     2,
+     6.2
+    ],
+    [
+     0,
+     1.9,
+     5
+    ]
+   ],
+   "olha": [
+    0,
+    1.65,
+    0
+   ],
+   "voz": {
+    "texto": "[warm] “Era”, eu disse. E ela disse junto.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "36",
+   "cenario": "apagadas",
+   "dur": 4.0,
+   "fala": "Nossas luzes já tinham apagado. Nossas vozes, *não*.",
+   "acao": "Grey lights on both collars while both keep speaking; Mom laughs with wet eyes.",
+   "cam": [
+    [
+     -1.2,
+     2,
+     6.6
+    ],
+    [
+     -0.4,
+     1.9,
+     5.6
+    ]
+   ],
+   "olha": [
+    0,
+    1.6,
+    0
+   ],
+   "voz": {
+    "texto": "[warm] Nossas luzes já tinham apagado. Nossas vozes, não.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "37",
+   "cenario": "sabia",
+   "dur": 3.4,
+   "fala": "Ela sabia cada palavra. E eu *também*.",
+   "acao": "Heads together, fingers following the same line, page turns.",
+   "cam": [
+    [
+     0.9,
+     2.6,
+     7
+    ],
+    [
+     0.3,
+     2.3,
+     6
+    ]
+   ],
+   "olha": [
+    0,
+    1.4,
+    0
+   ],
+   "voz": {
+    "texto": "[warm] Ela sabia cada palavra. E eu também.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "38",
+   "cenario": "barco",
+   "dur": 3.8,
+   "fala": "A gente leu aquele barquinho até o *fim*.",
+   "acao": "Pages turn; the paper boat rises onto a ripple of blanket and sails between them to the last page.",
+   "cam": [
+    [
+     -1,
+     2.4,
+     8.4
+    ],
+    [
+     0.6,
+     2.2,
+     6.6
+    ]
+   ],
+   "olha": [
+    0,
+    1.6,
+    0
+   ],
+   "voz": {
+    "texto": "[happy] A gente leu aquele barquinho até o fim.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "39",
+   "cenario": "rua",
+   "dur": 4.0,
+   "fala": "Agora, depois da janta, dá pra ouvir a *rua* inteira.",
+   "acao": "Lit windows; neighbors in pairs on porches speak together, shared golden rings rising.",
+   "cam": [
+    [
+     -1.5,
+     5,
+     15.5
+    ],
+    [
+     0.5,
+     4.4,
+     13.5
+    ]
+   ],
+   "olha": [
+    0,
+    1.5,
+    0
+   ],
+   "voz": {
+    "texto": "[happy] Agora, depois da janta, dá pra ouvir a rua inteira.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "40",
+   "cenario": "gus",
+   "dur": 3.8,
+   "fala": "Até o seu Juca. O pombo continua nem *ligando*.",
+   "acao": "Juca and the baker say good night together, beaming; the pigeon turns its back.",
+   "cam": [
+    [
+     1,
+     1.8,
+     7.4
+    ],
+    [
+     0.4,
+     1.6,
+     6
+    ]
+   ],
+   "olha": [
+    0,
+    1.35,
+    0
+   ],
+   "voz": {
+    "texto": "[amused] Até o seu Juca. O pombo continua nem ligando.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "41",
+   "cenario": "terceiro",
+   "dur": 3.6,
+   "fala": "Eu e minha mãe? Já estamos no terceiro *livro*.",
+   "acao": "A stack of two finished books; Mia drops a third, blue one on Mom's lap; they laugh.",
+   "cam": [
+    [
+     1.2,
+     2.3,
+     7.4
+    ],
+    [
+     0.3,
+     2,
+     6
+    ]
+   ],
+   "olha": [
+    0,
+    1.45,
+    0
+   ],
+   "voz": {
+    "texto": "[happy] Eu e minha mãe? Já estamos no terceiro livro.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "42",
+   "cenario": "janelaFim",
+   "dur": 7.6,
+   "fala": "E o barquinho fica na janela, pronto pra *navegar*.",
+   "acao": "The paper boat on the windowsill in dawn light; behind, mother and daughter asleep together as their lights relight one by one.",
+   "cam": [
+    [
+     0.6,
+     2.2,
+     6
+    ],
+    [
+     0,
+     2.6,
+     8.6
+    ]
+   ],
+   "olha": [
+    0,
+    1.8,
+    -0.4
+   ],
+   "voz": {
+    "texto": "[warm] E o barquinho fica na janela, pronto pra navegar.",
+    "velocidade": 1.05,
+    "semente": 41
+   },
+   "final": [
+    "Dez palavras por dia.",
+    "As melhores, juntos."
+   ]
+  }
+ ]
+}
