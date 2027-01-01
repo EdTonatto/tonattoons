@@ -12,7 +12,7 @@ export const opcoes = z.object({
   inicio: z.number().min(0).max(36000).describe('Início do trecho na música, em segundos'),
   duracao: z.number().min(10).max(900).describe('Duração do trecho, em segundos'),
   dificuldade: z.enum(['normal', 'medio', 'dificil']).optional().describe('Não vale no modo aneis'),
-  seguir: z.enum(['tudo', 'otimizado', 'bateria', 'baixo', 'guitarra', 'bumbo', 'marcantes', 'batida']).optional().describe('O que os botões seguem. Não vale no modo aneis'),
+  seguir: z.enum(['tudo', 'otimizado', 'bateria', 'baixo', 'guitarra', 'bumbo', 'marcantes', 'batida', 'grito']).optional().describe('O que os botões seguem. Não vale no modo aneis'),
   separar: z.boolean().optional().describe('Separar as faixas com IA antes de marcar'),
   graves: z.enum(['direita', 'esquerda']).optional(),
   som: z.enum(['musica', 'limpo', 'efeitos', 'picos']).optional(),
