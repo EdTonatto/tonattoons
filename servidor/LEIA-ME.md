@@ -34,6 +34,16 @@ Roda no Cloudflare e liga quatro coisas: Claude ou ChatGPT (pelo MCP), painel, H
 
 **6. Conectar a IA.** Adicione um conector MCP com o endereço `https://estudio.edtonatto.workers.dev/mcp`. Ela abre uma página que pede a senha do painel.
 
+## Canais
+
+| Tipo | Canal | Música | Idioma padrão |
+| --- | --- | --- | --- |
+| `musica` | Explicador de Música | do artista ou trilha original | pt |
+| `coisas` | Explicando Coisas | trilha original | pt |
+| `novela` | Nesta Cidade (skill `novela-ai-cinematica`) | trilha original | en |
+
+O idioma escolhe a voz do HeyGen e o alinhamento da legenda. Nas novelas, dá para trocar no painel.
+
 ## Prazos
 
 | Arquivo | Some em |

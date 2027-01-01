@@ -25,8 +25,11 @@ class _Evento(c.Structure):
     ]
 
 
+VOZES = {"pt": b"pt-br", "en": b"en-us"}
+
+
 class _Espeak:
-    def __init__(self):
+    def __init__(self, idioma="pt"):
         import espeakng_loader
 
         self.lib = c.CDLL(espeakng_loader.get_library_path())
@@ -39,8 +42,9 @@ class _Espeak:
         if self.sr < 0:
             raise RuntimeError("o espeak não abriu")
         self.lib.espeak_SetSynthCallback(self.callback)
-        if self.lib.espeak_SetVoiceByName(b"pt-br") != 0:
-            raise RuntimeError("o espeak não tem a voz pt-br")
+        nome = VOZES.get(idioma, VOZES["pt"])
+        if self.lib.espeak_SetVoiceByName(nome) != 0:
+            raise RuntimeError(f"o espeak não tem a voz {nome.decode()}")
         self.lib.espeak_SetParameter(1, 165, 0)
 
     def _recebe(self, onda, n, ev):
@@ -115,11 +119,11 @@ def _pausas(y, sr):
     return achadas
 
 
-def alinhar(cenas, pasta_audio):
+def alinhar(cenas, pasta_audio, idioma="pt"):
     """Devolve {numero da cena: [segundo de cada palavra]}."""
     import librosa
 
-    voz = _Espeak()
+    voz = _Espeak(idioma)
     sinteticas = [_fala_sintetica(q, voz) for q in cenas]
     reais = []
     for q in cenas:

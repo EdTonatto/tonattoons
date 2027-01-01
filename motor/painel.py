@@ -44,7 +44,7 @@ def chama(metodo, rota, corpo=None):
 
 def baixar(nome):
     p = json.loads(chama("GET", "pacote?url=" + urllib.parse.quote(os.environ.get("URL", ""), safe="")))
-    if p["tipo"] not in ("musica", "coisas"):
+    if p["tipo"] not in ("musica", "coisas", "novela"):
         sys.exit("Tipo de vídeo desconhecido.")
     (VIDEOS / p["tipo"] / nome / "video.json").write_text(json.dumps(p["video"], ensure_ascii=False, indent=2), encoding="utf-8")
     pasta = AUDIOS / nome

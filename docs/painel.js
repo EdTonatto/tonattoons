@@ -2,7 +2,7 @@
   const SERVIDOR = 'https://estudio.edtonatto.workers.dev';
   const tela = document.getElementById('tela'), aviso = document.getElementById('aviso');
   const NOMES = { gerar: 'Gerar vídeo', narracao: 'Narração', musica: 'Falta a música', montar: 'Pronto para montar', montando: 'Montando', erro: 'Deu erro', revisao: 'Revisar', pronto: 'Pronto' };
-  const CANAL = { musica: 'Explicador de Música', coisas: 'Explicando Coisas', ritmo: 'TnTT Beats' };
+  const CANAL = { musica: 'Explicador de Música', coisas: 'Explicando Coisas', novela: 'Nesta Cidade', ritmo: 'TnTT Beats' };
   const MODOS = { botoes: 'botões', faixas: '4 faixas', aneis: 'anéis', setas: 'setas de dança' };
   const JEITOS = { contido: 'Contido, sem marcas', marcas: 'Seguir as emoções do roteiro', solto: 'Solto', entusiasmo: 'Entusiasmado', sorriso: 'Sorrindo' };
   let relogio, soltos = [], visita = 0;
@@ -189,6 +189,10 @@
     const opcoes = Object.fromEntries([['', 'Escolha uma voz'], ...voz.salvas.map((x) => [x.id, x.nome + (x.origem === 'heygen' ? ' (HeyGen)' : '')])]);
     if (v.voz && !opcoes[v.voz]) opcoes[v.voz] = 'ID ' + v.voz.slice(0, 8);
     s.append(el('div.dupla', {}, escolha('voz', 'Voz', opcoes, v.voz, (x) => salva({ voz: x || null })), escolha('jeito', 'Jeito de falar', JEITOS, v.estilo, (x) => salva({ estilo: x }))));
+    if (v.tipo === 'novela') s.append(escolha('idioma', 'Idioma das falas', { en: 'Inglês', pt: 'Português' }, v.idioma, async (x) => {
+      if (v.falas.some((f) => f.audio) && !confirm('As falas geradas no HeyGen serão apagadas e precisarão ser geradas de novo, com nova cobrança. Continuar?')) return mostra();
+      await salva({ idioma: x }); mostra();
+    }));
     if (!voz.salvas.length) s.append(el('p', {}, 'Nenhuma voz salva ainda. ', el('a', { href: '#vozes' }, 'Adicionar uma voz')));
 
     const gera = (n, outra) => dados('POST', doVideo(v, `/falas/${n}/gerar`), { outra });
@@ -295,7 +299,7 @@
     };
     tela.replaceChildren(
       el('h1', {}, 'Vozes'),
-      el('section', {}, el('h2', {}, 'Voz padrão de cada canal'), el('div.dupla', {}, ['musica', 'coisas'].map((t) => escolha('padrao-' + t, CANAL[t], opcoes, d.padrao[t], async (x) => { await dados('PUT', 'vozes', { [t]: x || null }); diz('Voz padrão salva.'); })))),
+      el('section', {}, el('h2', {}, 'Voz padrão de cada canal'), el('div.dupla', {}, ['musica', 'coisas', 'novela'].map((t) => escolha('padrao-' + t, CANAL[t], opcoes, d.padrao[t], async (x) => { await dados('PUT', 'vozes', { [t]: x || null }); diz('Voz padrão salva.'); })))),
       el('section', {}, el('h2', {}, 'Vozes salvas'), d.salvas.length ? el('ul.lista', {}, d.salvas.map((x) => el('li', {}, el('div.linha', {}, el('b', {}, x.nome), el('span.fraco', {}, x.origem === 'heygen' ? 'HeyGen' : ''), botao('Remover', async () => { await dados('DELETE', 'vozes/' + encodeURIComponent(x.id)); abre(); }, '.leve'))))) : el('p', {}, 'Nenhuma ainda. Busque abaixo ou cole o ID.')),
       el('section', {}, el('h2', {}, 'Adicionar voz'), el('div.linha', {}, botao('Buscar as minhas', procura(false)), botao('Buscar as do HeyGen', procura(true))), achadas,
         el('div.dupla', {}, el('label', {}, 'Ou cole o ID', id), el('label', {}, 'Nome para lembrar', nome)), el('div', {}, botao('Salvar pelo ID', () => salva({ id: id.value, nome: nome.value })))),

@@ -8,7 +8,8 @@ import * as github from './github.js';
 import * as ritmos from './ritmos.js';
 import * as videos from './videos.js';
 
-const INSTRUCOES = `Estúdio dos canais Explicador de Música (tipo "musica") e Explicando Coisas (tipo "coisas").
+const INSTRUCOES = `Estúdio dos canais Explicador de Música (tipo "musica"), Explicando Coisas (tipo "coisas") e Nesta Cidade / In This Town, as historinhas da skill novela-ai-cinematica (tipo "novela").
+Novelas usam trilha original, sem música enviada. O padrão delas é narração em inglês: para história em português, mande idioma "pt".
 Envie com enviar_video o motor do vídeo (roteiro.json, cenas.js, trilha.py, video.json) e os textos de publicação. Não envie vídeo pronto: ele é montado depois, com a narração.
 Se não conhece o formato, leia antes com ler_repositorio: motor/LEIA-ME.md, videos/_modelo/ e videos/musica/instant-crush/.
 Depois do envio, o usuário gera e aprova a narração, envia a música e revisa no painel. Só ele faz essas etapas.
@@ -39,7 +40,7 @@ const responde = (f) => async (dados) => {
 };
 
 function cria() {
-  const s = new McpServer({ name: 'tonattoons-estudio', version: '1.1.0' }, { instructions: INSTRUCOES });
+  const s = new McpServer({ name: 'tonattoons-estudio', version: '1.2.0' }, { instructions: INSTRUCOES });
 
   s.registerTool(
     'enviar_video',
@@ -48,8 +49,9 @@ function cria() {
       description:
         'Envia o motor e os textos de um vídeo ao painel. Com "arquivos", grava os quatro em videos/TIPO/NOME/ no GitHub (público). Sem "arquivos", usa os que já estão lá, depois de um push. Reenviar o mesmo nome atualiza o vídeo e mantém o áudio das falas que não mudaram.',
       inputSchema: z.object({
-        tipo: z.enum(['musica', 'coisas']),
+        tipo: z.enum(['musica', 'coisas', 'novela']),
         nome,
+        idioma: z.enum(['pt', 'en']).optional().describe('Idioma das falas. Padrão: "en" em novela, "pt" nos outros'),
         arquivos: z
           .object({
             'roteiro.json': z.string().max(200000),
@@ -90,7 +92,7 @@ function cria() {
     'atualizar_textos',
     {
       title: 'Atualizar textos de publicação',
-      description: 'Troca só os textos informados de um vídeo de música ou coisas: título, legendas e comentário fixado. Para ritmo, reenvie com enviar_ritmo.',
+      description: 'Troca só os textos informados de um vídeo de música, coisas ou novela: título, legendas e comentário fixado. Para ritmo, reenvie com enviar_ritmo.',
       inputSchema: z.object({ nome, publicacao: publicacao.partial() }),
       annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     },

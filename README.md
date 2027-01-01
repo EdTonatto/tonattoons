@@ -1,6 +1,6 @@
 # 🎬 tonattoons
 
-Narração e montagem dos vídeos do **Explicador de Música** e do **Explicando Coisas**, no Mac ou no Windows.
+Narração e montagem dos vídeos do **Explicador de Música**, do **Explicando Coisas** e do **Nesta Cidade**, no Mac ou no Windows.
 
 O repositório guarda o motor de cada vídeo: roteiro, cenas, trilha e narração. O MP4 é gerado no seu computador, com a legenda seguindo a voz e a música de fundo.
 
@@ -113,6 +113,7 @@ tonattoons/
 ├── videos/                o motor de cada vídeo
 │   ├── musica/            Explicador de Música
 │   ├── coisas/            Explicando Coisas
+│   ├── novela/            Nesta Cidade
 │   └── _modelo/           ponto de partida de um vídeo novo
 │
 ├── motor/                 código comum a todos: render, legenda, som e capa

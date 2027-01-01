@@ -118,7 +118,7 @@ def copia(origem, pasta):
         (pasta / sub).mkdir(exist_ok=True)
 
 
-def narracao(origem, r, pasta, refazer):
+def narracao(origem, r, pasta, refazer, idioma="pt"):
     """Prepara os áudios e devolve os tempos das palavras."""
     achados, falta = falta_narracao(origem, r)
     if falta:
@@ -127,7 +127,9 @@ def narracao(origem, r, pasta, refazer):
             f"narracao/audios/{origem.name}/, ou uma gravação só com o nome completa.wav."
         )
     numeros = [c["n"] for c in r["cenas"]]
-    marca = resumo([c["fala"] for c in r["cenas"]], sorted(achados), *[f.read_bytes() for f in achados.values()])
+    falas = [c["fala"] for c in r["cenas"]]
+    # em português a marca continua igual à de antes
+    marca = resumo(falas if idioma == "pt" else [idioma, falas], sorted(achados), *[f.read_bytes() for f in achados.values()])
     registro = pasta / "audio" / "tempos.json"
     if registro.exists() and not refazer:
         feito = le_json(registro)
@@ -137,7 +139,7 @@ def narracao(origem, r, pasta, refazer):
     print("Narração: limpando e nivelando")
     preparar(achados, numeros, pasta / "audio")
     print("Narração: sincronizando a legenda")
-    tempos = alinhar(r["cenas"], pasta / "audio")
+    tempos = alinhar(r["cenas"], pasta / "audio", idioma)
     grava_json(registro, {"marca": marca, "tempos": tempos})
     return tempos
 
@@ -275,10 +277,11 @@ def monta(a):
     origem = acha_video(a.video)
     r, config = le_video(origem)
     pasta = TRABALHO / origem.name
+    idioma = config.get("idioma") or r.get("idioma") or ("en" if origem.parent.name == "novela" else "pt")
     if not (a.quadros or a.capa):
         _, falta = falta_narracao(origem, r)
         if falta:
-            narracao(origem, r, pasta, False)  # avisa o que falta antes de começar
+            narracao(origem, r, pasta, False, idioma)  # avisa o que falta antes de começar
     copia(origem, pasta)
     if a.quadros or a.capa:
         empacota(r, pasta)
@@ -289,7 +292,7 @@ def monta(a):
                 raise Erro('O video.json não tem o bloco "capa".')
             faz_capa(origem, config, pasta)
         return
-    tempos = narracao(origem, r, pasta, a.refazer)
+    tempos = narracao(origem, r, pasta, a.refazer, idioma)
     for c in r["cenas"]:
         c["tempos"] = tempos[c["n"]]
     empacota(r, pasta)

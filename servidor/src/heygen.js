@@ -19,7 +19,7 @@ export const ESTILOS = {
 export const limpo = (s) => s.replace(/\[[^\]]*\]|<[^>]*>|\*/g, '').split(/\s+/).filter(Boolean).join(' ');
 
 /** Transforma a direção de uma fala no corpo que a API espera. */
-export function pedido(voz, vozId, estilo, tomada = 0) {
+export function pedido(voz, vozId, estilo, tomada = 0, idioma = 'pt') {
   voz = { ...voz };
   const e = ESTILOS[estilo];
   if (e) {
@@ -29,7 +29,7 @@ export function pedido(voz, vozId, estilo, tomada = 0) {
   const texto = voz.texto.trim();
   if (!texto || texto.length > 10000) throw new Erro('O texto da fala precisa ter de 1 a 10.000 letras.');
   if (/\]\s*\[/.test(texto)) throw new Erro('Há duas marcas de emoção coladas: ' + texto);
-  const corpo = { model: 'heygen-voice-1', voice_id: vozId, text: texto, language: 'pt', seed: 7 };
+  const corpo = { model: 'heygen-voice-1', voice_id: vozId, text: texto, language: idioma, seed: 7 };
   for (const [campo, [nome, menor, maior]] of Object.entries(FAIXAS)) {
     const v = voz[campo];
     if (v === undefined || v === null) continue;

@@ -3,7 +3,16 @@ import { Erro, agora, apaga, guarda, resumo } from './comum.js';
 import * as github from './github.js';
 import * as heygen from './heygen.js';
 
-const TIPOS = { musica: { estilo: 'contido', volume: 28, volume_fala: 20 }, coisas: { estilo: 'marcas', volume: null, volume_fala: null } };
+const TIPOS = { musica: { estilo: 'contido', volume: 28, volume_fala: 20 }, coisas: { estilo: 'marcas', volume: null, volume_fala: null }, novela: { estilo: 'marcas', volume: null, volume_fala: null } };
+const IDIOMA_PADRAO = { musica: 'pt', coisas: 'pt', novela: 'en' };
+const idiomaDe = (v) => JSON.parse(v.video_json).idioma ?? IDIOMA_PADRAO[v.tipo];
+
+/** Aceita "en", "en-US", "pt", "pt-BR"... e devolve o código de duas letras. */
+function confereIdioma(x) {
+  const i = String(x).toLowerCase().split(/[-_]/)[0];
+  if (i !== 'pt' && i !== 'en') throw new Erro('O idioma precisa ser "pt" ou "en".');
+  return i;
+}
 const PRAZO = { narracao: 7, musica: 3, video: 7 }; // dias
 const TEMPO_LIMITE = 100 * 60; // uma montagem sem resposta depois disso parou
 
@@ -54,6 +63,7 @@ export async function detalhe(env, nome) {
     publicacao: JSON.parse(v.publicacao),
     fontes: JSON.parse(v.fontes),
     voz: v.voz ?? (await vozPadrao(env, v.tipo)),
+    idioma: idiomaDe(v),
     estilo: v.estilo,
     volume: v.volume,
     volume_fala: v.volume_fala,
@@ -94,8 +104,8 @@ function confereRoteiro(texto) {
   return r;
 }
 
-export async function recebe(env, { tipo, nome, arquivos, publicacao, fontes }) {
-  if (!TIPOS[tipo]) throw new Erro('O tipo precisa ser "musica" ou "coisas".');
+export async function recebe(env, { tipo, nome, idioma, arquivos, publicacao, fontes }) {
+  if (!TIPOS[tipo]) throw new Erro('O tipo precisa ser "musica", "coisas" ou "novela".');
   if (!NOME.test(nome)) throw new Erro('O nome só pode ter minúsculas, números e hífens.');
   const antes = await env.DB.prepare('SELECT * FROM videos WHERE nome = ?').bind(nome).first();
   if (antes && antes.tipo !== tipo) throw new Erro('Já existe um vídeo com esse nome em outro canal.');
@@ -115,16 +125,21 @@ export async function recebe(env, { tipo, nome, arquivos, publicacao, fontes }) 
   } catch (e) {
     throw new Erro(`video.json tem um erro de escrita: ${e.message}`);
   }
+  // o idioma fica no video.json guardado, que a montagem recebe de volta para alinhar a legenda
+  const anterior = antes ? idiomaDe(antes) : null;
+  c.idioma = confereIdioma(idioma ?? r.idioma ?? c.idioma ?? anterior ?? IDIOMA_PADRAO[tipo]);
+  const trocouIdioma = Boolean(antes) && anterior !== c.idioma;
   if (arquivos) {
     if (!/export\s+const\s+cenarios/.test(arquivos['cenas.js'])) throw new Erro('cenas.js precisa ter "export const cenarios".');
     if (!/export\s+function\s+capa/.test(arquivos['cenas.js'])) throw new Erro('cenas.js precisa ter "export function capa".');
-    await github.grava(env, Object.fromEntries(Object.entries(arquivos).map(([a, t]) => [pasta + a, t])), `${antes ? 'Atualiza' : 'Adiciona'} o vídeo ${nome}`);
+    const gravar = { ...arquivos, 'video.json': JSON.stringify(c, null, 2) + '\n' };
+    await github.grava(env, Object.fromEntries(Object.entries(gravar).map(([a, t]) => [pasta + a, t])), `${antes ? 'Atualiza' : 'Adiciona'} o vídeo ${nome}`);
   }
 
   const m = Object.values(c.versoes || {}).find((x) => x.musica) || {};
   const p = TIPOS[tipo];
   const velhas = Object.fromEntries((antes ? await linhasFalas(env, nome) : []).map((f) => [f.n, f]));
-  const mudou = !antes || r.cenas.length !== Object.keys(velhas).length || r.cenas.some((x) => velhas[x.n]?.texto !== x.fala || velhas[x.n]?.voz !== JSON.stringify(x.voz));
+  const mudou = !antes || trocouIdioma || r.cenas.length !== Object.keys(velhas).length || r.cenas.some((x) => velhas[x.n]?.texto !== x.fala || velhas[x.n]?.voz !== JSON.stringify(x.voz));
   const t = agora();
   const sql = [
     env.DB.prepare(
@@ -142,7 +157,9 @@ export async function recebe(env, { tipo, nome, arquivos, publicacao, fontes }) 
   ];
   for (const x of r.cenas) {
     const voz = JSON.stringify(x.voz);
-    const f = velhas[x.n]?.texto === x.fala && velhas[x.n]?.voz === voz ? velhas[x.n] : {}; // fala igual mantém o áudio já pago
+    // fala igual mantém o áudio já pago; em outro idioma, o áudio gerado não serve (gravação própria fica)
+    const igual = velhas[x.n]?.texto === x.fala && velhas[x.n]?.voz === voz && !(trocouIdioma && velhas[x.n].marca);
+    const f = igual ? velhas[x.n] : {};
     sql.push(
       env.DB.prepare('INSERT INTO falas (video, n, texto, voz, chave, tipo, ate, marca, tomada) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)').bind(
         nome, x.n, x.fala, voz, f.chave ?? null, f.tipo ?? null, f.ate ?? null, f.marca ?? null, f.tomada ?? 0,
@@ -175,12 +192,23 @@ export async function ajusta(env, nome, d) {
       if (!(d[c] >= 1 && d[c] <= 100)) throw new Erro('O volume vai de 1 a 100.');
       campos[c] = d[c];
     }
+  let descartadas = [];
+  if ('idioma' in d) {
+    const idioma = confereIdioma(d.idioma);
+    if (idioma !== idiomaDe(v)) {
+      if (montando(v)) throw new Erro('Espere a montagem terminar.', 409);
+      descartadas = (await linhasFalas(env, nome)).filter((f) => f.marca && f.chave);
+      await env.DB.prepare('UPDATE falas SET chave = NULL, tipo = NULL, ate = NULL, marca = NULL WHERE video = ? AND marca IS NOT NULL').bind(nome).run();
+      Object.assign(campos, { video_json: JSON.stringify({ ...JSON.parse(v.video_json), idioma }), narracao_ok: 0, montagem: null, aprovado_em: null });
+    }
+  }
   if (d.musica === 'sem' || d.musica === 'falta') {
     if (montando(v)) throw new Erro('Espere a montagem terminar.', 409);
     await apaga(env, [v.musica_chave]);
     Object.assign(campos, { montagem: null, aprovado_em: null, musica: d.musica, musica_chave: null, musica_nome: null, musica_ate: null });
   }
   if (Object.keys(campos).length) await muda(env, nome, campos);
+  await apaga(env, descartadas.map((f) => f.chave));
   if (d.musica === 'sem') await montaSePuder(env, nome);
 }
 
@@ -204,7 +232,7 @@ export async function geraFala(env, nome, n, { outra } = {}) {
   const voz = v.voz || (await vozPadrao(env, v.tipo));
   if (!voz) throw new Erro('Escolha uma voz antes de gerar.');
   const tomada = f.tomada + (outra ? 1 : 0);
-  const corpo = heygen.pedido(JSON.parse(f.voz), voz, v.estilo, tomada);
+  const corpo = heygen.pedido(JSON.parse(f.voz), voz, v.estilo, tomada, idiomaDe(v));
   const marca = await resumo(JSON.stringify(corpo));
   if (viva(f) && f.marca === marca) return { gerada: false };
   const audio = await heygen.fala(env, corpo);

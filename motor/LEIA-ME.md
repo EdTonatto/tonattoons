@@ -29,7 +29,7 @@ Para marcar um MP4 já montado: `python -m motor.marca video.mp4` (com o Python 
 
 ## roteiro.json
 
-Na raiz: `titulo`, `fps`, `abertura` (`linhas` e `subtitulo` da primeira cena), `cor_destaque` (padrão laranja) e `ingles`.
+Na raiz: `titulo`, `fps`, `abertura` (`linhas` e `subtitulo` da primeira cena), `cor_destaque` (padrão laranja), `ingles` e `idioma` (`"pt"` ou `"en"`; o padrão é `"en"` em `videos/novela/` e `"pt"` nos outros).
 
 Em cada cena:
 

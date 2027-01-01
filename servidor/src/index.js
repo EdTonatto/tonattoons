@@ -79,7 +79,7 @@ async function rotasDoPainel(env, request, url) {
     case 'GET vozes': {
       const [salvas, ajustes] = await env.DB.batch([env.DB.prepare('SELECT * FROM vozes ORDER BY nome'), env.DB.prepare('SELECT * FROM ajustes')]);
       const a = Object.fromEntries(ajustes.results.map((x) => [x.chave, x.valor]));
-      return json({ salvas: salvas.results, padrao: { musica: a.voz_musica ?? null, coisas: a.voz_coisas ?? null } });
+      return json({ salvas: salvas.results, padrao: { musica: a.voz_musica ?? null, coisas: a.voz_coisas ?? null, novela: a.voz_novela ?? null } });
     }
     case 'POST vozes': {
       const d = await corpo(request);
@@ -90,7 +90,7 @@ async function rotasDoPainel(env, request, url) {
     }
     case 'PUT vozes': {
       const d = await corpo(request);
-      for (const t of ['musica', 'coisas'])
+      for (const t of ['musica', 'coisas', 'novela'])
         if (t in d) await env.DB.prepare('INSERT OR REPLACE INTO ajustes (chave, valor) VALUES (?, ?)').bind('voz_' + t, d[t] || null).run();
       return ok();
     }
