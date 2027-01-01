@@ -29,7 +29,9 @@ export const opcoes = z.object({
 
 export const publicacao = z.object({
   titulo_youtube: z.string().max(100).describe('Título do YouTube Shorts, em inglês'),
-  descricao: z.string().max(3000).describe('Descrição completa do post, com hashtags e créditos'),
+  descricao: z.string().max(3000).describe('Descrição completa do post em inglês, com hashtags e créditos'),
+  titulo_youtube_pt: z.string().max(100).optional().describe('O mesmo título, em português'),
+  descricao_pt: z.string().max(3000).optional().describe('A mesma descrição (legenda do post), em português'),
 });
 
 export const envio = {

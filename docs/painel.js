@@ -405,8 +405,9 @@
           botao(pronto ? 'Voltar para gerar' : 'Marcar como pronto', async () => { await dados('PATCH', rota, { pronto: !pronto }); abre(); }, pronto ? '' : '.forte'),
           botao('Salvar opções', async () => { await dados('PATCH', rota, { opcoes: Ritmo.le(q, r.opcoes) }); diz('Opções salvas.'); }),
           botao('Voltar às opções da skill', async () => { await Ritmo.preenche(q, r.opcoes); diz('Opções preenchidas de novo.'); }))),
-      el('section', {}, el('h2', {}, 'Textos para publicar'), texto('titulo_youtube', 'Título do YouTube Shorts', 'input'), texto('descricao', 'Descrição do post', 'textarea'),
-        el('div', {}, botao('Salvar textos', async () => { await dados('PATCH', rota, { publicacao: { titulo_youtube: campos.titulo_youtube.value, descricao: campos.descricao.value } }); diz('Textos salvos.'); }))),
+      el('section', {}, el('h2', {}, 'Textos para publicar'), texto('titulo_youtube', 'Título do YouTube Shorts (inglês)', 'input'), texto('descricao', 'Legenda do post (inglês)', 'textarea'),
+        texto('titulo_youtube_pt', 'Título do YouTube Shorts (português)', 'input'), texto('descricao_pt', 'Legenda do post (português)', 'textarea'),
+        el('div', {}, botao('Salvar textos', async () => { await dados('PATCH', rota, { publicacao: Object.fromEntries(Object.entries(campos).map(([k, c]) => [k, c.value])) }); diz('Textos salvos.'); }))),
       ...(r.comando ? [el('details', {}, el('summary', {}, 'Gerar no computador'), el('section', {}, el('pre', {}, r.comando), el('div', {}, botao('Copiar comando', async () => { await navigator.clipboard.writeText(r.comando); diz('Copiado.'); }))))] : []),
       el('div', {}, botao('Tirar do painel', async () => {
         if (!confirm(`Tirar "${r.titulo}" do painel? O tema continua no beats-studio.`)) return;
