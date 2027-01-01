@@ -1,0 +1,437 @@
+{
+  "titulo": "Como o chuveiro elétrico sabe que você abriu a água?",
+  "fps": 30,
+  "cor_destaque": "#ffc45e",
+  "abertura": {
+    "linhas": [
+      "QUEM LIGA",
+      "O CHUVEIRO?"
+    ],
+    "subtitulo": ""
+  },
+  "ingles": {},
+  "cenas": [
+    {
+      "n": "01",
+      "cenario": "ganchoMecanico",
+      "dur": 3.8,
+      "fala": "É a própria *água* que liga seu chuveiro. Quer ver?",
+      "acao": "Começa com água entrando na câmara; rotação do corte, contato fecha e resistência acende simbolicamente.",
+      "cam": [
+        [
+          0.8,
+          3.4,
+          12.3
+        ],
+        [
+          -0.45,
+          3.1,
+          11.2
+        ]
+      ],
+      "olha": [
+        0.05,
+        2.75,
+        0
+      ],
+      "voz": {
+        "texto": "[excited] É a própria água que liga seu chuveiro. Quer ver?",
+        "velocidade": 1.08
+      }
+    },
+    {
+      "n": "02",
+      "cenario": "gancho",
+      "dur": 4.5,
+      "fala": "Você abre o registro e, quase imediatamente, a água começa a *esquentar*.",
+      "acao": "Personagem alcança registro, gira a manopla; gotas começam a cair enquanto a câmera aproxima.",
+      "cam": [
+        [
+          1.2,
+          2.65,
+          11.7
+        ],
+        [
+          -0.35,
+          2.45,
+          10.5
+        ]
+      ],
+      "olha": [
+        0.12,
+        2.31,
+        0
+      ],
+      "voz": {
+        "texto": "[playful] Você abre o registro e, quase imediatamente, a água começa a esquentar.",
+        "velocidade": 1.07
+      }
+    },
+    {
+      "n": "03",
+      "cenario": "duvida",
+      "dur": 4.6,
+      "fala": "Parece que existe um *sensor* eletrônico esperando esse momento. Mas olha aqui dentro.",
+      "acao": "Vista explodida: carcaça desloca, placa de saída, resistência, membrana e contatos se afastam verticalmente; câmera orbita.",
+      "cam": [
+        [
+          0.9,
+          3.6,
+          12.8
+        ],
+        [
+          -0.7,
+          3.3,
+          12.3
+        ]
+      ],
+      "olha": [
+        0,
+        2.34,
+        0
+      ],
+      "voz": {
+        "texto": "[curious] Parece que existe um sensor eletrônico esperando esse momento. Mas olha aqui dentro.",
+        "velocidade": 1.06
+      }
+    },
+    {
+      "n": "04",
+      "cenario": "aberto",
+      "dur": 4.7,
+      "fala": "Antes da água chegar, existem dois contatos separados. A resistência está *desligada*.",
+      "acao": "Macro isolada em chave elétrica: vão entre os contatos e haste imóvel.",
+      "cam": [
+        [
+          0.72,
+          3.1,
+          7.0
+        ],
+        [
+          -0.32,
+          2.9,
+          6.5
+        ]
+      ],
+      "olha": [
+        0,
+        2.04,
+        0
+      ],
+      "voz": {
+        "texto": "[curious] Antes da água chegar, existem dois contatos separados. A resistência está desligada.",
+        "velocidade": 1.05
+      }
+    },
+    {
+      "n": "05",
+      "cenario": "entrada",
+      "dur": 4.7,
+      "fala": "Quando o registro abre, a água entra pelo cano e preenche esta *câmara*.",
+      "acao": "Trajeto de gotas azuis em tubo translúcido curvo, câmara enche e escoamento aparece.",
+      "cam": [
+        [
+          0.35,
+          3.35,
+          10.2
+        ],
+        [
+          -0.5,
+          3.2,
+          9.5
+        ]
+      ],
+      "olha": [
+        -0.12,
+        2.2,
+        0
+      ],
+      "voz": {
+        "texto": "[engaged] Quando o registro abre, a água entra pelo cano e preenche esta câmara.",
+        "velocidade": 1.06
+      }
+    },
+    {
+      "n": "06",
+      "cenario": "pressao",
+      "dur": 5.0,
+      "fala": "Os orifícios de saída restringem o fluxo e a água exerce *pressão* por dentro.",
+      "acao": "Demonstração em corte: água sobe, setas aumentam, diafragma flexiona; gotas atravessam os orifícios.",
+      "cam": [
+        [
+          1.0,
+          3.3,
+          9.3
+        ],
+        [
+          -1.1,
+          3.5,
+          8.7
+        ]
+      ],
+      "olha": [
+        0.05,
+        2.15,
+        0
+      ],
+      "voz": {
+        "texto": "[engaged] Os orifícios de saída restringem o fluxo e a água exerce pressão por dentro.",
+        "velocidade": 1.06
+      }
+    },
+    {
+      "n": "07",
+      "cenario": "membrana",
+      "dur": 4.7,
+      "fala": "Repare nesta peça amarela: parece um disco de borracha, mas consegue se *deformar*.",
+      "acao": "Disco isolado ocupa o quadro; setas sob a membrana mostram a força e o centro se abaula.",
+      "cam": [
+        [
+          0.4,
+          3.8,
+          8.7
+        ],
+        [
+          -0.5,
+          3.3,
+          8.0
+        ]
+      ],
+      "olha": [
+        0,
+        2.1,
+        0
+      ],
+      "voz": {
+        "texto": "[curious] Repare nesta peça amarela: parece um disco de borracha, mas consegue se deformar.",
+        "velocidade": 1.05
+      }
+    },
+    {
+      "n": "08",
+      "cenario": "diafragma",
+      "dur": 4.8,
+      "fala": "Ela se chama *diafragma*. Conforme o centro sobe, uma haste move a chave.",
+      "acao": "Diafragma em vista lateral, haste sobe; câmera desliza para revelar a peça móvel.",
+      "cam": [
+        [
+          -0.7,
+          3.4,
+          9.2
+        ],
+        [
+          0.65,
+          3.3,
+          8.5
+        ]
+      ],
+      "olha": [
+        0,
+        2.35,
+        0
+      ],
+      "voz": {
+        "texto": "[curious] Ela se chama diafragma. Conforme o centro sobe, uma haste move a chave.",
+        "velocidade": 1.04
+      },
+      "nota": "DIAFRAGMA"
+    },
+    {
+      "n": "09",
+      "cenario": "contato",
+      "dur": 4.7,
+      "fala": "E aqui está o segredo: quando os contatos se *encostam*, o circuito é fechado.",
+      "acao": "Macro dos contatos móveis: o vão desaparece em câmera lenta e a cor realça o circuito fechado.",
+      "cam": [
+        [
+          0.75,
+          3.1,
+          7
+        ],
+        [
+          -0.32,
+          2.9,
+          6.5
+        ]
+      ],
+      "olha": [
+        0,
+        2.04,
+        0
+      ],
+      "voz": {
+        "texto": "[excited] E aqui está o segredo: quando os contatos se encostam, o circuito é fechado.",
+        "velocidade": 1.03
+      },
+      "nota": "CONTATOS"
+    },
+    {
+      "n": "10",
+      "cenario": "resistencia",
+      "dur": 5.0,
+      "fala": "A corrente passa pela resistência, que transforma energia elétrica em *calor*.",
+      "acao": "Espiral isolada vista em diagonal; pulso simbólico acompanha a energia pela resistência. Ondas laranja discretas ilustram a dissipação de calor.",
+      "cam": [
+        [
+          1.5,
+          4.8,
+          7.5
+        ],
+        [
+          -1.4,
+          4.3,
+          6.75
+        ]
+      ],
+      "olha": [
+        0,
+        2.0,
+        0
+      ],
+      "voz": {
+        "texto": "[engaged] A corrente passa pela resistência, que transforma energia elétrica em calor.",
+        "velocidade": 1.06
+      }
+    },
+    {
+      "n": "11",
+      "cenario": "quente",
+      "dur": 4.9,
+      "fala": "A água absorve esse calor enquanto atravessa a câmara e chega *quente* até você.",
+      "acao": "Demonstração ampliada: fluxo entra azul, cruza a resistência e sai laranja pelo espalhador.",
+      "cam": [
+        [
+          -0.9,
+          3.65,
+          9.2
+        ],
+        [
+          0.65,
+          3.0,
+          8.6
+        ]
+      ],
+      "olha": [
+        0,
+        1.95,
+        0
+      ],
+      "voz": {
+        "texto": "[warm] A água absorve esse calor enquanto atravessa a câmara e chega quente até você.",
+        "velocidade": 1.05
+      }
+    },
+    {
+      "n": "12",
+      "cenario": "fechar",
+      "dur": 5.3,
+      "fala": "Mas por que o chuveiro não continua aquecendo quando você fecha o *registro*?",
+      "acao": "Corte de volta ao banheiro: personagem fecha o registro e jato desaparece.",
+      "cam": [
+        [
+          0.6,
+          2.7,
+          10.7
+        ],
+        [
+          -0.35,
+          2.5,
+          10.0
+        ]
+      ],
+      "olha": [
+        0.05,
+        2.25,
+        0
+      ],
+      "voz": {
+        "texto": "[curious] Mas por que o chuveiro não continua aquecendo quando você fecha o registro?",
+        "velocidade": 1.05
+      }
+    },
+    {
+      "n": "13",
+      "cenario": "desliga",
+      "dur": 5.3,
+      "fala": "A pressão cai, o diafragma retorna, os contatos se afastam e a corrente é *interrompida*.",
+      "acao": "Contatos em macro se afastam; destaque de energia apaga.",
+      "cam": [
+        [
+          -0.45,
+          3.05,
+          7.2
+        ],
+        [
+          0.35,
+          2.9,
+          6.8
+        ]
+      ],
+      "olha": [
+        0,
+        2.02,
+        0
+      ],
+      "voz": {
+        "texto": "[engaged] A pressão cai, o diafragma retorna, os contatos se afastam e a corrente é interrompida.",
+        "velocidade": 1.04
+      }
+    },
+    {
+      "n": "14",
+      "cenario": "resposta",
+      "dur": 5.8,
+      "fala": "Nos chuveiros convencionais, a *pressão* da água funciona como o comando que liga e desliga a resistência.",
+      "acao": "Modelo completo gira suavemente: fluxo aciona diafragma, fecha contatos, aquece, depois retorna ao repouso.",
+      "cam": [
+        [
+          1.0,
+          3.3,
+          11.8
+        ],
+        [
+          -1.1,
+          3.25,
+          11.0
+        ]
+      ],
+      "olha": [
+        0,
+        2.25,
+        0
+      ],
+      "voz": {
+        "texto": "[warm] Nos chuveiros convencionais, a pressão da água funciona como o comando que liga e desliga a resistência.",
+        "velocidade": 1.03
+      }
+    },
+    {
+      "n": "15",
+      "cenario": "loop",
+      "dur": 4.0,
+      "fala": "E tudo isso acontece quando você dá aquele simples giro no *registro*.",
+      "acao": "Close no registro: a mão se aproxima e gira a manopla, voltando ao início do ciclo.",
+      "cam": [
+        [
+          0.6,
+          2.05,
+          6.5
+        ],
+        [
+          0.15,
+          1.88,
+          5.7
+        ]
+      ],
+      "olha": [
+        0.25,
+        1.7,
+        -0.1
+      ],
+      "voz": {
+        "texto": "[playful] E tudo isso acontece quando você dá aquele simples giro no registro.",
+        "velocidade": 1.06
+      }
+    }
+  ]
+}
