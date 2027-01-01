@@ -99,6 +99,15 @@ export async function cria(env, { nome, idioma, descricao }) {
   return { id: r.data.voice_id, nome };
 }
 
+/** Apaga a voz da conta do HeyGen. Não tem volta. Uma que já não existe conta como apagada. */
+export async function apagaVoz(env, id) {
+  const r = await fetch(env.HEYGEN_API + '/v3/models/audio/voices/' + encodeURIComponent(id), {
+    method: 'DELETE',
+    headers: { 'x-api-key': segredo(env, 'HEYGEN_API_KEY') },
+  });
+  if (!r.ok && r.status !== 404) throw new Erro(`O HeyGen não apagou a voz (${r.status}).`, 502);
+}
+
 /** A amostra de uma voz, baixada pelo servidor porque o painel não carrega áudio de fora. */
 export async function previa(env, id) {
   const v = await detalhes(env, id);

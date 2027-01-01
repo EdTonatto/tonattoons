@@ -101,9 +101,15 @@ async function rotasDoPainel(env, request, url) {
       return json(await heygen.vozes(env, url.searchParams.get('publicas') === '1', url.searchParams.get('pagina'), Object.fromEntries(url.searchParams)));
     case 'POST heygen': {
       const v = await heygen.cria(env, await corpo(request));
-      await env.DB.prepare('INSERT OR REPLACE INTO vozes (id, nome, origem) VALUES (?, ?, ?)').bind(v.id, v.nome, 'minha').run();
+      await env.DB.prepare('INSERT OR REPLACE INTO vozes (id, nome, origem) VALUES (?, ?, ?)').bind(v.id, v.nome, 'criada').run();
       return json(v);
     }
+    case 'GET heygen/:nome':
+      if (nome !== 'conta') break;
+      return json(await videos.vozesDaConta(env));
+    case 'DELETE heygen/:nome':
+      await videos.apagaVoz(env, nome);
+      return ok();
     case 'GET heygen/:nome/previa': {
       const a = await heygen.previa(env, nome);
       return new Response(a.body, { headers: { 'Content-Type': a.headers.get('Content-Type') || 'audio/mpeg', 'Cache-Control': 'no-store' } });

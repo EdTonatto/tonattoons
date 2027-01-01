@@ -338,6 +338,31 @@
       diz('Voz criada e salva.');
     }, '.forte');
     pedidoVoz = null;
+    const conta = el('div');
+    const apaga = (id) => dados('DELETE', 'heygen/' + encodeURIComponent(id));
+    const carregaConta = async () => {
+      const todas = await dados('GET', 'heygen/conta');
+      const sobras = todas.filter((x) => x.criada && !x.usos.length);
+      conta.replaceChildren(
+        sobras.length ? el('div', {}, botao(`Apagar as ${sobras.length} criadas e não usadas`, async (b) => {
+          if (!confirm(`Apagar do HeyGen, sem volta:\n\n${sobras.map((x) => x.nome || x.id).join('\n')}`)) return;
+          try {
+            for (const [i, x] of sobras.entries()) { andamento(b, `Apagando ${i + 1} de ${sobras.length}`); await apaga(x.id); }
+          } finally { await carregaConta(); }
+          diz('Vozes apagadas.');
+        })) : el('p', {}, 'Nenhuma voz criada sobrando.'),
+        todas.length ? el('ul.lista', {}, todas.map((x) => {
+          const lugar = el('div');
+          return el('li', {}, el('div.linha', {}, el('b', {}, x.nome || x.id),
+            el('span.fraco', {}, [x.criada ? 'criada por descrição' : 'clonada ou enviada', x.usos.length ? 'em uso: ' + x.usos.join(', ') : 'sem uso'].join(', ')),
+            ouvir(x.id, lugar),
+            !x.usos.length && botao('Apagar do HeyGen', async () => {
+              if (!confirm(`Apagar "${x.nome || x.id}" do HeyGen? Não tem volta.`)) return;
+              await apaga(x.id); await carregaConta(); diz('Voz apagada.');
+            }, '.leve')), lugar);
+        })) : el('p', {}, 'Nenhuma voz na conta.'));
+    };
+    const limpeza = el('section', {}, el('h2', {}, 'Limpar vozes do HeyGen'), el('p.fraco', {}, '"Em uso" é a voz escolhida em um canal, vídeo ou personagem deste painel.'), el('div', {}, botao('Ver o que dá para apagar', carregaConta)), conta);
     tela.replaceChildren(
       el('h1', {}, 'Vozes'),
       el('section', {}, el('h2', {}, 'Voz padrão de cada canal'), el('div.dupla', {}, ['musica', 'coisas', 'novela'].map((t) => escolha('padrao-' + t, CANAL[t], opcoes, d.padrao[t], async (x) => { await dados('PUT', 'vozes', { [t]: x || null }); diz('Voz padrão salva.'); })))),
@@ -345,6 +370,7 @@
       el('section', {}, el('h2', {}, 'Achar uma voz pronta'), el('div.dupla', {}, filtros.idioma, filtros.genero, filtros.idade), el('label', {}, 'Palavras no nome ou na descrição', busca),
         el('div.linha', {}, botao('Buscar no HeyGen', procura(true), '.forte'), botao('Ver as minhas', procura(false))), achadas),
       el('section', {}, el('h2', {}, 'Criar voz por descrição'), el('div.dupla', {}, el('label', {}, 'Nome', novoNome), novoIdioma), el('label', {}, 'Como é a voz', novaDescricao), el('div', {}, cria), criada),
+      limpeza,
       el('section', {}, el('h2', {}, 'Adicionar pelo ID'), el('div.dupla', {}, el('label', {}, 'ID da voz', id), el('label', {}, 'Nome para lembrar', nome)), el('div', {}, botao('Salvar pelo ID', () => salva({ id: id.value, nome: nome.value })))),
     );
   }

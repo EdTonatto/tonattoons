@@ -190,6 +190,43 @@ export async function mudaTextos(env, nome, publicacao) {
 
 // ---------- voz ----------
 
+/** Onde cada voz está escolhida: padrão de canal, narração ou personagem. */
+async function usoDasVozes(env) {
+  const usos = {};
+  const marca = (id, onde) => id && (usos[id] ??= []).push(onde);
+  const [ajustes, videos] = await Promise.all([
+    env.DB.prepare('SELECT * FROM ajustes').all(),
+    env.DB.prepare('SELECT * FROM videos').all(),
+  ]);
+  for (const a of ajustes.results) if (a.chave.startsWith('voz_')) marca(a.valor, 'voz padrão do canal ' + a.chave.slice(4));
+  for (const v of videos.results) {
+    marca(v.voz, v.titulo);
+    for (const id of Object.values(JSON.parse(v.video_json).vozes ?? {})) marca(id, v.titulo);
+  }
+  return usos;
+}
+
+/** As vozes da conta, dizendo quais estão em uso e quais foram criadas por descrição. */
+export async function vozesDaConta(env) {
+  const todas = [];
+  let pagina = '';
+  for (let i = 0; i < 20; i++) {
+    const r = await heygen.vozes(env, false, pagina);
+    todas.push(...r.vozes);
+    if (!(pagina = r.proxima)) break;
+  }
+  const usos = await usoDasVozes(env);
+  const criadas = new Set((await env.DB.prepare("SELECT id FROM vozes WHERE origem = 'criada'").all()).results.map((x) => x.id));
+  return todas.map((v) => ({ ...v, criada: v.modo === 'design' || criadas.has(v.id), usos: [...new Set(usos[v.id] ?? [])] }));
+}
+
+export async function apagaVoz(env, id) {
+  const onde = (await usoDasVozes(env))[id];
+  if (onde) throw new Erro('Essa voz está em uso em: ' + [...new Set(onde)].join(', ') + '. Troque a voz lá antes de apagar.', 409);
+  await heygen.apagaVoz(env, id);
+  await env.DB.prepare('DELETE FROM vozes WHERE id = ?').bind(id).run();
+}
+
 /** Confere os IDs no HeyGen e guarda na lista de vozes salvas, para aparecerem no painel. */
 async function registraVozes(env, vozes) {
   const r = {};
