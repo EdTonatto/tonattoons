@@ -276,9 +276,9 @@
   {
    "n": "10",
    "cenario": "plataforma",
-   "dur": 3.8,
-   "fala": "“Plataforma dois.” “Boa viagem.” Até *acabar*.",
-   "acao": "Close on Mom behind glass smiling and speaking; the last light fades and her smile falls.",
+   "dur": 3.2,
+   "fala": "“Plataforma dois. Boa *viagem*.”",
+   "acao": "Close on Mom behind glass, smiling as she speaks; her lights go out.",
    "cam": [
     [
      0.5,
@@ -286,9 +286,9 @@
      7.4
     ],
     [
-     0.1,
+     0.25,
      2,
-     5.6
+     6.4
     ]
    ],
    "olha": [
@@ -297,13 +297,43 @@
     0
    ],
    "voz": {
-    "texto": "[sad] “Plataforma dois.” “Boa viagem.” Até acabar.",
+    "texto": "[warm] “Plataforma dois. Boa viagem.”",
+    "velocidade": 1.05,
+    "semente": 41
+   },
+   "quem": "mae"
+  },
+  {
+   "n": "11",
+   "cenario": "plataformaFim",
+   "dur": 2.8,
+   "fala": "Assim, até a última *acabar*.",
+   "acao": "The last light fades, Mom's smile falls and her hand drops.",
+   "cam": [
+    [
+     0.25,
+     2,
+     6.4
+    ],
+    [
+     0.1,
+     2,
+     5.4
+    ]
+   ],
+   "olha": [
+    0,
+    1.9,
+    0
+   ],
+   "voz": {
+    "texto": "[sad] Assim, até a última acabar.",
     "velocidade": 1.05,
     "semente": 41
    }
   },
   {
-   "n": "11",
+   "n": "12",
    "cenario": "chegada",
    "dur": 3.4,
    "fala": "Quando chega em casa, não sobrou *nenhuma*.",
@@ -332,7 +362,7 @@
    }
   },
   {
-   "n": "12",
+   "n": "13",
    "cenario": "antes",
    "dur": 3.4,
    "fala": "Antes, ela lia pra mim *O Barquinho*.",
@@ -361,7 +391,7 @@
    }
   },
   {
-   "n": "13",
+   "n": "14",
    "cenario": "toques",
    "dur": 3.8,
    "fala": "Primeiro, batia na página. *Um, dois, três.*",
@@ -390,7 +420,7 @@
    }
   },
   {
-   "n": "14",
+   "n": "15",
    "cenario": "marcador",
    "dur": 3.4,
    "fala": "Agora o barquinho de papel parou na *três*.",
@@ -419,7 +449,7 @@
    }
   },
   {
-   "n": "15",
+   "n": "16",
    "cenario": "noites",
    "dur": 3.4,
    "fala": "Faz *quarenta e uma* noites. Eu contei.",
@@ -448,7 +478,7 @@
    }
   },
   {
-   "n": "16",
+   "n": "17",
    "cenario": "plano1",
    "dur": 3.4,
    "fala": "Aí tive um plano: dar as *minhas* pra ela.",
@@ -477,7 +507,7 @@
    }
   },
   {
-   "n": "17",
+   "n": "18",
    "cenario": "topada",
    "dur": 3.8,
    "fala": "Não falei *nada*. Nem quando chutei a cadeira.",
@@ -506,7 +536,7 @@
    }
   },
   {
-   "n": "18",
+   "n": "19",
    "cenario": "entrega",
    "dur": 3.8,
    "fala": "De noite, tentei colocar minhas palavras *nela*.",
@@ -535,7 +565,7 @@
    }
   },
   {
-   "n": "19",
+   "n": "20",
    "cenario": "voltam",
    "dur": 3.6,
    "fala": "Elas voltaram. Palavra não muda de *dono*.",
@@ -564,7 +594,7 @@
    }
   },
   {
-   "n": "20",
+   "n": "21",
    "cenario": "carta",
    "dur": 2.8,
    "fala": "Então eu ia escrever uma *carta*.",
@@ -593,7 +623,7 @@
    }
   },
   {
-   "n": "21",
+   "n": "22",
    "cenario": "cartaTexto",
    "dur": 4.6,
    "fala": "“Mãe, sinto falta da sua voz. Lê pra mim o…”",
@@ -622,7 +652,7 @@
    }
   },
   {
-   "n": "22",
+   "n": "23",
    "cenario": "lapis",
    "dur": 3.4,
    "fala": "O lápis parou bem ali. Ler *o quê*?",
@@ -651,7 +681,7 @@
    }
   },
   {
-   "n": "23",
+   "n": "24",
    "cenario": "beijo",
    "dur": 3.8,
    "fala": "Ela beijou a carta. Mas não pôde *responder*.",
@@ -680,7 +710,7 @@
    }
   },
   {
-   "n": "24",
+   "n": "25",
    "cenario": "plano3",
    "dur": 4.0,
    "fala": "Último plano: eu vendo, e ela *guarda* as dela.",
@@ -709,7 +739,7 @@
    }
   },
   {
-   "n": "25",
+   "n": "26",
    "cenario": "vendas",
    "dur": 3.6,
    "fala": "“Plataforma dois!” “Boa viagem!” “É o *outro*!”",
@@ -738,7 +768,7 @@
    }
   },
   {
-   "n": "26",
+   "n": "27",
    "cenario": "fila",
    "dur": 3.8,
    "fala": "Acabei ao meio-dia. A fila ainda estava *enorme*.",
@@ -767,7 +797,7 @@
    }
   },
   {
-   "n": "27",
+   "n": "28",
    "cenario": "grito",
    "dur": 3.8,
    "fala": "Um homem gritou comigo. Aí minha mãe *levantou*.",
@@ -796,16 +826,45 @@
    }
   },
   {
-   "n": "28",
+   "n": "29",
+   "cenario": "defesaAntes",
+   "dur": 2.6,
+   "fala": "Gastou as últimas *nele*.",
+   "acao": "Mom puts her arm around Bia and faces the man, drawing a breath.",
+   "cam": [
+    [
+     0.9,
+     2.3,
+     7.8
+    ],
+    [
+     0.5,
+     2.2,
+     6.8
+    ]
+   ],
+   "olha": [
+    0,
+    1.85,
+    0
+   ],
+   "voz": {
+    "texto": "[soft] Gastou as últimas nele.",
+    "velocidade": 1.05,
+    "semente": 41
+   }
+  },
+  {
+   "n": "30",
    "cenario": "defesa",
-   "dur": 4.2,
-   "fala": "Gastou as últimas nele: “Ela é só uma *criança*.”",
+   "dur": 3.4,
+   "fala": "“Ela é só uma *criança*.”",
    "acao": "Mom speaks with her arm around Mia; her last four lights go out; the man lowers his eyes.",
    "cam": [
     [
-     0.6,
-     2.2,
-     7
+     0.4,
+     2.1,
+     6.6
     ],
     [
      0.1,
@@ -819,13 +878,14 @@
     0
    ],
    "voz": {
-    "texto": "[soft] Gastou as últimas nele: “Ela é só uma criança.”",
+    "texto": "[soft] “Ela é só uma criança.”",
     "velocidade": 1.05,
     "semente": 41
-   }
+   },
+   "quem": "mae"
   },
   {
-   "n": "29",
+   "n": "31",
    "cenario": "nada",
    "dur": 4.0,
    "fala": "Agora ninguém tinha nada. Nem uma pra *hoje* à noite.",
@@ -854,7 +914,7 @@
    }
   },
   {
-   "n": "30",
+   "n": "32",
    "cenario": "janela",
    "dur": 3.4,
    "fala": "No ônibus, vi o Léo e o Davi. *Gol!*",
@@ -883,7 +943,7 @@
    }
   },
   {
-   "n": "31",
+   "n": "33",
    "cenario": "percebe",
    "dur": 4.2,
    "fala": "Peraí. O Léo só tinha uma. E *continuava* acesa.",
@@ -912,7 +972,7 @@
    }
   },
   {
-   "n": "32",
+   "n": "34",
    "cenario": "duasVozes",
    "dur": 3.8,
    "fala": "Duas vozes, uma palavra… e *ninguém* paga.",
@@ -941,7 +1001,7 @@
    }
   },
   {
-   "n": "33",
+   "n": "35",
    "cenario": "abre",
    "dur": 3.8,
    "fala": "De noite, abri o livro. Ela balançou a *cabeça*.",
@@ -970,7 +1030,7 @@
    }
   },
   {
-   "n": "34",
+   "n": "36",
    "cenario": "tres",
    "dur": 3.8,
    "fala": "Bati na página. *Um. Dois. Três.*",
@@ -999,7 +1059,7 @@
    }
   },
   {
-   "n": "35",
+   "n": "37",
    "cenario": "once",
    "dur": 4.0,
    "fala": "“Era”, eu disse. E ela disse *junto*.",
@@ -1028,7 +1088,7 @@
    }
   },
   {
-   "n": "36",
+   "n": "38",
    "cenario": "apagadas",
    "dur": 4.0,
    "fala": "Nossas luzes já tinham apagado. Nossas vozes, *não*.",
@@ -1057,7 +1117,7 @@
    }
   },
   {
-   "n": "37",
+   "n": "39",
    "cenario": "sabia",
    "dur": 3.4,
    "fala": "Ela sabia cada palavra. E eu *também*.",
@@ -1086,7 +1146,7 @@
    }
   },
   {
-   "n": "38",
+   "n": "40",
    "cenario": "barco",
    "dur": 3.8,
    "fala": "A gente leu aquele barquinho até o *fim*.",
@@ -1115,7 +1175,7 @@
    }
   },
   {
-   "n": "39",
+   "n": "41",
    "cenario": "rua",
    "dur": 4.0,
    "fala": "Agora, depois da janta, dá pra ouvir a *rua* inteira.",
@@ -1144,7 +1204,7 @@
    }
   },
   {
-   "n": "40",
+   "n": "42",
    "cenario": "gus",
    "dur": 3.8,
    "fala": "Até o seu Juca. O pombo continua nem *ligando*.",
@@ -1173,7 +1233,7 @@
    }
   },
   {
-   "n": "41",
+   "n": "43",
    "cenario": "terceiro",
    "dur": 3.6,
    "fala": "Eu e minha mãe? Já estamos no terceiro *livro*.",
@@ -1202,7 +1262,7 @@
    }
   },
   {
-   "n": "42",
+   "n": "44",
    "cenario": "janelaFim",
    "dur": 7.6,
    "fala": "E o barquinho fica na janela, pronto pra *navegar*.",
@@ -1234,5 +1294,16 @@
     "As melhores, juntos."
    ]
   }
- ]
+ ],
+ "elenco": {
+  "bia": {
+   "nome": "Bia",
+   "narrador": true,
+   "descricao": "menina de 8 anos, curiosa e doce"
+  },
+  "mae": {
+   "nome": "Mãe",
+   "descricao": "mulher adulta, calma e cansada"
+  }
+ }
 }

@@ -480,8 +480,16 @@ export const cenarios = {
     const mae = gente(s, 'mae');
     return (t, D) => {
       const u = cl(t / D);
-      const fim = ss(u, 0.74, 0.9);
-      mae.ato(t, 0, 0.1, 0.05, { maoD: entre([0.75, 1.55, 0.5], [0.4, 1.1, 0.45], fim), maoE: [-0.4, 1.1, 0.5], feliz: lp(0.95, 0.15, fim), triste: fim, pit: 0.2 * fim }, { n: 5 * (1 - ss(u, 0.08, 0.78)), fala: u < 0.76 });
+      mae.ato(t, 0, 0.1, 0.05, { maoD: [0.75, 1.55 + 0.08 * Math.sin(t * 6), 0.5], maoE: [-0.4, 1.1, 0.5], feliz: 0.95 }, { n: 5 - 4 * ss(u, 0.08, 0.85), fala: u < 0.86 });
+    };
+  },
+  plataformaFim(s) {
+    guiche(s, 5);
+    const mae = gente(s, 'mae');
+    return (t, D) => {
+      const u = cl(t / D);
+      const fim = ss(u, 0.35, 0.65);
+      mae.ato(t, 0, 0.1, 0.05, { maoD: entre([0.75, 1.55, 0.5], [0.4, 1.1, 0.45], fim), maoE: [-0.4, 1.1, 0.5], feliz: lp(0.95, 0.15, fim), triste: fim, pit: 0.2 * fim }, { n: 1 - ss(u, 0.1, 0.35) });
     };
   },
   chegada(s) {
@@ -790,6 +798,20 @@ export const cenarios = {
       som.pulsa(cl((u - 0.14) * 2.5), 1.1);
     };
   },
+  defesaAntes(s) {
+    guiche(s, 12);
+    box(s, 0.8, 0.45, 0.6, M('#c9946b'), -0.4, 0.22, -0.05);
+    const bia = gente(s, 'bia');
+    const mae = gente(s, 'mae');
+    const h = gente(s, 'homem');
+    return (t, D) => {
+      const u = cl(t / D);
+      const abraca = ss(u, 0.1, 0.55);
+      bia.ato(t, -0.4, -0.15, 0.3, { olha: 0.45 * abraca, pit: -0.15 * abraca, triste: 0.9, feliz: 0.08 }, { y: 0.45, n: 0 });
+      mae.ato(t, lp(0.5, 0.25, abraca), -0.2, 0.05, { feliz: 0.25, triste: -0.5, maoE: entre(DESCE_E, [-0.75, 1.35, 0.15], abraca), pulo: 0.03 * Math.sin(ss(u, 0.65, 0.9) * PI) }, { n: 5 });
+      h.ato(t, 0.8, 1.6, PI + 0.5, { maoD: [0.6, 1.6 + 0.15 * Math.sin(t * 13), 0.4], triste: -1, feliz: 0 }, { fala: u < 0.7 });
+    };
+  },
   defesa(s) {
     guiche(s, 12);
     box(s, 0.8, 0.45, 0.6, M('#c9946b'), -0.4, 0.22, -0.05);
@@ -800,7 +822,7 @@ export const cenarios = {
       const u = cl(t / D);
       const calma = ss(u, 0.72, 0.9);
       bia.ato(t, -0.4, -0.15, 0.3, { olha: 0.45, pit: -0.15, triste: 0.7, feliz: lp(0.1, 0.5, calma) }, { y: 0.45, n: 0 });
-      mae.ato(t, 0.25, -0.2, 0.05, { feliz: 0.25, triste: -0.35, maoE: [-0.75, 1.35, 0.15] }, { n: 5 * (1 - ss(u, 0.3, 0.88)), fala: u > 0.3 && u < 0.88 });
+      mae.ato(t, 0.25, -0.2, 0.05, { feliz: 0.25, triste: -0.35, maoE: [-0.75, 1.35, 0.15] }, { n: 5 * (1 - ss(u, 0.08, 0.85)), fala: u < 0.86 });
       h.ato(t, 0.8, 1.6, PI + 0.5, { maoD: entre([0.6, 1.6, 0.4], DESCE_D, calma), triste: lp(-1, 0.8, calma), feliz: 0.1, pit: 0.35 * calma });
     };
   },

@@ -19,16 +19,17 @@ with open("tempos_cenas.json", encoding="utf-8") as f:
 chaves = sorted(inicio)
 
 
+def entrada(cena):
+    """As cenas 10 e 28 têm duas falas cada (Bia e mãe), ou seja, duas entradas no roteiro."""
+    return cena + (cena > 10) + (cena > 28)
+
+
 def ini(num):
-    return inicio.get(f"{num:02d}", total)
+    return inicio.get(f"{entrada(num):02d}", total)
 
 
 def fim(num):
-    k = f"{num:02d}"
-    if k not in chaves:
-        return total
-    i = chaves.index(k)
-    return inicio[chaves[i + 1]] if i + 1 < len(chaves) else total
+    return ini(num + 1)
 
 
 def em(num, u):
@@ -203,7 +204,7 @@ for k in range(8):
     batida(em(26, 0.03 + 0.12 * k), 0.05, 1000, 0.03)
 batida(em(27, 0.17), 0.45, 65, 0.3)
 sopro(em(27, 0.6), 0.5, 0.06, 20)
-apaga(28, 0.34, 0.86, 5)
+apaga(28, 0.49, 0.9, 5)
 sopro(em(30, 0.0), 2.0, 0.07, 200)
 batida(em(30, 0.64), 0.18, 120)
 brilho(em(31, 0.14), (84, 91), 0.05)
