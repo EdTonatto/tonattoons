@@ -284,6 +284,9 @@
     return s;
   }
 
+  const estadoVoz = (x) => x.estado === 'FAILED' ? `falhou no HeyGen${x.falha ? ` (${x.falha})` : ''}`
+    : x.estado === 'PENDING' ? 'HeyGen ainda criando' : x.estado === 'ACTIVE' ? (x.amostra ? 'pronta' : 'ativa, sem amostra') : x.estado;
+
   let pedidoVoz = null; // o personagem escolhido na página do vídeo
   const ouvir = (id, lugar) => botao('Ouvir', async (b) => {
     andamento(b, 'Carregando...');
@@ -354,7 +357,7 @@
         todas.length ? el('ul.lista', {}, todas.map((x) => {
           const lugar = el('div');
           return el('li', {}, el('div.linha', {}, el('b', {}, x.nome || x.id),
-            el('span.fraco', {}, [x.criada ? 'criada por descrição' : 'clonada ou enviada', x.usos.length ? 'em uso: ' + x.usos.join(', ') : 'sem uso'].join(', ')),
+            el('span.fraco', {}, [x.criada ? 'criada por descrição' : 'clonada ou enviada', x.usos.length ? 'em uso: ' + x.usos.join(', ') : 'sem uso', estadoVoz(x)].filter(Boolean).join(', ')),
             ouvir(x.id, lugar),
             !x.usos.length && botao('Apagar do HeyGen', async () => {
               if (!confirm(`Apagar "${x.nome || x.id}" do HeyGen? Não tem volta.`)) return;
