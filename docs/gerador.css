@@ -1,0 +1,23 @@
+/* Visual do painel para a página beats-studio aberta dentro dele. Carregado depois do estilo.css. */
+body{background:transparent}
+main,main.largo{max-width:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) min(340px,38%);gap:28px;align-items:start}
+@media(max-width:760px){main,main.largo{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:0;border-top:2px solid var(--linha);margin:0 0 24px;padding:16px 0 0;min-width:0}
+legend{float:left;width:100%;padding:0;margin-bottom:6px;font:800 20px/1.2 'Baloo 2','Nunito Sans',system-ui,sans-serif}
+legend+*{clear:both}
+label{display:block;margin:12px 0 6px}
+label.caixa{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+label.caixa input{width:20px;height:20px;min-height:0;flex:none;accent-color:var(--forte)}
+/* No painel o campo de arquivo fica escondido atrás de um botão; aqui ele é o próprio botão. */
+input[type=file]{position:static;width:100%;height:auto;min-height:44px;opacity:1;padding:0;border:0;background:transparent}
+input[type=file]::file-selector-button{font:inherit;font-weight:700;min-height:44px;margin-right:10px;padding:8px 16px;border:2px solid var(--tinta);border-radius:10px;background:transparent;color:inherit;cursor:pointer}
+.par{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));align-items:end}
+.acoes{display:flex;flex-wrap:wrap;gap:10px}
+#montar,#exportar{background:var(--forte);border-color:var(--forte);color:#2a0d05}
+#separar-nota,fieldset p{color:var(--fraca)!important;font-size:14px!important}
+#estado{margin:14px 0;color:var(--fraca);white-space:pre-line;min-height:1.5em}
+#estado.erro,#estado-mp4.erro{color:var(--ruim);font-weight:600}
+canvas{width:100%;aspect-ratio:9/16;display:block;background:#000;border-radius:12px;image-rendering:pixelated}
+progress{margin-top:12px}
+#baixar,#baixar-capa{display:block;margin-top:12px;font-weight:700;overflow-wrap:anywhere}
+a[hidden],[data-modo][hidden]{display:none!important}

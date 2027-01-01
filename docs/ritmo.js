@@ -63,8 +63,18 @@
     return o;
   }
 
+  /** Troca o visual da página do gerador pelo do painel. Aberta sozinha, ela continua como é. */
+  function veste(d) {
+    d.querySelectorAll('style').forEach((s) => s.remove());
+    const fontes = document.querySelector('link[href*="fonts.googleapis"]');
+    for (const href of [fontes?.href, new URL('estilo.css', location.href).href, new URL('gerador.css', location.href).href]) {
+      if (href) d.head.append(Object.assign(d.createElement('link'), { rel: 'stylesheet', href }));
+    }
+  }
+
   async function prepara(q, o) {
     const d = pagina(q);
+    veste(d);
     if (!(await espera(() => d.getElementById('tema')?.options.length && d.getElementById('modo')?.onchange, 20000))) throw new Error('O gerador não abriu. Recarregue a página.');
     const mede = () => (q.style.height = d.querySelector('main').offsetHeight + 60 + 'px');
     new q.contentWindow.ResizeObserver(mede).observe(d.querySelector('main'));
