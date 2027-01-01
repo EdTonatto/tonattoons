@@ -188,7 +188,11 @@
     const salva = async (d) => { Object.assign(v, await dados('PATCH', doVideo(v), d)); };
     const opcoes = Object.fromEntries([['', 'Escolha uma voz'], ...voz.salvas.map((x) => [x.id, x.nome + (x.origem === 'heygen' ? ' (HeyGen)' : '')])]);
     if (v.voz && !opcoes[v.voz]) opcoes[v.voz] = 'ID ' + v.voz.slice(0, 8);
-    s.append(el('div.dupla', {}, escolha('voz', 'Voz', opcoes, v.voz, (x) => salva({ voz: x || null })), escolha('jeito', 'Jeito de falar', JEITOS, v.estilo, (x) => salva({ estilo: x }))));
+    const narra = v.elenco.find((p) => p.narrador);
+    s.append(el('div.dupla', {}, escolha('voz', narra ? `Voz de ${narra.nome} (narração)` : 'Voz', opcoes, v.voz, (x) => salva({ voz: x || null })), escolha('jeito', 'Jeito de falar', JEITOS, v.estilo, (x) => salva({ estilo: x }))));
+    const outros = v.elenco.filter((p) => !p.narrador);
+    if (outros.length) s.append(el('div.dupla', {}, outros.map((p) => escolha('voz-' + p.id, `Voz de ${p.nome}${p.descricao ? ` (${p.descricao})` : ''}`,
+      p.voz && !opcoes[p.voz] ? { ...opcoes, [p.voz]: 'ID ' + p.voz.slice(0, 8) } : opcoes, p.voz, (x) => salva({ vozes: { [p.id]: x || null } })))));
     if (v.tipo === 'novela') s.append(escolha('idioma', 'Idioma das falas', { en: 'Inglês', pt: 'Português' }, v.idioma, async (x) => {
       if (v.falas.some((f) => f.audio) && !confirm('As falas geradas no HeyGen serão apagadas e precisarão ser geradas de novo, com nova cobrança. Continuar?')) return mostra();
       await salva({ idioma: x }); mostra();
@@ -215,7 +219,7 @@
 
     s.append(el('ul.lista', {}, v.falas.map((f) => {
       const lugar = el('div');
-      return el('li.fala', {}, el('p', {}, el('span', {}, f.n), f.texto.replaceAll('*', '')), lugar, el('div.linha', {},
+      return el('li.fala', {}, el('p', {}, el('span', {}, f.n), v.elenco.length ? el('b', {}, (v.elenco.find((p) => p.id === f.quem) ?? v.elenco.find((p) => p.narrador))?.nome + ': ') : '', f.texto.replaceAll('*', '')), lugar, el('div.linha', {},
         f.audio && botao('Ouvir', async () => {
           const a = el('audio', { src: link(await (await pede('GET', doVideo(v, `/falas/${f.n}/audio`))).blob()), controls: true });
           lugar.replaceChildren(a); a.play().catch(() => {});

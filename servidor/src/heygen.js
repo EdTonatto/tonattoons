@@ -65,7 +65,7 @@ export async function fala(env, corpo) {
   return audio;
 }
 
-const resumida = (v) => ({ id: v.voice_id, nome: v.name, modo: v.mode, estado: v.status, idioma: v.language });
+const resumida = (v) => ({ id: v.voice_id, nome: v.name, modo: v.mode, estado: v.status, idioma: v.language, genero: v.gender });
 
 export async function vozes(env, publicas, pagina) {
   const q = new URLSearchParams({ type: publicas ? 'public' : 'private', limit: '100' });

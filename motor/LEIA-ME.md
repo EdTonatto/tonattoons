@@ -44,6 +44,7 @@ Em cada cena:
 | `nota` | Opcional: texto manuscrito, como um ano |
 | `final` | Só na última: duas frases na tela. A cena ganha 3 s |
 | `voz` | Texto com as marcas, velocidade e semente |
+| `quem` | Só novela: personagem do `elenco` que diz a fala. Veja `servidor/LEIA-ME.md` |
 | `acao` | Descrição da cena, para leitura |
 
 ## Peças para o cenas.js

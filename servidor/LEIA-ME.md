@@ -44,6 +44,17 @@ Roda no Cloudflare e liga quatro coisas: Claude ou ChatGPT (pelo MCP), painel, H
 
 O idioma escolhe a voz do HeyGen e o alinhamento da legenda. Nas novelas, dá para trocar no painel.
 
+## Vozes por personagem (só novela)
+
+No `roteiro.json`, `elenco` lista os personagens e cada cena pode dizer `quem` fala. Sem `quem`, ou em quem tem `narrador: true`, vale a voz do vídeo.
+
+```json
+"elenco": { "bia": { "nome": "Bia", "narrador": true }, "mae": { "nome": "Mãe", "descricao": "mulher adulta, calma" } },
+"cenas": [{ "n": "01", "quem": "mae", "...": "..." }]
+```
+
+As vozes são escolhidas no painel ou pelo MCP (`listar_vozes` e o campo `vozes` do `enviar_video`). Os IDs ficam só no banco.
+
 ## Prazos
 
 | Arquivo | Some em |

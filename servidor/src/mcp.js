@@ -5,6 +5,7 @@ import { env } from 'cloudflare:workers';
 import { z } from 'zod';
 import { Erro, preparaBanco } from './comum.js';
 import * as github from './github.js';
+import * as heygen from './heygen.js';
 import * as ritmos from './ritmos.js';
 import * as videos from './videos.js';
 
@@ -40,7 +41,7 @@ const responde = (f) => async (dados) => {
 };
 
 function cria() {
-  const s = new McpServer({ name: 'tonattoons-estudio', version: '1.2.0' }, { instructions: INSTRUCOES });
+  const s = new McpServer({ name: 'tonattoons-estudio', version: '1.3.0' }, { instructions: INSTRUCOES });
 
   s.registerTool(
     'enviar_video',
@@ -63,6 +64,7 @@ function cria() {
           .describe('Conteúdo completo dos quatro arquivos'),
         publicacao: publicacao.optional().describe('Obrigatório no primeiro envio'),
         fontes: z.array(z.string().max(500)).max(40).optional().describe('Fontes dos fatos, com link'),
+        vozes: z.record(z.string(), z.string().max(100)).optional().describe('Só novela: ID da voz do HeyGen por personagem do "elenco" do roteiro. Ex.: {"mae": "abc123"}'),
       }),
       annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     },
@@ -112,6 +114,25 @@ function cria() {
     'ver_video',
     { title: 'Ver vídeo', description: 'Mostra etapa, falas, textos, fontes e erro de montagem de um vídeo, ou as opções de um vídeo de ritmo.', inputSchema: z.object({ nome, ritmo: z.boolean().optional().describe('true para um vídeo de ritmo') }), annotations: { readOnlyHint: true } },
     responde((d) => (d.ritmo ? ritmos : videos).detalhe(env, d.nome)),
+  );
+
+  s.registerTool(
+    'listar_vozes',
+    {
+      title: 'Listar vozes do HeyGen',
+      description: 'Lista vozes do HeyGen para escolher a de cada personagem de uma novela. Devolve as salvas no painel e uma página da busca. Não gera áudio nem cobra.',
+      inputSchema: z.object({
+        publicas: z.boolean().optional().describe('true (padrão): vozes prontas do HeyGen; false: as da conta'),
+        busca: z.string().max(60).optional().describe('Filtra nome, idioma ou gênero. Ex.: portuguese'),
+        pagina: z.string().max(300).optional().describe('O valor "proxima" da resposta anterior'),
+      }),
+      annotations: { readOnlyHint: true },
+    },
+    responde(async ({ publicas = true, busca = '', pagina = '' }) => {
+      const [salvas, r] = await Promise.all([env.DB.prepare('SELECT * FROM vozes ORDER BY nome').all(), heygen.vozes(env, publicas, pagina)]);
+      const q = busca.toLowerCase();
+      return { salvas: salvas.results, vozes: r.vozes.filter((v) => `${v.nome} ${v.idioma} ${v.genero}`.toLowerCase().includes(q)), proxima: r.proxima };
+    }),
   );
 
   s.registerTool(
