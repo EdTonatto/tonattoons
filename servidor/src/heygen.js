@@ -65,16 +65,46 @@ export async function fala(env, corpo) {
   return audio;
 }
 
-const resumida = (v) => ({ id: v.voice_id, nome: v.name, modo: v.mode, estado: v.status, idioma: v.language, genero: v.gender });
+const resumida = (v) => ({ id: v.voice_id, nome: v.name, modo: v.mode, estado: v.status, idioma: v.language, genero: v.gender, idade: v.age, descricao: v.description });
 
-export async function vozes(env, publicas, pagina) {
+const IDADES = ['young', 'middle_aged', 'old'];
+const GENEROS = ['male', 'female'];
+
+/** Os filtros de idioma, gênero e idade só valem para as vozes prontas do HeyGen. */
+export async function vozes(env, publicas, pagina, { busca, idioma, genero, idade } = {}) {
   const q = new URLSearchParams({ type: publicas ? 'public' : 'private', limit: '100' });
   if (pagina) q.set('token', pagina);
+  if (busca) q.set('query', String(busca).slice(0, 256));
+  if (publicas && ['pt', 'en'].includes(idioma)) q.set('language', idioma);
+  if (publicas && GENEROS.includes(genero)) q.set('gender', genero);
+  if (publicas && IDADES.includes(idade)) q.set('age', idade);
   const r = await chama(env, '/v3/models/audio/voices?' + q);
   return { vozes: r.data.map(resumida), proxima: r.has_more ? r.next_token : null };
 }
 
-export async function voz(env, id) {
+const detalhes = async (env, id) => {
   const r = await chama(env, '/v3/models/audio/voices/' + encodeURIComponent(id));
-  return resumida({ voice_id: id, ...(r.data ?? r) });
+  return { voice_id: id, ...(r.data ?? r) };
+};
+export const voz = async (env, id) => resumida(await detalhes(env, id));
+
+/** Cria uma voz a partir de uma descrição. Ela fica PENDING por um tempo antes de poder ser usada. */
+export async function cria(env, { nome, idioma, descricao }) {
+  nome = String(nome || '').trim().slice(0, 80);
+  descricao = String(descricao || '').trim();
+  if (!nome) throw new Erro('Dê um nome à voz.');
+  if (descricao.length < 10 || descricao.length > 1000) throw new Erro('A descrição precisa ter de 10 a 1.000 letras.');
+  if (!['pt', 'en'].includes(idioma)) throw new Erro('O idioma precisa ser "pt" ou "en".');
+  const r = await chama(env, '/v3/models/audio/voices', { mode: 'design', name: nome, language: idioma, description: descricao });
+  return { id: r.data.voice_id, nome };
+}
+
+/** A amostra de uma voz, baixada pelo servidor porque o painel não carrega áudio de fora. */
+export async function previa(env, id) {
+  const v = await detalhes(env, id);
+  if (v.status === 'FAILED') throw new Erro('O HeyGen não conseguiu criar essa voz.', 409);
+  if (!v.preview_audio_url) throw new Erro('A amostra ainda não ficou pronta. Tente de novo em instantes.', 409);
+  const audio = await fetch(v.preview_audio_url);
+  if (!audio.ok) throw new Erro('Não consegui baixar a amostra.', 502);
+  return audio;
 }

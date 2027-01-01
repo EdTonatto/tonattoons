@@ -123,15 +123,17 @@ function cria() {
       description: 'Lista vozes do HeyGen para escolher a de cada personagem de uma novela. Devolve as salvas no painel e uma página da busca. Não gera áudio nem cobra.',
       inputSchema: z.object({
         publicas: z.boolean().optional().describe('true (padrão): vozes prontas do HeyGen; false: as da conta'),
-        busca: z.string().max(60).optional().describe('Filtra nome, idioma ou gênero. Ex.: portuguese'),
+        idioma: z.enum(['pt', 'en']).optional().describe('Só vozes prontas'),
+        genero: z.enum(['male', 'female']).optional().describe('Só vozes prontas'),
+        idade: z.enum(['young', 'middle_aged', 'old']).optional().describe('Só vozes prontas'),
+        busca: z.string().max(256).optional().describe('Palavras procuradas no nome e na descrição'),
         pagina: z.string().max(300).optional().describe('O valor "proxima" da resposta anterior'),
       }),
       annotations: { readOnlyHint: true },
     },
-    responde(async ({ publicas = true, busca = '', pagina = '' }) => {
-      const [salvas, r] = await Promise.all([env.DB.prepare('SELECT * FROM vozes ORDER BY nome').all(), heygen.vozes(env, publicas, pagina)]);
-      const q = busca.toLowerCase();
-      return { salvas: salvas.results, vozes: r.vozes.filter((v) => `${v.nome} ${v.idioma} ${v.genero}`.toLowerCase().includes(q)), proxima: r.proxima };
+    responde(async ({ publicas = true, pagina = '', ...filtros }) => {
+      const [salvas, r] = await Promise.all([env.DB.prepare('SELECT * FROM vozes ORDER BY nome').all(), heygen.vozes(env, publicas, pagina, filtros)]);
+      return { salvas: salvas.results, ...r };
     }),
   );
 

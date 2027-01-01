@@ -193,6 +193,11 @@
     const outros = v.elenco.filter((p) => !p.narrador);
     if (outros.length) s.append(el('div.dupla', {}, outros.map((p) => escolha('voz-' + p.id, `Voz de ${p.nome}${p.descricao ? ` (${p.descricao})` : ''}`,
       p.voz && !opcoes[p.voz] ? { ...opcoes, [p.voz]: 'ID ' + p.voz.slice(0, 8) } : opcoes, p.voz, (x) => salva({ vozes: { [p.id]: x || null } })))));
+    const comDescricao = v.elenco.filter((p) => p.descricao);
+    if (comDescricao.length) s.append(el('div.linha', {}, comDescricao.map((p) => botao(`Achar ou criar voz de ${p.nome}`, () => {
+      pedidoVoz = { nome: p.nome, descricao: p.descricao, genero: p.genero, idade: p.idade, idioma: v.idioma };
+      location.hash = 'vozes';
+    }, '.leve'))));
     if (v.tipo === 'novela') s.append(escolha('idioma', 'Idioma das falas', { en: 'Inglês', pt: 'Português' }, v.idioma, async (x) => {
       if (v.falas.some((f) => f.audio) && !confirm('As falas geradas no HeyGen serão apagadas e precisarão ser geradas de novo, com nova cobrança. Continuar?')) return mostra();
       await salva({ idioma: x }); mostra();
@@ -279,6 +284,13 @@
     return s;
   }
 
+  let pedidoVoz = null; // o personagem escolhido na página do vídeo
+  const ouvir = (id, lugar) => botao('Ouvir', async (b) => {
+    andamento(b, 'Carregando...');
+    const a = el('audio', { src: link(await (await pede('GET', `heygen/${encodeURIComponent(id)}/previa`)).blob()), controls: true });
+    lugar.replaceChildren(a); a.play().catch(() => {});
+  });
+
   async function vozes(minha) {
     const d = await dados('GET', 'vozes');
     if (minha !== visita) return;
@@ -286,27 +298,54 @@
     const opcoes = Object.fromEntries([['', 'Nenhuma'], ...d.salvas.map((x) => [x.id, x.nome])]);
     const id = el('input', { id: 'voz-id', autocomplete: 'off' }), nome = el('input', { id: 'voz-nome', placeholder: 'Minha voz animada' });
     const achadas = el('div');
-    const procura = (publicas) => async (b) => {
+    const p = pedidoVoz ?? {};
+    const filtros = {
+      idioma: escolha('f-idioma', 'Idioma', { pt: 'Português', en: 'Inglês', '': 'Qualquer' }, p.idioma ?? 'pt', () => {}),
+      genero: escolha('f-genero', 'Gênero', { '': 'Qualquer', female: 'Feminino', male: 'Masculino' }, p.genero, () => {}),
+      idade: escolha('f-idade', 'Idade', { '': 'Qualquer', young: 'Jovem', middle_aged: 'Adulta', old: 'Idosa' }, p.idade, () => {}),
+    };
+    const busca = el('input', { id: 'f-busca', type: 'search', placeholder: 'warm, calm, child...' });
+    const lista = async (publicas, b) => {
       andamento(b, 'Buscando...');
-      const filtro = el('input', { id: 'filtro', type: 'search' }), ul = el('ul.lista');
-      let todas = [], pagina = '';
+      const ul = el('ul.lista');
+      const q = new URLSearchParams({ publicas: publicas ? 1 : 0, busca: busca.value.trim() });
+      for (const [k, campo] of Object.entries(filtros)) q.set(k, campo.querySelector('select').value);
+      let pagina = '', total = 0;
       const mais = botao('Carregar mais', async () => { await traz(); });
-      const desenha = () => ul.replaceChildren(...todas.filter((x) => `${x.nome} ${x.idioma}`.toLowerCase().includes(filtro.value.toLowerCase())).slice(0, 60).map((x) =>
-        el('li', {}, el('div.linha', {}, el('b', {}, x.nome || x.id), el('span.fraco', {}, [x.idioma, x.estado !== 'ACTIVE' && x.estado].filter(Boolean).join(', ')), botao('Salvar', () => salva({ id: x.id, nome: x.nome, origem: publicas ? 'heygen' : 'minha' }))))));
       const traz = async () => {
-        const r = await dados('GET', `heygen?publicas=${publicas ? 1 : 0}&pagina=${encodeURIComponent(pagina)}`);
-        todas.push(...r.vozes); pagina = r.proxima || ''; mais.hidden = !pagina; desenha();
+        q.set('pagina', pagina);
+        const r = await dados('GET', 'heygen?' + q);
+        total += r.vozes.length; pagina = r.proxima || ''; mais.hidden = !pagina;
+        ul.append(...r.vozes.map((x) => {
+          const lugar = el('div');
+          return el('li', {}, el('div.linha', {}, el('b', {}, x.nome || x.id), el('span.fraco', {}, [x.idioma, x.genero, x.idade, x.estado && x.estado !== 'ACTIVE' && x.estado].filter(Boolean).join(', ')), ouvir(x.id, lugar), botao('Salvar', () => salva({ id: x.id, nome: x.nome, origem: publicas ? 'heygen' : 'minha' }))), lugar);
+        }));
       };
       await traz();
-      filtro.oninput = desenha;
-      achadas.replaceChildren(el('section', {}, el('h3', {}, publicas ? 'Vozes do HeyGen' : 'Minhas vozes no HeyGen'), todas.length ? el('label', {}, 'Filtrar por nome ou idioma', filtro) : el('p', {}, 'Nenhuma voz encontrada.'), ul, el('div', {}, mais)));
+      achadas.replaceChildren(el('section', {}, el('h3', {}, publicas ? 'Vozes do HeyGen' : 'Minhas vozes no HeyGen'), total ? ul : el('p', {}, 'Nenhuma voz encontrada. Tente com menos palavras ou filtros.'), el('div', {}, mais)));
     };
+    const procura = (publicas) => (b) => lista(publicas, b);
+    const novoNome = el('input', { id: 'nova-nome', value: p.nome ?? '' });
+    const novaDescricao = el('textarea', { id: 'nova-descricao', value: p.descricao ?? '', placeholder: 'Menina de 8 anos, voz doce e curiosa, ritmo calmo, português do Brasil.' });
+    const novoIdioma = escolha('nova-idioma', 'Idioma', { pt: 'Português', en: 'Inglês' }, p.idioma ?? 'pt', () => {});
+    const criada = el('div');
+    const cria = botao('Criar voz', async (b) => {
+      if (!confirm('Criar uma voz nova no HeyGen? A criação pode ser cobrada e tem limite diário.')) return;
+      andamento(b, 'Criando...');
+      const v = await dados('POST', 'heygen', { nome: novoNome.value, descricao: novaDescricao.value, idioma: novoIdioma.querySelector('select').value });
+      const lugar = el('div');
+      criada.replaceChildren(el('p', {}, `"${v.nome}" foi criada e salva. Em alguns instantes a amostra fica pronta.`), el('div.linha', {}, ouvir(v.id, lugar)), lugar);
+      diz('Voz criada e salva.');
+    }, '.forte');
+    pedidoVoz = null;
     tela.replaceChildren(
       el('h1', {}, 'Vozes'),
       el('section', {}, el('h2', {}, 'Voz padrão de cada canal'), el('div.dupla', {}, ['musica', 'coisas', 'novela'].map((t) => escolha('padrao-' + t, CANAL[t], opcoes, d.padrao[t], async (x) => { await dados('PUT', 'vozes', { [t]: x || null }); diz('Voz padrão salva.'); })))),
       el('section', {}, el('h2', {}, 'Vozes salvas'), d.salvas.length ? el('ul.lista', {}, d.salvas.map((x) => el('li', {}, el('div.linha', {}, el('b', {}, x.nome), el('span.fraco', {}, x.origem === 'heygen' ? 'HeyGen' : ''), botao('Remover', async () => { await dados('DELETE', 'vozes/' + encodeURIComponent(x.id)); abre(); }, '.leve'))))) : el('p', {}, 'Nenhuma ainda. Busque abaixo ou cole o ID.')),
-      el('section', {}, el('h2', {}, 'Adicionar voz'), el('div.linha', {}, botao('Buscar as minhas', procura(false)), botao('Buscar as do HeyGen', procura(true))), achadas,
-        el('div.dupla', {}, el('label', {}, 'Ou cole o ID', id), el('label', {}, 'Nome para lembrar', nome)), el('div', {}, botao('Salvar pelo ID', () => salva({ id: id.value, nome: nome.value })))),
+      el('section', {}, el('h2', {}, 'Achar uma voz pronta'), el('div.dupla', {}, filtros.idioma, filtros.genero, filtros.idade), el('label', {}, 'Palavras no nome ou na descrição', busca),
+        el('div.linha', {}, botao('Buscar no HeyGen', procura(true), '.forte'), botao('Ver as minhas', procura(false))), achadas),
+      el('section', {}, el('h2', {}, 'Criar voz por descrição'), el('div.dupla', {}, el('label', {}, 'Nome', novoNome), novoIdioma), el('label', {}, 'Como é a voz', novaDescricao), el('div', {}, cria), criada),
+      el('section', {}, el('h2', {}, 'Adicionar pelo ID'), el('div.dupla', {}, el('label', {}, 'ID da voz', id), el('label', {}, 'Nome para lembrar', nome)), el('div', {}, botao('Salvar pelo ID', () => salva({ id: id.value, nome: nome.value })))),
     );
   }
 

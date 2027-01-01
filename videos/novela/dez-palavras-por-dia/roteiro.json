@@ -1299,11 +1299,15 @@
   "bia": {
    "nome": "Bia",
    "narrador": true,
-   "descricao": "menina de 8 anos, curiosa e doce"
+   "descricao": "Menina de 8 anos, narradora. Voz infantil, doce e curiosa, ritmo calmo, português do Brasil.",
+   "genero": "female",
+   "idade": "young"
   },
   "mae": {
    "nome": "Mãe",
-   "descricao": "mulher adulta, calma e cansada"
+   "descricao": "Mulher de uns 35 anos. Voz calorosa, calma e um pouco cansada, fala suave, português do Brasil.",
+   "genero": "female",
+   "idade": "middle_aged"
   }
  }
 }

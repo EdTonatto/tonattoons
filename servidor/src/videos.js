@@ -63,7 +63,7 @@ export async function detalhe(env, nome) {
     publicacao: JSON.parse(v.publicacao),
     fontes: JSON.parse(v.fontes),
     voz: v.voz ?? (await vozPadrao(env, v.tipo)),
-    elenco: Object.entries(JSON.parse(v.video_json).elenco ?? {}).map(([id, p]) => ({ id, nome: p.nome, descricao: p.descricao ?? '', narrador: Boolean(p.narrador), voz: JSON.parse(v.video_json).vozes?.[id] ?? null })),
+    elenco: Object.entries(JSON.parse(v.video_json).elenco ?? {}).map(([id, p]) => ({ id, nome: p.nome, descricao: p.descricao ?? '', genero: p.genero ?? '', idade: p.idade ?? '', narrador: Boolean(p.narrador), voz: JSON.parse(v.video_json).vozes?.[id] ?? null })),
     idioma: idiomaDe(v),
     estilo: v.estilo,
     volume: v.volume,

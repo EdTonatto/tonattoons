@@ -98,7 +98,16 @@ async function rotasDoPainel(env, request, url) {
       await env.DB.prepare('DELETE FROM vozes WHERE id = ?').bind(nome).run();
       return ok();
     case 'GET heygen':
-      return json(await heygen.vozes(env, url.searchParams.get('publicas') === '1', url.searchParams.get('pagina')));
+      return json(await heygen.vozes(env, url.searchParams.get('publicas') === '1', url.searchParams.get('pagina'), Object.fromEntries(url.searchParams)));
+    case 'POST heygen': {
+      const v = await heygen.cria(env, await corpo(request));
+      await env.DB.prepare('INSERT OR REPLACE INTO vozes (id, nome, origem) VALUES (?, ?, ?)').bind(v.id, v.nome, 'minha').run();
+      return json(v);
+    }
+    case 'GET heygen/:nome/previa': {
+      const a = await heygen.previa(env, nome);
+      return new Response(a.body, { headers: { 'Content-Type': a.headers.get('Content-Type') || 'audio/mpeg', 'Cache-Control': 'no-store' } });
+    }
   }
   throw new Erro('Não encontrado.', 404);
 }
