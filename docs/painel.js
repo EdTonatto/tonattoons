@@ -381,7 +381,7 @@
   // ---------- ritmo (TnTT Beats) ----------
   /** O gerador é a página beats-studio, no mesmo endereço. Aqui ela só recebe as opções; a música fica no aparelho. */
   function gerador(opcoes) {
-    const q = el('iframe.gerador', { title: 'Gerador TnTT Beats', src: '../beats-studio/', allow: 'autoplay; fullscreen' });
+    const q = el('iframe.gerador', { title: 'Gerador TnTT Beats', src: '../beats-studio/?v=20270102-vocal3', allow: 'autoplay; fullscreen' });
     q.addEventListener('load', () => Ritmo.prepara(q, opcoes).catch((e) => diz(e.message)));
     return q;
   }
