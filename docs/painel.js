@@ -380,8 +380,9 @@
 
   // ---------- ritmo (TnTT Beats) ----------
   /** O gerador é a página beats-studio, no mesmo endereço. Aqui ela só recebe as opções; a música fica no aparelho. */
+  // o endereço muda a cada abertura: com um fixo, o navegador mostrava o gerador antigo depois de uma publicação
   function gerador(opcoes, modoInicial) {
-    const q = el('iframe.gerador', { title: 'Gerador TnTT Beats', src: '../beats-studio/?v=20270102-finger', allow: 'autoplay; fullscreen' });
+    const q = el('iframe.gerador', { title: 'Gerador TnTT Beats', src: '../beats-studio/?v=' + Date.now(), allow: 'autoplay; fullscreen' });
     q.addEventListener('load', () => Ritmo.prepara(q, opcoes, modoInicial).catch((e) => diz(e.message)));
     return q;
   }
