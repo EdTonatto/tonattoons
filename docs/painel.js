@@ -3,7 +3,7 @@
   const tela = document.getElementById('tela'), aviso = document.getElementById('aviso');
   const NOMES = { gerar: 'Gerar vídeo', narracao: 'Narração', musica: 'Falta a música', montar: 'Pronto para montar', montando: 'Montando', erro: 'Deu erro', revisao: 'Revisar', pronto: 'Pronto' };
   const CANAL = { musica: 'Explicador de Música', coisas: 'Explicando Coisas', novela: 'Nesta Cidade', ritmo: 'TnTT Beats' };
-  const MODOS = { botoes: 'botões', faixas: '4 faixas', aneis: 'anéis', setas: 'setas de dança' };
+  const MODOS = { botoes: 'botões', faixas: '4 faixas', aneis: 'anéis', setas: 'setas de dança', finger: 'Finger Rhythm' };
   const JEITOS = { contido: 'Contido, sem marcas', marcas: 'Seguir as emoções do roteiro', solto: 'Solto', entusiasmo: 'Entusiasmado', sorriso: 'Sorrindo' };
   let relogio, soltos = [], visita = 0;
 
@@ -380,14 +380,14 @@
 
   // ---------- ritmo (TnTT Beats) ----------
   /** O gerador é a página beats-studio, no mesmo endereço. Aqui ela só recebe as opções; a música fica no aparelho. */
-  function gerador(opcoes) {
-    const q = el('iframe.gerador', { title: 'Gerador TnTT Beats', src: '../beats-studio/?v=20270102-progressivo', allow: 'autoplay; fullscreen' });
-    q.addEventListener('load', () => Ritmo.prepara(q, opcoes).catch((e) => diz(e.message)));
+  function gerador(opcoes, modoInicial) {
+    const q = el('iframe.gerador', { title: 'Gerador TnTT Beats', src: '../beats-studio/?v=20270102-finger', allow: 'autoplay; fullscreen' });
+    q.addEventListener('load', () => Ritmo.prepara(q, opcoes, modoInicial).catch((e) => diz(e.message)));
     return q;
   }
 
-  async function ritmo(nome, minha) {
-    if (!nome) return tela.replaceChildren(el('section', {}, el('h1', {}, 'Vídeo de ritmo'), el('p', {}, 'Escolha a música e as opções. O arquivo não sai do seu aparelho.')), gerador());
+  async function ritmo(nome, minha, modoInicial) {
+    if (!nome) return tela.replaceChildren(el('section', {}, el('h1', {}, modoInicial==='finger'?'Finger Rhythm':'Vídeo de ritmo'), el('p', {}, 'Escolha a música e as opções. O arquivo não sai do seu aparelho.'),el('div.linha', {},botao(modoInicial==='finger'?'Todos os modos':'Finger Rhythm',()=>{location.hash=modoInicial==='finger'?'ritmo':'finger';}))), gerador(null,modoInicial));
     const rota = 'ritmos/' + encodeURIComponent(nome);
     const r = await dados('GET', rota);
     if (minha !== visita) return;
@@ -428,10 +428,10 @@
     if (!guardado.get()) return entrada();
     if (onde !== ultima) { tela.replaceChildren(el('p', {}, 'Carregando...')); scrollTo(0, 0); }
     ultima = onde;
-    tela.classList.toggle('largo', /^ritmo(\/|$)/.test(onde));
+    tela.classList.toggle('largo', onde==='finger'||/^ritmo(\/|$)/.test(onde));
     const velhos = soltos; soltos = [];
     try {
-      await (onde === 'vozes' ? vozes(minha) : /^ritmo(\/|$)/.test(onde) ? ritmo(onde.slice(6), minha) : onde ? video(onde, minha) : inicio(minha));
+      await (onde === 'vozes' ? vozes(minha) : onde==='finger' ? ritmo('',minha,'finger') : /^ritmo(\/|$)/.test(onde) ? ritmo(onde.slice(6), minha) : onde ? video(onde, minha) : inicio(minha));
       velhos.forEach((u) => URL.revokeObjectURL(u));
     } catch (e) {
       if (guardado.get() && minha === visita) tela.replaceChildren(el('section', {}, el('h1', {}, 'Não abriu'), el('p.erro', {}, e.message), el('div', {}, botao('Tentar de novo', abre))));
@@ -441,3 +441,4 @@
   addEventListener('hashchange', abre);
   abre();
 }
+
