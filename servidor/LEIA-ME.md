@@ -71,7 +71,7 @@ As vozes são escolhidas no painel ou pelo MCP (`listar_vozes` e o campo `vozes`
 
 ## Vídeos de ritmo
 
-O painel abre a página [beats-studio](https://github.com/EdTonatto/beats-studio) dentro dele e preenche os campos com as opções enviadas pela skill `video-ritmo`. O vídeo é gerado no navegador, e a música não sai do aparelho. A ligação entre as opções e os campos está em `docs/ritmo.js`: se um campo da página mudar de `id`, mude lá também.
+O painel abre a página [beats-studio](https://github.com/EdTonatto/beats-studio) dentro dele e preenche os campos com as opções enviadas pela skill `video-ritmo`. O vídeo é gerado no navegador, e a música não sai do aparelho. Nos modos botões, quatro faixas e setas, a dificuldade pode ser `facil`, `normal`, `medio`, `dificil` ou `progressivo` (Fácil → Normal → Médio, um terço do vídeo cada). O mesmo esquema valida o salvamento pelo painel e a ferramenta MCP `enviar_ritmo`. A ligação entre as opções e os campos está em `docs/ritmo.js`: se um campo da página mudar de `id`, mude lá também.
 
 As duas páginas ficam no mesmo endereço, então um tema carregado no beats-studio consegue acessar a sessão do painel. Carregue só temas seus.
 

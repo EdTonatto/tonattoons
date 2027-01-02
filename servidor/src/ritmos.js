@@ -11,7 +11,7 @@ export const opcoes = z.object({
   tema: z.string().regex(/^[a-z0-9_-]{1,40}$/).describe('id do tema na lista.json do modo, já publicado no beats-studio, ou "auto"'),
   inicio: z.number().min(0).max(36000).describe('Início do trecho na música, em segundos'),
   duracao: z.number().min(10).max(900).describe('Duração do trecho, em segundos'),
-  dificuldade: z.enum(['normal', 'medio', 'dificil']).optional().describe('Não vale no modo aneis'),
+  dificuldade: z.enum(['facil', 'normal', 'medio', 'dificil', 'progressivo']).optional().describe('Não vale no modo aneis. Progressivo: Fácil, Normal e Médio, um terço do vídeo cada.'),
   seguir: z.enum(['tudo', 'otimizado', 'bateria', 'baixo', 'guitarra', 'bumbo', 'marcantes', 'batida', 'grito']).optional().describe('O que os botões seguem. Não vale no modo aneis'),
   separar: z.boolean().optional().describe('Separar as faixas com IA antes de marcar'),
   graves: z.enum(['direita', 'esquerda']).optional(),
