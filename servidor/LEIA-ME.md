@@ -73,8 +73,11 @@ As vozes são escolhidas no painel ou pelo MCP (`listar_vozes` e o campo `vozes`
 
 O painel abre a página [beats-studio](https://github.com/EdTonatto/beats-studio) dentro dele e preenche os campos com as opções enviadas pela skill `video-ritmo`. O vídeo é gerado no navegador, e a música não sai do aparelho. Nos modos botões, quatro faixas e setas, a dificuldade pode ser `facil`, `normal`, `medio`, `dificil` ou `progressivo` (Fácil → Normal → Médio, um terço do vídeo cada). O mesmo esquema valida o salvamento pelo painel e a ferramenta MCP `enviar_ritmo`. A ligação entre as opções e os campos está em `docs/ritmo.js`: se um campo da página mudar de `id`, mude lá também.
 
+O atalho **Finger Rhythm** do painel abre o gerador já no modo `finger`. O MCP e o salvamento das opções aceitam `finger_audio` (original/8bit/16bit/hibrido) e `finger_fases` (lista opcional de fases, com dedos 3 ou 4, velocidade calma/media/rapida, peso e tema opcional). O padrão é cinco fases progressivas e tema automático; os mundos prontos são floresta, neon, cosmos, vulcao, oceano, castelo, deserto e gelo. Não exige arquivo JS de tema.
+
 As duas páginas ficam no mesmo endereço, então um tema carregado no beats-studio consegue acessar a sessão do painel. Carregue só temas seus.
 
 ## Testar no computador
 
 Crie `servidor/.dev.vars` com os quatro segredos e rode `npm install` e `npm run dev`.
+

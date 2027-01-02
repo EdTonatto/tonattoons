@@ -3,6 +3,7 @@
   // opção da skill -> id do campo na página
   const CAMPOS = {
     modo: 'modo', tema: 'tema', inicio: 'inicio', duracao: 'duracao', dificuldade: 'dificuldade', seguir: 'seguir', graves: 'graves', som: 'som', popup: 'popup',
+    finger_audio: 'finger-audio', finger_fases: 'finger-fases',
     bpm: 'bpm', dourados: 'dourados', aberturas: 'abrir', semente: 'semente', nome_musica: 'nome-musica', banda: 'nome-banda', slogan: 'slogan',
   };
   const NUMEROS = ['inicio', 'duracao', 'bpm', 'semente'], LISTAS = ['dourados', 'aberturas'];
@@ -24,6 +25,8 @@
   async function preenche(q, o) {
     const d = pagina(q);
     const tema = d.getElementById('tema');
+    if (![...d.getElementById('modo').options].some(x => x.value === o.modo))
+      throw new Error('O modo ainda não está publicado no Beats Studio. Aguarde o GitHub Pages e recarregue.');
     poe(q, 'modo', o.modo);
     // Trocar o modo recarrega a lista de temas, às vezes mais de uma vez: escolhe e confere se a escolha ficou.
     let existe = false;
@@ -36,6 +39,10 @@
     poe(q, 'trecho', 'manual');
     for (const [k, id] of Object.entries(CAMPOS)) {
       if (k === 'modo' || k === 'tema') continue;
+      if (k === 'finger_audio' || k === 'finger_fases') {
+        if(o.modo==='finger') poe(q,id,k==='finger_audio' ? (o[k]??'16bit') : (o[k] ? JSON.stringify(o[k],null,2) : ''));
+        continue;
+      }
       if (LISTAS.includes(k)) poe(q, id, (o[k] || []).join(', '));
       else if (k === 'bpm') poe(q, id, o.bpm ?? '');
       else if (o[k] !== undefined) poe(q, id, o[k]);
@@ -50,6 +57,17 @@
   function le(q, antes) {
     const d = pagina(q), o = { ...antes };
     for (const [k, id] of Object.entries(CAMPOS)) {
+      if (k==='finger_audio'||k==='finger_fases') {
+        if(d.getElementById('modo').value!=='finger'){delete o[k];continue;}
+        const campo=d.getElementById(id);
+        if(!campo)throw new Error('O Beats Studio ainda não atualizou. Recarregue.');
+        const v=campo.value.trim();
+        if(k==='finger_fases'){
+          if(v){try{o[k]=JSON.parse(v);}catch{throw new Error('JSON de fases inválido.');}}
+          else delete o[k];
+        }else o[k]=v;
+        continue;
+      }
       const v = d.getElementById(id).value.trim();
       if (NUMEROS.includes(k)) v ? (o[k] = Number(v)) : delete o[k];
       else if (LISTAS.includes(k)) {
@@ -72,17 +90,24 @@
     }
   }
 
-  async function prepara(q, o) {
+  async function prepara(q, o, modoInicial) {
     const d = pagina(q);
     veste(d);
     if (!(await espera(() => d.getElementById('tema')?.options.length && d.getElementById('modo')?.onchange, 20000))) throw new Error('O gerador não abriu. Recarregue a página.');
     const mede = () => (q.style.height = d.querySelector('main').offsetHeight + 60 + 'px');
     new q.contentWindow.ResizeObserver(mede).observe(d.querySelector('main'));
     d.querySelector('header')?.remove(); // o painel já tem o cabeçalho
-    if (!o) return;
+    if (!o) {
+      if(modoInicial){
+        if(![...d.getElementById('modo').options].some(x=>x.value===modoInicial))throw new Error('O modo Finger Rhythm ainda não foi publicado no Beats Studio. Recarregue em alguns minutos.');
+        poe(q,'modo',modoInicial);
+      }
+      return;
+    }
     // A página adivinha música e banda pelo nome do arquivo; os da skill valem mais.
     d.getElementById('musica').addEventListener('change', () => capa(q, o));
     await preenche(q, o);
   }
   window.Ritmo = { prepara, preenche, le };
 }
+

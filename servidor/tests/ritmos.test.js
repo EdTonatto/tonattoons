@@ -19,3 +19,22 @@ test('MCP and panel accept all five difficulty values', async () => {
   }
   assert.equal(opcoes.safeParse({ ...base, dificuldade: 'invalid' }).success, false);
 });
+
+
+test('Finger Rhythm accepts and persists audio and custom phases', async () => {
+  const finger={...base,modo:'finger',tema:'auto',finger_audio:'16bit',finger_fases:[
+    {dedos:3,velocidade:'calma',peso:1,tema:'floresta'},
+    {dedos:4,velocidade:'rapida',peso:2,tema:'cosmos'}
+  ]};
+  assert.deepEqual(envio.opcoes.parse(finger),finger);
+  assert.equal(opcoes.safeParse({...finger,finger_audio:'invalid'}).success,false);
+  assert.equal(opcoes.safeParse({...finger,finger_fases:[{dedos:2,velocidade:'calma'}]}).success,false);
+  assert.equal(opcoes.safeParse({...finger,finger_fases:[]}).success,false);
+  let saved;
+  const env={DB:{prepare(sql){return {bind(...args){return {
+    first:async()=>({opcoes:JSON.stringify(base),publicacao:'{}',pronto_em:null}),
+    run:async()=>{assert.match(sql,/^UPDATE ritmos/);saved=JSON.parse(args[0]);}
+  };}};}}};
+  await ajusta(env,'test-finger',{opcoes:finger});
+  assert.deepEqual(saved,finger);
+});

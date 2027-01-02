@@ -14,7 +14,7 @@ Novelas usam trilha original, sem música enviada. O padrão delas é narração
 Envie com enviar_video o motor do vídeo (roteiro.json, cenas.js, trilha.py, video.json) e os textos de publicação. Não envie vídeo pronto: ele é montado depois, com a narração.
 Se não conhece o formato, leia antes com ler_repositorio: motor/LEIA-ME.md, videos/_modelo/ e videos/musica/instant-crush/.
 Depois do envio, o usuário gera e aprova a narração, envia a música e revisa no painel. Só ele faz essas etapas.
-Vídeos de ritmo (canal TnTT Beats) usam só enviar_ritmo: publique antes o tema no repositório beats-studio e mande as opções e os textos. O usuário escolhe a música e gera o vídeo no painel; nunca envie a música.
+Vídeos de ritmo (canal TnTT Beats) usam só enviar_ritmo: publique antes o tema no repositório beats-studio (no modo finger, use tema auto ou uma das famílias prontas; não exige arquivo de tema) e mande as opções e os textos. O usuário escolhe a música e gera o vídeo no painel; nunca envie a música.
 Nunca peça nem envie chave, senha ou token.`;
 
 const publicacao = z
@@ -80,7 +80,7 @@ function cria() {
     {
       title: 'Enviar vídeo de ritmo ao painel',
       description:
-        'Envia ao painel as opções e os textos de um vídeo de ritmo do TnTT Beats (skill video-ritmo). O tema precisa já estar publicado no beats-studio. O painel abre o gerador com tudo preenchido. Reenviar o mesmo nome atualiza.',
+        'Envia ao painel as opções e os textos de um vídeo de ritmo do TnTT Beats (skill video-ritmo). O tema precisa já estar publicado no beats-studio, exceto no modo finger que aceita um mundo pronto ou auto. Finger Rhythm: modo finger, finger_audio e finger_fases opcionais. O painel abre o gerador com tudo preenchido. Reenviar o mesmo nome atualiza.',
       inputSchema: z.object({ nome: z.string().describe('Minúsculas, números e hífens, com o modo no fim. Ex.: reptilia-faixas'), ...ritmos.envio }),
       annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     },
@@ -159,3 +159,4 @@ function cria() {
 
 const atende = createMcpHandler(cria);
 export const mcp = { fetch: (request, env, ctx) => atende(request, env, ctx) };
+

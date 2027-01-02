@@ -7,11 +7,18 @@ const segundos = z.array(z.number().min(0).max(3600)).max(60);
 
 /** As opções da página beats-studio. O nome de cada campo é o que a skill envia; o painel sabe em qual campo da página ele entra. */
 export const opcoes = z.object({
-  modo: z.enum(['botoes', 'faixas', 'aneis', 'setas']),
+  modo: z.enum(['botoes', 'faixas', 'aneis', 'setas', 'finger']),
   tema: z.string().regex(/^[a-z0-9_-]{1,40}$/).describe('id do tema na lista.json do modo, já publicado no beats-studio, ou "auto"'),
   inicio: z.number().min(0).max(36000).describe('Início do trecho na música, em segundos'),
   duracao: z.number().min(10).max(900).describe('Duração do trecho, em segundos'),
-  dificuldade: z.enum(['facil', 'normal', 'medio', 'dificil', 'progressivo']).optional().describe('Não vale no modo aneis. Progressivo: Fácil, Normal e Médio, um terço do vídeo cada.'),
+  dificuldade: z.enum(['facil', 'normal', 'medio', 'dificil', 'progressivo']).optional().describe('Não vale nos modos aneis ou finger. Progressivo: Fácil, Normal e Médio, um terço do vídeo cada.'),
+  finger_audio: z.enum(['original','8bit','16bit','hibrido']).optional().describe('Finger Rhythm: processamento de timbre do áudio enviado no navegador; padrão 16bit'),
+  finger_fases: z.array(z.object({
+    dedos: z.union([z.literal(3),z.literal(4)]),
+    velocidade: z.enum(['calma','media','rapida']),
+    peso: z.number().positive().max(100).optional(),
+    tema: z.enum(['floresta','neon','cosmos','vulcao','oceano','castelo','deserto','gelo']).optional(),
+  })).min(1).max(10).optional().describe('Finger Rhythm: fases personalizadas, peso relativo da duração; padrão 3 calma, 3 média, 4 calma, 4 média, 4 rápida'),
   seguir: z.enum(['tudo', 'otimizado', 'bateria', 'baixo', 'guitarra', 'bumbo', 'marcantes', 'batida', 'grito']).optional().describe('O que os botões seguem. Não vale no modo aneis'),
   separar: z.boolean().optional().describe('Separar as faixas com IA antes de marcar'),
   graves: z.enum(['direita', 'esquerda']).optional(),
@@ -96,3 +103,4 @@ export async function remove(env, nome) {
   await linha(env, nome);
   await env.DB.prepare('DELETE FROM ritmos WHERE nome = ?').bind(nome).run();
 }
+
